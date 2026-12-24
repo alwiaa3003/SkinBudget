@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import { LogOutIcon, MenuIcon, ShieldCheckIcon, UserRoundIcon } from "lucide-react";
+import { ChevronDownIcon, ColumnsIcon, LogOutIcon, MenuIcon, ShieldCheckIcon, UserRoundIcon } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
@@ -19,7 +19,7 @@ import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTi
 import { Logo } from "@/components/brand/logo";
 import { authClient } from "@/lib/auth-client";
 import type { Viewer } from "@/server/session";
-import { NAV_ITEMS, isActive } from "./nav-items";
+import { NAV_ITEMS, SECONDARY_NAV_ITEMS, isActive } from "./nav-items";
 
 function useSignOut() {
   const router = useRouter();
@@ -44,12 +44,34 @@ function initials(name: string) {
     .join("");
 }
 
+function AccountMenuLinks() {
+  return (
+    <>
+      <DropdownMenuItem asChild>
+        <Link href="/profile">
+          <UserRoundIcon /> My profile
+        </Link>
+      </DropdownMenuItem>
+      <DropdownMenuItem asChild>
+        <Link href="/compare">
+          <ColumnsIcon /> Compare products
+        </Link>
+      </DropdownMenuItem>
+      <DropdownMenuItem asChild>
+        <Link href="/account">
+          <ShieldCheckIcon /> Account &amp; data
+        </Link>
+      </DropdownMenuItem>
+    </>
+  );
+}
+
 export function AccountControls({ viewer }: { viewer: Viewer | null }) {
   const signOut = useSignOut();
 
   return (
     <div className="flex items-center gap-2">
-      <div className="hidden items-center gap-2 md:flex">
+      <div className="hidden items-center gap-2 lg:flex">
         {!viewer && (
           <>
             <Button asChild variant="ghost" size="sm">
@@ -63,15 +85,27 @@ export function AccountControls({ viewer }: { viewer: Viewer | null }) {
 
         {viewer?.isGuest && (
           <>
-            <Link
-              href="/account"
-              title="Your guest data"
-              className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-ink-muted transition-colors hover:bg-line hover:text-ink"
-            >
-              Guest
-            </Link>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  aria-label="Guest menu"
+                  className="inline-flex h-8 items-center gap-1 rounded-full bg-muted px-3 text-xs font-medium text-ink-muted transition-colors hover:bg-line hover:text-ink focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none"
+                >
+                  Guest <ChevronDownIcon className="size-3.5" aria-hidden="true" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-60">
+                <DropdownMenuLabel className="font-normal">
+                  <span className="block text-sm font-medium text-ink">Using SkinBudget as a guest</span>
+                  <span className="block text-xs text-muted-foreground">Create an account to keep your plan.</span>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <AccountMenuLinks />
+              </DropdownMenuContent>
+            </DropdownMenu>
             <Button asChild size="sm" variant="secondary">
-              <Link href="/sign-up">Save my profile</Link>
+              <Link href="/sign-up">Save my plan</Link>
             </Button>
           </>
         )}
@@ -93,16 +127,7 @@ export function AccountControls({ viewer }: { viewer: Viewer | null }) {
                 <span className="block truncate text-xs text-muted-foreground">{viewer.email}</span>
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem asChild>
-                <Link href="/profile">
-                  <UserRoundIcon /> My profile
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link href="/account">
-                  <ShieldCheckIcon /> Account &amp; data
-                </Link>
-              </DropdownMenuItem>
+              <AccountMenuLinks />
               <DropdownMenuSeparator />
               <DropdownMenuItem onSelect={() => void signOut()}>
                 <LogOutIcon /> Sign out
@@ -130,7 +155,7 @@ function MobileNav({ viewer, onSignOut }: { viewer: Viewer | null; onSignOut: ()
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu">
+        <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
           <MenuIcon className="size-5" />
         </Button>
       </SheetTrigger>
@@ -147,6 +172,14 @@ function MobileNav({ viewer, onSignOut }: { viewer: Viewer | null; onSignOut: ()
           {NAV_ITEMS.map((item) => (
             <SheetClose asChild key={item.href}>
               <Link href={item.href} className={linkClass(isActive(pathname, item.href))}>
+                {item.label}
+              </Link>
+            </SheetClose>
+          ))}
+          <div className="my-2 border-t border-line" role="presentation" />
+          {SECONDARY_NAV_ITEMS.map((item) => (
+            <SheetClose asChild key={item.href}>
+              <Link href={item.href} className={cn(linkClass(isActive(pathname, item.href)), "min-h-11 text-[0.95rem] text-ink-muted")}>
                 {item.label}
               </Link>
             </SheetClose>
@@ -170,11 +203,11 @@ function MobileNav({ viewer, onSignOut }: { viewer: Viewer | null; onSignOut: ()
           {viewer?.isGuest && (
             <div className="grid gap-2">
               <p className="px-1 pb-1 text-sm text-muted-foreground">
-                You&apos;re using SkinBudget as a guest. Create an account to keep your profile.
+                You&apos;re using SkinBudget as a guest. Create an account to keep your plan and products.
               </p>
               <SheetClose asChild>
                 <Button asChild size="lg">
-                  <Link href="/sign-up">Save my profile</Link>
+                  <Link href="/sign-up">Save my plan</Link>
                 </Button>
               </SheetClose>
               <SheetClose asChild>

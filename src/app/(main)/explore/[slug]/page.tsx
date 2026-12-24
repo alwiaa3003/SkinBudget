@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeftIcon, ExternalLinkIcon, InfoIcon } from "lucide-react";
 import { FreshnessNote, PriceTag } from "@/components/catalogue/price-tag";
+import { ProductPersonalPanel, ProductPersonalPanelSkeleton } from "@/components/catalogue/product-personal-panel";
 import { ProductVisual } from "@/components/catalogue/product-visual";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -96,6 +97,10 @@ async function ProductDetails({ params }: { params: PageProps<"/explore/[slug]">
             </p>
           )}
         </div>
+
+        <Suspense fallback={<ProductPersonalPanelSkeleton />}>
+          <ProductPersonalPanel productId={product.id} productName={product.name} />
+        </Suspense>
 
         {variants.length > 0 && (
           <div className="mt-6">

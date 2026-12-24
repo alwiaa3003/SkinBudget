@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { PageHeader } from "@/components/shared/page-header";
 import { PRICE_MAX_AGE_DAYS } from "@/lib/pricing";
-import { GUEST_RETENTION_DAYS } from "@/server/maintenance";
+import { GUEST_RETENTION_DAYS, RATE_LIMIT_RETENTION_HOURS } from "@/server/maintenance";
 
 export const metadata: Metadata = {
   title: "Privacy & how SkinBudget works",
@@ -42,6 +42,7 @@ export default function PrivacyPage() {
           ["#guests", "Guests"],
           ["#your-controls", "Your controls"],
           ["#catalogue", "Product & price data"],
+          ["#how-plans-work", "How suggestions are made"],
           ["#not-medical", "Not medical advice"],
         ].map(([href, label]) => (
           <a
@@ -62,7 +63,17 @@ export default function PrivacyPage() {
             prefer, and product preferences.
           </li>
           <li>
-            <strong>Products you own</strong> and any plans you generate.
+            <strong>Products you own</strong>, and if you tell us: roughly how much is left, when you bought or opened
+            it, and how long a pack lasts you. This is only used to plan replacements.
+          </li>
+          <li>
+            <strong>Products you add yourself</strong> (ones not in our catalogue): the name, brand, size and the price you
+            paid, if you give it. Only you can see them. They&apos;re never added to the public catalogue, and removing one
+            deletes it.
+          </li>
+          <li>
+            <strong>Your plans.</strong> Each time your answers, budget or products change, the new plan is saved with the
+            products it suggested and the reasons, so a plan you saw is never rewritten afterwards.
           </li>
           <li>
             <strong>Account details</strong>, if you create an account: your name, email address and a securely hashed
@@ -74,6 +85,11 @@ export default function PrivacyPage() {
           </li>
         </List>
         <p>
+          To stop automated abuse, we count how often sign-in, sign-up, guest set-up, plan changes and data downloads are
+          used. Each counter holds an IP address or an account identifier and a number, and is deleted after{" "}
+          {RATE_LIMIT_RETENTION_HOURS} hours.
+        </p>
+        <p>
           We don&apos;t use advertising or analytics trackers, we don&apos;t sell or share your data, and we don&apos;t
           earn money from the products shown. There are no affiliate links.
         </p>
@@ -81,13 +97,13 @@ export default function PrivacyPage() {
 
       <Block id="guests" title="Using SkinBudget as a guest">
         <p>
-          You can set up a profile without an account. When you first save, we create an anonymous guest record linked to
-          a cookie in your browser. No email or name is needed.
+          You can set up a profile, get a plan and add your products without an account. When you first save, we create an
+          anonymous guest record linked to a cookie in your browser. No email or name is needed.
         </p>
         <p>
-          If you later create an account or sign in, your guest data moves into that account and the guest record is
-          deleted. Guest data with no visits for <strong>{GUEST_RETENTION_DAYS} days</strong> is deleted automatically.
-          Clearing your cookies also disconnects you from it.
+          If you later create an account or sign in, your guest profile, products and plans move into that account and the
+          guest record is deleted. Guest data with no visits for <strong>{GUEST_RETENTION_DAYS} days</strong> is deleted
+          by a daily clean-up. Clearing your cookies also disconnects you from it.
         </p>
       </Block>
 
@@ -98,10 +114,14 @@ export default function PrivacyPage() {
             <Link href="/profile" className="text-sage-strong underline underline-offset-4">
               your profile
             </Link>
+            , and update or remove products in{" "}
+            <Link href="/inventory" className="text-sage-strong underline underline-offset-4">
+              My products
+            </Link>
             .
           </li>
           <li>
-            <strong>Download</strong> everything we store about you as a JSON file from{" "}
+            <strong>Download</strong> everything we store about you, including your products and plans, as a JSON file from{" "}
             <Link href="/account" className="text-sage-strong underline underline-offset-4">
               Account &amp; data
             </Link>
@@ -141,6 +161,29 @@ export default function PrivacyPage() {
         <p>
           SkinBudget isn&apos;t affiliated with any brand. Product names and trademarks belong to their owners.
         </p>
+      </Block>
+
+      <Block id="how-plans-work" title="How suggestions are made">
+        <p>
+          Plans come from a fixed set of rules applied to your answers and the catalogue. No AI chooses products, and the
+          same answers and prices always give the same plan.
+        </p>
+        <List>
+          <li>
+            <strong>Exclusions come first.</strong> A product containing an ingredient you react to or want to avoid is never
+            suggested for purchase. Where we only know a product&apos;s key ingredients, we can&apos;t rule an ingredient
+            out, so the plan shows a caution. Check the pack.
+          </li>
+          <li>
+            <strong>Fit scores</strong> (out of 100) show how closely a product matches your answers and the brand&apos;s
+            own description: skin type 30%, concerns 25%, ingredients 20%, price 15% and your product preferences 10%.
+            They aren&apos;t clinical ratings, and don&apos;t measure how well a product works.
+          </li>
+          <li>
+            <strong>Your budget</strong> is applied to the whole routine at once. A strict budget is never exceeded. A
+            flexible one may go over by the amount you chose, and the plan always says when it does.
+          </li>
+        </List>
       </Block>
 
       <Block id="not-medical" title="Not medical advice">

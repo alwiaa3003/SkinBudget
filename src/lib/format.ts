@@ -19,6 +19,13 @@ export function formatINR(paise: number): string {
   return paise % 100 === 0 ? inrWhole.format(paise / 100) : inrPrecise.format(paise / 100);
 }
 
+/** An estimate, rounded to whole rupees: ₹246 rather than ₹245.64. Below ₹1 reads "under ₹1". */
+export function formatINREstimate(paise: number): string {
+  if (!Number.isFinite(paise)) throw new RangeError("paise must be a finite number");
+  if (paise > 0 && paise < 50) return "under ₹1";
+  return inrWhole.format(Math.round(paise / 100));
+}
+
 export function rupeesToPaise(rupees: number): number {
   return Math.round(rupees * 100);
 }

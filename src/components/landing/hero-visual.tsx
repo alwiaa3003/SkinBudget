@@ -4,13 +4,13 @@ import { ProductVisual } from "@/components/catalogue/product-visual";
 const rows = [
   { label: "Cleanser", status: "Already owned", amount: "₹0", tone: "owned" as const },
   { label: "Sunscreen", status: "Buy first", amount: "₹499", tone: "first" as const },
-  { label: "Moisturiser", status: "Buy next", amount: "₹349", tone: "next" as const },
-  { label: "Treatment", status: "Optional, can wait", amount: "—", tone: "optional" as const },
+  { label: "Moisturiser", status: "Buy first", amount: "₹349", tone: "first" as const },
+  { label: "Treatment", status: "Optional, when budget allows", amount: "—", tone: "optional" as const },
 ];
 
 /**
  * Illustrative hero artwork: neutral product silhouettes and an example plan card.
- * It's labelled as an example and names no products.
+ * It's labelled as illustrative, names no products and uses round example prices.
  */
 export function HeroVisual() {
   return (
@@ -24,7 +24,7 @@ export function HeroVisual() {
       {/* The card sits over the bottom-left tile so the other two silhouettes stay visible. */}
       <div className="relative -mt-24 mr-10 ml-4 rounded-3xl border border-line bg-surface p-5 shadow-lift sm:absolute sm:-bottom-10 sm:-left-10 sm:m-0 sm:w-80">
         <div className="flex items-baseline justify-between">
-          <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">Example plan</p>
+          <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">Illustrative example</p>
           <p className="text-xs text-muted-foreground">₹1,000 / month</p>
         </div>
         <ul className="mt-3 divide-y divide-line">
@@ -51,13 +51,13 @@ export function HeroVisual() {
           ))}
         </ul>
         <div className="mt-3">
-          <div className="flex h-2 overflow-hidden rounded-full bg-muted" aria-hidden="true">
-            <span className="h-full bg-sage-strong" style={{ width: "49.9%" }} />
-            <span className="h-full bg-terracotta" style={{ width: "34.9%" }} />
+          <div className="flex h-2 overflow-hidden rounded-full bg-viz-track" aria-hidden="true">
+            <span className="h-full rounded-full bg-viz-essential" style={{ width: "84.8%" }} />
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
             <span className="font-medium text-ink">₹848</span> of ₹1,000 planned · ₹152 left over
           </p>
+          <p className="mt-1 text-[0.7rem] text-muted-foreground">Not real products or prices.</p>
         </div>
       </div>
     </div>

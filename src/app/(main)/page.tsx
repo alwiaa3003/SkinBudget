@@ -36,7 +36,7 @@ const principles = [
   {
     icon: LayersIcon,
     title: "Essentials before extras",
-    body: "Cleanser, moisturiser and sunscreen come first. Treatments are optional, and leftover money is never a reason to add more.",
+    body: "Cleanser, moisturiser and sunscreen come first. A treatment is only suggested for a concern you chose, it is always marked optional, and you can skip it.",
   },
   {
     icon: ScaleIcon,

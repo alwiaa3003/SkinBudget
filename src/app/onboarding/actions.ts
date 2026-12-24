@@ -2,7 +2,9 @@
 
 import { db } from "@/lib/db";
 import { fieldErrors, onboardingSchema } from "@/lib/validation/onboarding";
+import { checkRateLimit, regeneratePlan } from "@/server/actions-support";
 import { saveOnboarding } from "@/server/profile";
+import { RATE_LIMIT_MESSAGE, RateLimitedError } from "@/server/rate-limit";
 import { getOrCreateViewerId } from "@/server/session";
 
 export type SaveOnboardingResult =
@@ -21,9 +23,14 @@ export async function saveOnboardingAction(input: unknown): Promise<SaveOnboardi
 
   try {
     const userId = await getOrCreateViewerId();
+    const limited = await checkRateLimit("profile", userId);
+    if (limited) return limited;
     await saveOnboarding(db, userId, parsed.data);
+    // Build the plan straight away so the next page can show it.
+    await regeneratePlan(userId);
     return { ok: true };
   } catch (error) {
+    if (error instanceof RateLimitedError) return { ok: false, message: RATE_LIMIT_MESSAGE };
     // Log the failure type only, never the submitted answers.
     console.error("saveOnboardingAction failed:", error instanceof Error ? error.name : "unknown error");
     return { ok: false, message: "We couldn't save your profile just now. Please try again." };

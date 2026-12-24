@@ -40,6 +40,18 @@
   --sb-danger: #a8402e;
   --sb-danger-soft: #f8e9e5;
 
+  /*
+   * Data-visualisation colours. The brand sage and terracotta are too muted (OKLCH chroma
+   * < 0.10) to separate reliably for colour-blind readers, so charts use deeper steps of
+   * the same two hues. Validated with the dataviz palette checker (light surface and
+   * canvas): lightness band, chroma floor, CVD separation (worst adjacent ΔE 13.5),
+   * normal-vision floor (27.6). Terracotta sits under 3:1 contrast, so every chart that
+   * uses it also prints its values as text.
+   */
+  --sb-viz-essential: #237a43;
+  --sb-viz-optional: #e08f5c;
+  --sb-viz-track: #f3f0ea;
+
   /* shadcn semantic tokens, mapped onto the palette */
   --background: var(--sb-canvas);
   --foreground: var(--sb-ink);
@@ -114,6 +126,9 @@
   --color-terracotta-soft: var(--sb-terracotta-soft);
   --color-danger: var(--sb-danger);
   --color-danger-soft: var(--sb-danger-soft);
+  --color-viz-essential: var(--sb-viz-essential);
+  --color-viz-optional: var(--sb-viz-optional);
+  --color-viz-track: var(--sb-viz-track);
 
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-dm-serif), ui-serif, Georgia, serif;

@@ -21,8 +21,23 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link className="text-ink hover:underline" href="/plan">
+                My plan
+              </Link>
+            </li>
+            <li>
+              <Link className="text-ink hover:underline" href="/budget">
+                Budget planner
+              </Link>
+            </li>
+            <li>
               <Link className="text-ink hover:underline" href="/explore">
                 Explore products
+              </Link>
+            </li>
+            <li>
+              <Link className="text-ink hover:underline" href="/compare">
+                Compare products
               </Link>
             </li>
             <li>

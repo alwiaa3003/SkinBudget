@@ -13,7 +13,7 @@ export function MainNav() {
 /** Rendered without an active state while the pathname is unknown (static fallback). */
 export function MainNavLinks({ pathname }: { pathname: string | null }) {
   return (
-    <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+    <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
       {NAV_ITEMS.map((item) => {
         const active = pathname ? isActive(pathname, item.href) : false;
         return (

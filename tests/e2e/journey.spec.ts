@@ -7,7 +7,8 @@ const visibleText = (page: Page, text: string | RegExp, exact = true) =>
   page.getByText(text, { exact }).filter({ visible: true });
 const continueButton = (page: Page) => page.getByRole("button", { name: "Continue" });
 
-test("a guest sets up a profile, keeps it by signing up, then exports and deletes their data", async ({ page }) => {
+test("a guest gets a plan, keeps it by signing up, edits it, then exports and deletes their data", async ({ page }) => {
+  test.setTimeout(120_000);
   // ── Onboarding as a guest ────────────────────────────────────────────────
   await page.goto("/");
   await page.getByRole("link", { name: "Start with your budget" }).click();
@@ -47,17 +48,15 @@ test("a guest sets up a profile, keeps it by signing up, then exports and delete
   await expect(visibleText(page, "₹2,000", false).first()).toBeVisible();
   await page.getByRole("button", { name: "Save my profile" }).click();
 
-  // ── Profile, saved for a guest ───────────────────────────────────────────
-  await expect(page).toHaveURL(/\/profile$/);
-  await expect(heading(page, "Your skin profile")).toBeVisible();
-  await expect(visibleText(page, "You're using SkinBudget as a guest")).toBeVisible();
-  await expect(visibleText(page, "₹2,000", false).first()).toBeVisible();
-  await expect(visibleText(page, "Oily")).toBeVisible();
-  await expect(visibleText(page, "Breakouts")).toBeVisible();
+  // ── The plan, built straight away for a guest ───────────────────────────
+  await expect(page).toHaveURL(/\/plan$/);
+  await expect(heading(page, "Your routine and shopping list")).toBeVisible();
+  await expect(visibleText(page, "Keep this plan")).toBeVisible();
+  const firstPick = await page.locator("article h3").filter({ visible: true }).first().innerText();
 
-  // ── Sign up: the guest's profile moves into the new account ───────────────
-  await page.getByRole("link", { name: "Create account" }).click();
-  await expect(heading(page, "Save your profile")).toBeVisible();
+  // ── Sign up: the guest's profile and plan move into the new account ──────
+  await page.getByRole("link", { name: "Create account" }).filter({ visible: true }).click();
+  await expect(heading(page, "Save your plan")).toBeVisible();
   const email = `e2e-${Date.now()}@example.test`;
   const password = "a long test password";
   await page.getByLabel("Name").fill("Priya");
@@ -65,11 +64,19 @@ test("a guest sets up a profile, keeps it by signing up, then exports and delete
   await page.getByLabel("Password").fill(password);
   await page.getByRole("button", { name: "Create account" }).click();
 
-  await expect(page).toHaveURL(/\/profile$/);
+  await expect(page).toHaveURL(/\/plan$/);
+  await expect(heading(page, "Your routine and shopping list")).toBeVisible();
+  await expect(visibleText(page, "Keep this plan")).toHaveCount(0);
+  await expect(page.locator("article h3").filter({ visible: true }).first()).toHaveText(firstPick);
+  await expect(page.getByRole("button", { name: "Account menu" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Account menu" }).click();
+  await page.getByRole("menuitem", { name: "My profile" }).click();
   await expect(heading(page, "Your skin profile")).toBeVisible();
   await expect(visibleText(page, "You're using SkinBudget as a guest")).toHaveCount(0);
+  await expect(visibleText(page, "₹2,000", false).first()).toBeVisible();
   await expect(visibleText(page, "Oily")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Account menu" })).toBeVisible();
+  await expect(visibleText(page, "Breakouts")).toBeVisible();
 
   // ── Editing loads the saved answers and updates them ─────────────────────
   await page.getByRole("link", { name: "Edit profile" }).click();
@@ -79,8 +86,8 @@ test("a guest sets up a profile, keeps it by signing up, then exports and delete
   await page.getByRole("button", { name: "₹500" }).click();
   for (let i = 0; i < 5; i++) await continueButton(page).click();
   await page.getByRole("button", { name: "Save changes" }).click();
-  await expect(page).toHaveURL(/\/profile$/);
-  await expect(visibleText(page, "₹500", false).first()).toBeVisible();
+  await expect(page).toHaveURL(/\/plan$/);
+  await expect(visibleText(page, /within ₹500 a month/, false)).toBeVisible();
 
   // ── Account & data: export ───────────────────────────────────────────────
   await page.getByRole("button", { name: "Account menu" }).click();
@@ -96,6 +103,9 @@ test("a guest sets up a profile, keeps it by signing up, then exports and delete
   expect(exported.account.email).toBe(email);
   expect(exported.skinProfile.skinType).toBe("OILY");
   expect(exported.budget.monthlyBudgetPaise).toBe(50_000);
+  // Both plans: the guest's (moved on sign-up) and the one rebuilt after the edit.
+  expect(exported.routines.length).toBeGreaterThanOrEqual(2);
+  expect(exported.routines.map((r: { budgetPaise: number }) => r.budgetPaise)).toContain(50_000);
   expect(JSON.stringify(exported)).not.toMatch(/"password"|"token"/);
 
   // ── Delete account ───────────────────────────────────────────────────────
@@ -130,7 +140,7 @@ test("a guest can delete their guest data", async ({ page }) => {
   await page.getByRole("radio", { name: /^Dry/ }).click();
   for (let i = 0; i < 4; i++) await continueButton(page).click();
   await page.getByRole("button", { name: "Save my profile" }).click();
-  await expect(page).toHaveURL(/\/profile$/);
+  await expect(page).toHaveURL(/\/plan$/);
 
   await page.goto("/account");
   await expect(heading(page, "Your guest data")).toBeVisible();
@@ -145,4 +155,15 @@ test("the export endpoint refuses anonymous requests", async ({ request }) => {
   const response = await request.get("/api/account/export");
   expect(response.status()).toBe(401);
   expect(response.headers()["cache-control"]).toBe("no-store");
+});
+
+test("the clean-up endpoint runs per request and only with the secret", async ({ request }) => {
+  const refused = await request.get("/api/cron/cleanup");
+  expect(refused.status()).toBe(401);
+  const wrong = await request.get("/api/cron/cleanup", { headers: { authorization: "Bearer not-the-secret" } });
+  expect(wrong.status()).toBe(401);
+  const ok = await request.get("/api/cron/cleanup", { headers: { authorization: "Bearer e2e-only-cron-secret" } });
+  expect(ok.status()).toBe(200);
+  expect(ok.headers()["cache-control"]).toBe("no-store");
+  expect(await ok.json()).toEqual({ guestsDeleted: expect.any(Number), rateLimitsDeleted: expect.any(Number) });
 });

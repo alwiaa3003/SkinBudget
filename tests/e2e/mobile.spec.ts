@@ -22,8 +22,37 @@ test.describe("on a phone", () => {
     for (const text of await page.getByRole("article").allInnerTexts()) expect(text).toMatch(/Cleanser/);
   });
 
+  test("planning pages work and don't scroll sideways", async ({ page }) => {
+    await page.goto("/onboarding");
+    await page.getByRole("button", { name: "₹1,000" }).click();
+    await page.getByRole("button", { name: "Continue" }).click();
+    await page.getByRole("radio", { name: /^Combination/ }).click();
+    await page.getByRole("button", { name: "Continue" }).click();
+    await page.getByRole("button", { name: "Uneven tone" }).click();
+    for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "Continue" }).click();
+    await page.getByRole("button", { name: "Save my profile" }).click();
+    await expect(page).toHaveURL(/\/plan$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Your routine and shopping list" })).toBeVisible();
+
+    const compare = await page.locator('a[href^="/compare?ids="]').first().getAttribute("href");
+    expect(compare).toBeTruthy();
+    for (const path of ["/plan", "/inventory", "/inventory?add=SUNSCREEN", "/budget", compare!, "/profile", "/account"]) {
+      await page.goto(path);
+      await page.waitForLoadState("networkidle");
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(overflow, path).toBeLessThanOrEqual(0);
+    }
+
+    // The mobile menu reaches the planning pages.
+    await page.goto("/plan");
+    await page.getByRole("button", { name: "Open menu" }).click();
+    await page.getByRole("dialog").getByRole("link", { name: "Budget", exact: true }).click();
+    await expect(page).toHaveURL(/\/budget$/);
+    await expect(page.getByRole("heading", { level: 1, name: "What your budget covers" })).toBeVisible();
+  });
+
   test("pages don't scroll sideways", async ({ page }) => {
-    for (const path of ["/", "/explore", "/onboarding", "/privacy", "/sign-up", "/explore/dermaco-sali-cinamide-face-wash-80ml"]) {
+    for (const path of ["/", "/explore", "/onboarding", "/privacy", "/sign-up", "/explore/dermaco-sali-cinamide-face-wash-80ml", "/plan", "/budget", "/compare"]) {
       await page.goto(path);
       await page.waitForLoadState("networkidle");
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

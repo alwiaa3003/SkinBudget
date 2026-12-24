@@ -10,7 +10,7 @@ async function AccountArea() {
 }
 
 function AccountAreaFallback() {
-  return <div className="h-10 w-10 rounded-full bg-muted md:w-44" aria-hidden="true" />;
+  return <div className="h-10 w-10 rounded-full bg-muted lg:w-44" aria-hidden="true" />;
 }
 
 export function SiteHeader() {

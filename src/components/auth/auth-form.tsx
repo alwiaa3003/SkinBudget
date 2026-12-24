@@ -47,7 +47,7 @@ function friendlyError(code: string | undefined, mode: Mode): string {
 export function AuthForm({
   mode,
   googleEnabled,
-  redirectTo = "/profile",
+  redirectTo = "/plan",
 }: {
   mode: Mode;
   googleEnabled: boolean;

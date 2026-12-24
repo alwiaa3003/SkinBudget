@@ -93,11 +93,18 @@ async function ProfileContent() {
         title="Your skin profile"
         description={<>Last updated {formatDate(profile.updatedAt)}.</>}
         actions={
-          <Button asChild variant="outline">
-            <Link href="/onboarding">
-              <PencilIcon /> Edit profile
-            </Link>
-          </Button>
+          <>
+            <Button asChild variant="outline">
+              <Link href="/onboarding">
+                <PencilIcon /> Edit profile
+              </Link>
+            </Button>
+            <Button asChild>
+              <Link href="/plan">
+                View my plan <ArrowRightIcon />
+              </Link>
+            </Button>
+          </>
         }
       />
 
@@ -106,8 +113,8 @@ async function ProfileContent() {
           <div>
             <p className="font-medium text-ink">You&apos;re using SkinBudget as a guest</p>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-              Your profile is saved in this browser only. Create a free account to keep it. Everything moves across
-              automatically.
+              Your profile, products and plan are saved in this browser only. Create a free account to keep them.
+              Everything moves across automatically.
             </p>
           </div>
           <div className="flex shrink-0 gap-2">

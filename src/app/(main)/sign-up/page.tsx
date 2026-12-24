@@ -9,8 +9,8 @@ export const metadata: Metadata = { title: "Create an account" };
 export default function SignUpPage() {
   return (
     <AuthCard
-      title="Save your profile"
-      description="A free account keeps your budget and preferences across devices. Anything you've set up as a guest moves across automatically."
+      title="Save your plan"
+      description="A free account keeps your plan, products, budget and preferences across devices. Anything you've set up as a guest moves across automatically."
     >
       <AuthForm mode="sign-up" googleEnabled={isGoogleEnabled} />
       <p className="mt-6 border-t border-line pt-5 text-xs leading-relaxed text-muted-foreground">

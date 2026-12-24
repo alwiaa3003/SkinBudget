@@ -23,6 +23,8 @@ const env = {
   BETTER_AUTH_URL: baseUrl,
   NEXT_PUBLIC_APP_URL: baseUrl,
   NEXT_TELEMETRY_DISABLED: "1",
+  // A test-only value so e2e can check the clean-up route answers per request.
+  CRON_SECRET: "e2e-only-cron-secret",
 };
 
 if (process.env.E2E_SKIP_BUILD !== "1") {

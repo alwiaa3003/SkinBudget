@@ -122,8 +122,8 @@ export function OnboardingWizard({
       const result = await saveOnboardingAction(toInput(draft));
       if (result.ok) {
         clearStoredDraft();
-        toast.success(isEditing ? "Profile updated" : "Profile saved");
-        router.push("/profile");
+        toast.success(isEditing ? "Profile updated. Your plan has been refreshed." : "Profile saved. Here's your plan.");
+        router.push("/plan");
         return;
       }
       toast.error(result.message);
