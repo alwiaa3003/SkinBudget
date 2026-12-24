@@ -2,7 +2,14 @@ import { afterAll, describe, expect, it } from "vitest";
 import { db } from "@/lib/db";
 import { DEFAULT_CATALOGUE_FILTERS, type CatalogueFilters } from "@/lib/validation/catalogue";
 import { loadValidatedCatalogue, seedCatalogue } from "@/server/catalogue-seed";
-import { queryCatalogue, queryCatalogueStats, queryProductBySlug, querySizeVariants } from "@/server/catalogue-queries";
+import {
+  queryCatalogue,
+  queryCatalogueBrands,
+  queryCatalogueImages,
+  queryCatalogueStats,
+  queryProductBySlug,
+  querySizeVariants,
+} from "@/server/catalogue-queries";
 import { createUser } from "../support/factories";
 
 const catalogue = loadValidatedCatalogue();
@@ -39,6 +46,75 @@ describe("catalogue seed", () => {
       expect(prices.map((x) => x.mrpPaise), recorded.slug).toEqual(expect.arrayContaining(recorded.prices.map((x) => x.mrpPaise)));
     }
   });
+
+  it("stores each photo with its size, alt text, credit and licence, and no photo for the rest", async () => {
+    for (const recorded of catalogue.products) {
+      const stored = await queryProductBySlug(db, recorded.slug);
+      const image = recorded.image;
+      expect(stored?.image ?? null, recorded.slug).toEqual(
+        image
+          ? {
+              url: image.file,
+              width: image.width,
+              height: image.height,
+              alt: image.alt,
+              credit: image.credit,
+              sourceUrl: image.sourceUrl,
+              license: image.license,
+              licenseUrl: image.licenseUrl,
+            }
+          : null,
+      );
+    }
+    const images = await queryCatalogueImages(db);
+    expect(Object.keys(images).sort()).toEqual(catalogue.products.filter((p) => p.image).map((p) => p.slug).sort());
+  });
+
+  it("serves a stored photo with its credit, and ignores one that isn't a sized local file", async () => {
+    const slug = "dermaco-sali-cinamide-face-wash-80ml";
+    const photo = {
+      imageUrl: `/images/products/${slug}.webp`,
+      imageWidth: 600,
+      imageHeight: 800,
+      imageAlt: "The Derma Co Sali-Cinamide Anti-Acne Face Wash, 80 ml tube",
+      imageCredit: "Example contributors",
+      imageSourceUrl: "https://photos.example.org/product/1",
+      imageLicense: "CC BY 4.0",
+      imageLicenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+    };
+    const cleared = Object.fromEntries(Object.keys(photo).map((k) => [k, null]));
+    try {
+      await db.product.update({ where: { slug }, data: photo });
+      const expected = {
+        url: photo.imageUrl,
+        width: 600,
+        height: 800,
+        alt: photo.imageAlt,
+        credit: photo.imageCredit,
+        sourceUrl: photo.imageSourceUrl,
+        license: photo.imageLicense,
+        licenseUrl: photo.imageLicenseUrl,
+      };
+      expect((await queryProductBySlug(db, slug))?.image).toEqual(expected);
+      expect((await queryCatalogueImages(db))[slug]).toEqual(expected);
+      expect((await queryCatalogue(db, filters({ q: "Sali-Cinamide" }))).find((p) => p.slug === slug)?.image).toEqual(expected);
+
+      // A remote URL, or a photo without its size, is never served.
+      await db.product.update({ where: { slug }, data: { imageUrl: "https://elsewhere.example/photo.webp" } });
+      expect((await queryProductBySlug(db, slug))?.image).toBeNull();
+      await db.product.update({ where: { slug }, data: { imageUrl: photo.imageUrl, imageWidth: null } });
+      expect((await queryProductBySlug(db, slug))?.image).toBeNull();
+    } finally {
+      await db.product.update({ where: { slug }, data: cleared });
+    }
+  });
+
+  it("stores products whose brand lists no price without inventing one", async () => {
+    for (const recorded of catalogue.products.filter((p) => p.brandListsNoPrice)) {
+      expect(await db.productPrice.count({ where: { product: { slug: recorded.slug } } }), recorded.slug).toBe(0);
+      expect((await queryProductBySlug(db, recorded.slug))?.price, recorded.slug).toBeNull();
+    }
+  });
 });
 
 describe("queryCatalogue", () => {
@@ -60,6 +136,21 @@ describe("queryCatalogue", () => {
       expect(p.suitableSkinTypes).toContain("OILY");
       expect(p.targetConcerns).toContain("ACNE");
     }
+  });
+
+  it("filters by brand, and lists every brand with its product count", async () => {
+    const brands = await queryCatalogueBrands(db);
+    expect(brands.map((b) => b.slug).sort()).toEqual(catalogue.brands.map((b) => b.slug).sort());
+    for (const brand of brands) {
+      const products = await queryCatalogue(db, filters({ brand: brand.slug }));
+      expect(products.length, brand.slug).toBe(catalogue.products.filter((p) => p.brand === brand.slug).length);
+      expect(products.length, brand.slug).toBe(brand.productCount);
+      expect(products.every((p) => p.brand.slug === brand.slug), brand.slug).toBe(true);
+    }
+    expect(await queryCatalogue(db, filters({ brand: "no-such-brand" }))).toEqual([]);
+    const cleansers = await queryCatalogue(db, filters({ brand: "cerave", category: "CLEANSER" }));
+    expect(cleansers.length).toBeGreaterThan(0);
+    expect(cleansers.every((p) => p.brand.slug === "cerave" && p.category === "CLEANSER")).toBe(true);
   });
 
   it("filters by claims, requiring every selected claim", async () => {
@@ -84,22 +175,30 @@ describe("queryCatalogue", () => {
   });
 
   it("sorts by price and by price per ml or g", async () => {
+    // Products without a price sort last either way, so they never pose as the cheapest.
+    const pricedLast = (list: { price: unknown }[]) => {
+      const firstUnpriced = list.findIndex((p) => p.price === null);
+      return firstUnpriced === -1 || list.slice(firstUnpriced).every((p) => p.price === null);
+    };
     const asc = await queryCatalogue(db, filters({ sort: "price-asc" }));
-    const prices = asc.map((p) => p.price!.pricePaise);
+    expect(pricedLast(asc)).toBe(true);
+    const prices = asc.filter((p) => p.price).map((p) => p.price!.pricePaise);
     expect(prices).toEqual([...prices].sort((a, b) => a - b));
 
     const desc = await queryCatalogue(db, filters({ sort: "price-desc" }));
+    expect(pricedLast(desc)).toBe(true);
     expect(desc[0]!.price!.pricePaise).toBe(Math.max(...prices));
 
-    const unit = (await queryCatalogue(db, filters({ sort: "unit-price" }))).map((p) => p.price!.pricePaise / p.sizeValue);
+    const byUnit = await queryCatalogue(db, filters({ sort: "unit-price" }));
+    expect(pricedLast(byUnit)).toBe(true);
+    const unit = byUnit.filter((p) => p.price).map((p) => p.price!.pricePaise / p.sizeValue);
     expect(unit).toEqual([...unit].sort((a, b) => a - b));
   });
 
   it("labels prices with their freshness", async () => {
-    const [product] = await queryCatalogue(db, DEFAULT_CATALOGUE_FILTERS, new Date("2026-12-24T12:00:00Z"));
-    expect(product!.price!.freshness).toBe("verified");
-    const [later] = await queryCatalogue(db, DEFAULT_CATALOGUE_FILTERS, new Date("2027-06-01T12:00:00Z"));
-    expect(later!.price!.freshness).toBe("outdated");
+    const firstPriced = async (now: Date) => (await queryCatalogue(db, DEFAULT_CATALOGUE_FILTERS, now)).find((p) => p.price)!;
+    expect((await firstPriced(new Date("2026-12-24T12:00:00Z"))).price!.freshness).toBe("verified");
+    expect((await firstPriced(new Date("2027-06-01T12:00:00Z"))).price!.freshness).toBe("outdated");
   });
 
   it("keeps user-submitted products out of the public catalogue", async () => {
@@ -149,6 +248,7 @@ describe("product detail", () => {
     const stats = await queryCatalogueStats(db);
     expect(stats.total).toBe(catalogue.products.length);
     expect(stats.withSource).toBe(catalogue.products.filter((p) => p.sourceUrl).length);
+    expect(stats.withVerifiedPrice).toBe(catalogue.products.filter((p) => p.prices.some((x) => x.verifiedAt)).length);
     expect(stats.lastVerifiedAt).not.toBeNull();
   });
 });

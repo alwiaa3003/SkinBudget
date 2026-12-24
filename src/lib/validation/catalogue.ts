@@ -23,6 +23,8 @@ export const CATALOGUE_SORT_LABELS: Record<CatalogueSort, string> = {
 export interface CatalogueFilters {
   q: string;
   category: CategoryValue | null;
+  /** Brand slug, e.g. "cerave". */
+  brand: string | null;
   skinType: ProductSkinType | null;
   concern: ConcernValue | null;
   maxPriceRupees: number | null;
@@ -33,6 +35,7 @@ export interface CatalogueFilters {
 export const DEFAULT_CATALOGUE_FILTERS: CatalogueFilters = {
   q: "",
   category: null,
+  brand: null,
   skinType: null,
   concern: null,
   maxPriceRupees: null,
@@ -57,6 +60,7 @@ function enumParam<T extends string>(params: RawParams, key: string, values: rea
 
 const maxPriceSchema = z.coerce.number().int().min(50).max(100_000);
 const querySchema = z.string().trim().max(80);
+const brandSchema = z.string().trim().toLowerCase().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(60);
 
 /**
  * Parses URL search params into filters. Invalid values are ignored rather than erroring,
@@ -65,6 +69,7 @@ const querySchema = z.string().trim().max(80);
 export function parseCatalogueSearchParams(params: RawParams): CatalogueFilters {
   const q = querySchema.safeParse(single(params, "q") ?? "");
   const max = maxPriceSchema.safeParse(single(params, "max"));
+  const brand = brandSchema.safeParse(single(params, "brand") ?? "");
   const claimValues = [params.claims].flat().flatMap((v) => (v ? v.split(",") : []));
   const claims = [...new Set(claimValues)].filter((v): v is Claim => (CLAIM_KEYS as string[]).includes(v));
   const sort = CATALOGUE_SORTS.find((s) => s === single(params, "sort")) ?? "featured";
@@ -72,6 +77,7 @@ export function parseCatalogueSearchParams(params: RawParams): CatalogueFilters 
   return {
     q: q.success ? q.data : "",
     category: enumParam(params, "category", CATEGORIES),
+    brand: brand.success ? brand.data : null,
     skinType: enumParam(params, "skin", PRODUCT_SKIN_TYPES),
     concern: enumParam(params, "concern", CONCERNS),
     maxPriceRupees: max.success ? max.data : null,
@@ -85,6 +91,7 @@ export function catalogueFiltersToQuery(filters: Partial<CatalogueFilters>): str
   const params = new URLSearchParams();
   if (filters.q) params.set("q", filters.q);
   if (filters.category) params.set("category", toSlug(filters.category));
+  if (filters.brand) params.set("brand", filters.brand);
   if (filters.skinType) params.set("skin", toSlug(filters.skinType));
   if (filters.concern) params.set("concern", toSlug(filters.concern));
   if (filters.maxPriceRupees) params.set("max", String(filters.maxPriceRupees));
@@ -97,6 +104,7 @@ export function catalogueFiltersToQuery(filters: Partial<CatalogueFilters>): str
 export function countActiveFilters(filters: CatalogueFilters): number {
   return (
     (filters.category ? 1 : 0) +
+    (filters.brand ? 1 : 0) +
     (filters.skinType ? 1 : 0) +
     (filters.concern ? 1 : 0) +
     (filters.maxPriceRupees ? 1 : 0) +

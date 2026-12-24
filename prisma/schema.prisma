@@ -244,7 +244,17 @@ model Product {
   ingredientListStatus IngredientListStatus @default(UNAVAILABLE)
   /// Full published ingredient list, verbatim, when ingredientListStatus = FULL.
   fullIngredientList   String?
+  /// Product photo (a file under /public), only where its reuse is permitted; see data/catalogue/README.md.
   imageUrl             String?
+  /// Pixel size of the stored photo, so the page can reserve its space.
+  imageWidth           Int?
+  imageHeight          Int?
+  imageAlt             String?
+  /// Credit, source page and licence shown with the photo, as its licence requires.
+  imageCredit          String?
+  imageSourceUrl       String?
+  imageLicense         String?
+  imageLicenseUrl      String?
   /// For USER_SUBMITTED products: the brand name as the user typed it. Such products are
   /// attached to the internal "user-added" brand so they never create public Brand rows.
   customBrandName      String?

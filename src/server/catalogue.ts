@@ -4,6 +4,8 @@ import { db } from "@/lib/db";
 import type { CatalogueFilters } from "@/lib/validation/catalogue";
 import {
   queryCatalogue,
+  queryCatalogueBrands,
+  queryCatalogueImages,
   queryCatalogueStats,
   queryPickerOptions,
   queryProductBySlug,
@@ -44,6 +46,22 @@ export async function getCatalogueStats() {
   cacheTag("catalogue");
   cacheLife("hours");
   return queryCatalogueStats(db);
+}
+
+/** Brands with public products, for the brand filter. */
+export async function getCatalogueBrands() {
+  "use cache";
+  cacheTag("catalogue");
+  cacheLife("hours");
+  return queryCatalogueBrands(db);
+}
+
+/** Product photos by slug. */
+export async function getCatalogueImages() {
+  "use cache";
+  cacheTag("catalogue");
+  cacheLife("hours");
+  return queryCatalogueImages(db);
 }
 
 /** The public catalogue in the recommendation engine's input shape. */

@@ -83,6 +83,15 @@ export async function seedCatalogue(db: Db, data: CatalogueData): Promise<SeedSu
       sourceUrl: p.sourceUrl,
       verificationStatus: p.verificationStatus,
       verifiedAt: p.verifiedAt ? catalogueDate(p.verifiedAt) : null,
+      // Photo and its credit; products without one keep NULLs (the app shows a neutral illustration).
+      imageUrl: p.image?.file ?? null,
+      imageWidth: p.image?.width ?? null,
+      imageHeight: p.image?.height ?? null,
+      imageAlt: p.image?.alt ?? null,
+      imageCredit: p.image?.credit ?? null,
+      imageSourceUrl: p.image?.sourceUrl ?? null,
+      imageLicense: p.image?.license ?? null,
+      imageLicenseUrl: p.image?.licenseUrl ?? null,
     };
 
     await db.$transaction(async (tx) => {

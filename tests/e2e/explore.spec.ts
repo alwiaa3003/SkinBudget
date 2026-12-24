@@ -66,6 +66,56 @@ test.describe("catalogue", () => {
     await expect(row).toContainText("Key ingredients only");
   });
 
+  test("filters by brand, alone and with a category", async ({ page }) => {
+    await page.goto("/explore");
+    const filters = page.getByRole("complementary", { name: "Filters" });
+    const brands = filters.getByRole("group", { name: "Brand", exact: true });
+    await brands.getByRole("button", { name: "CeraVe", exact: true }).click();
+    await expect(page).toHaveURL(/brand=cerave/);
+    await expect(brands.getByRole("button", { name: "CeraVe", exact: true })).toHaveAttribute("aria-pressed", "true");
+    const cards = page.getByRole("article");
+    await expect(page.locator("#results-heading")).toHaveText("12 products");
+    await expect(cards).toHaveCount(12);
+    // The brand shows as an uppercase eyebrow, and innerText reflects that.
+    for (const text of await cards.allInnerTexts()) expect(text).toMatch(/cerave/i);
+
+    await filters.getByRole("button", { name: "Cleansers" }).click();
+    await expect(page).toHaveURL(/category=cleanser/);
+    await expect(page).toHaveURL(/brand=cerave/);
+    await expect(cards).toHaveCount(5);
+
+    // Choosing All clears the brand but keeps the category.
+    await brands.getByRole("button", { name: "All" }).click();
+    await expect(page).not.toHaveURL(/brand=/);
+    await expect(page).toHaveURL(/category=cleanser/);
+    for (const text of await cards.allInnerTexts()) expect(text).toMatch(/Cleanser/);
+  });
+
+  test("shows the neutral illustration, never a broken image, and says when a price is missing", async ({ page }) => {
+    // No catalogue product has a licensed photo yet (see data/catalogue/README.md), so every card
+    // and page shows the category illustration in the same box a photo would use.
+    await page.goto("/explore?brand=cerave&category=cleanser");
+    const cards = page.getByRole("article");
+    await expect(cards).toHaveCount(5);
+    await expect(cards.getByRole("img", { name: "Product photo not available" })).toHaveCount(5);
+    await expect(page.locator("article img")).toHaveCount(0);
+
+    await page.goto("/explore/neutrogena-hydro-boost-water-gel-50g");
+    await expect(page.getByRole("heading", { level: 1, name: "Hydro Boost Hyaluronic Acid Water Gel" })).toBeVisible();
+    await expect(page.getByRole("img", { name: "Product photo not available" })).toBeVisible();
+    await expect(page.getByText(/^Photo:/)).toHaveCount(0);
+    await expect(page.getByText("Price unavailable").first()).toBeVisible();
+    await expect(page.getByText(/doesn.t have a verified price for this product yet, so it isn.t included in plans/)).toBeVisible();
+    await expect(page.getByText("Full ingredient list", { exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: /View source/ })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: /View product page/ })).toHaveAttribute("href", "https://www.neutrogena.in/face/moisturizers/hydro-boost-hyaluronic-acid-water-gel");
+
+    // A priced product from a newer brand still cites its price source.
+    await page.goto("/explore/simple-refreshing-facial-wash-150ml");
+    await expect(page.getByRole("link", { name: /View source/ })).toHaveAttribute("href", /^https:\/\/www\.simpleskincare\.in\//);
+    await expect(page.getByText(/Price checked on the brand.s website on/)).toBeVisible();
+  });
+
   test("shows an empty state when nothing matches, and can clear filters", async ({ page }) => {
     await page.goto("/explore?q=zzzz-nothing-matches");
     await expect(page.getByRole("heading", { name: "No products match" })).toBeVisible();

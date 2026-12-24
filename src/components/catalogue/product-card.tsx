@@ -6,7 +6,7 @@ import { formatSize } from "@/lib/format";
 import { CATEGORY_INFO, CLAIMS, type Claim } from "@/lib/vocabulary";
 import type { ProductSummary } from "@/server/catalogue-queries";
 import { PriceTag } from "./price-tag";
-import { ProductVisual } from "./product-visual";
+import { ProductImage } from "./product-image";
 
 /** Up to three short facts worth scanning on a card: SPF, then brand-stated claims. */
 function highlights(product: ProductSummary): string[] {
@@ -22,9 +22,11 @@ export function ProductCard({ product }: { product: ProductSummary }) {
   const actives = product.keyIngredients.slice(0, 2);
   return (
     <article className="group relative flex h-full overflow-hidden rounded-3xl border border-line bg-surface transition-[box-shadow,border-color] duration-200 hover:border-line-strong hover:shadow-soft sm:flex-col">
-      <ProductVisual
+      <ProductImage
+        image={product.image}
         category={product.category}
         size="sm"
+        sizes="(min-width: 1280px) 22rem, (min-width: 640px) 45vw, 7rem"
         className="w-28 shrink-0 self-stretch sm:aspect-[4/3] sm:w-auto sm:p-6"
       />
       <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">

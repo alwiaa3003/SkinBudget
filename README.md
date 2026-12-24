@@ -27,8 +27,8 @@ scores are not clinical ratings.
   monthly cost for each product.
 - **Compare**: up to four products side by side. Price, size, price per ml/g, monthly cost,
   key ingredients, brand claims, and fit with your profile. No equivalence claims.
-- **Explore**: the catalogue with search and filters; product pages with sourced prices and
-  a personal "how it fits you" panel.
+- **Explore**: the catalogue with search and filters (category, brand, skin type, concern,
+  price, claims); product pages with sourced prices and a personal "how it fits you" panel.
 - **Guests and accounts**: everything works as a guest. Creating an account (email and
   password, or Google when configured) moves the guest's profile, products and plans across.
   Export everything as JSON, or delete it, at any time.
@@ -160,7 +160,9 @@ single database whatever name the URL uses.
   - onboarding → plan → sign-up keeps the plan → edit → export → delete;
   - adding an owned product, swapping, skipping, changing the budget, comparing, product
     pages;
-  - catalogue filters; mobile menu; no horizontal scrolling on the main pages at phone width.
+  - catalogue, brand and price filters; product pages with and without a price; the
+    illustration shown where there's no photo; mobile menu; no horizontal scrolling on the
+    main pages at phone width.
 
 ## Project structure
 
@@ -221,19 +223,29 @@ PostgreSQL through Prisma. Migrations live in `prisma/migrations` and are applie
 ## Catalogue: sourcing and limits
 
 See [`data/catalogue/README.md`](data/catalogue/README.md). The catalogue has
-**74 real products from three brands**, recorded from each brand's own website on
+**107 real products from seven brands**, recorded from each brand's own website on
 24 December 2026:
 
-| Brand | Products | Cleansers | Moisturisers | Sunscreens | Treatments | Ingredient lists |
-| --- | ---: | ---: | ---: | ---: | ---: | --- |
-| The Derma Co | 57 | 18 | 11 | 12 | 16 | Key ingredients only |
-| Foxtale | 15 | 3 | 4 | 4 | 4 | Full, as published |
-| Minimalist | 2 | 2 | 0 | 0 | 0 | Full, as published |
+| Brand | Products | Cleansers | Moisturisers | Sunscreens | Treatments | Full lists | Priced |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| The Derma Co | 57 | 18 | 11 | 12 | 16 | 0 | 57 |
+| Foxtale | 15 | 3 | 4 | 4 | 4 | 15 | 15 |
+| Minimalist | 2 | 2 | 0 | 0 | 0 | 2 | 2 |
+| Simple | 2 | 2 | 0 | 0 | 0 | 0 | 2 |
+| Cetaphil | 8 | 4 | 2 | 0 | 2 | 6 | 0 |
+| Neutrogena | 11 | 4 | 4 | 1 | 2 | 10 | 0 |
+| CeraVe | 12 | 5 | 3 | 2 | 2 | 2 | 0 |
+| **Total** | **107** | **38** | **24** | **19** | **26** | **35** | **76** |
+
+Cetaphil, Neutrogena and CeraVe don't show prices on their Indian websites. Their 31 products
+can be browsed, filtered and compared, but the planner only recommends products with a
+verified price, so plans draw on the 76 priced products.
 
 Every product has:
 
 - its source URL and check date;
-- prices as listed (MRP recorded where a higher one is listed, never coupon prices);
+- prices as listed, where the brand lists one (MRP recorded where a higher one is listed,
+  never coupon prices);
 - brand claims attributed to the brand;
 - an honest ingredient-list status: `FULL` only where the brand publishes the complete list
   (copied verbatim), otherwise `KEY_ONLY`.
@@ -242,10 +254,18 @@ Nothing is invented. Fields the source doesn't state are left empty, and the UI 
 "Not stated by the brand".
 
 Each brand's `robots.txt` and agent guidance were checked first, and each page was read
-once, slowly. Minimalist refused further requests after two product pages, so it contributes
-only two cleansers. Plum's agent rules require a request-signing method this project doesn't
-have, so no Plum pages were read. Coverage is still uneven, and the catalogue README lists
-the gaps.
+once, slowly. Minimalist and Simple refused further requests after two product pages each,
+so each contributes only two cleansers. Plum, Dot & Key, The Deconstruct and Re'equil ask AI
+agents to sign requests with a method this project doesn't have, so none of their pages were
+read. No official Indian Bioderma site could be reached. Coverage is still uneven, and the
+catalogue README lists the gaps.
+
+**Product photos.** The app can show a product photo with its credit and licence. It uses
+`next/image` with local files only and a fixed-size box, so there's no layout shift, and it
+falls back to a neutral illustration. No photos are in use yet. The brands' terms don't permit
+reuse. Openly licensed photos from Open Beauty Facts were tried, then withdrawn before commit,
+because that site's `robots.txt` asks AI agents not to access it. The catalogue README
+describes this and how to add photos properly.
 
 ## Deploying (Vercel + Neon, free tiers)
 
@@ -272,13 +292,15 @@ the gaps.
 
 ## Known limitations
 
-- **Uneven catalogue** (see above). Most products are from one brand, Minimalist has only
-  two cleansers, and The Derma Co's 57 products record key ingredients only. Plans can only be as
-  good as the catalogue.
+- **Uneven catalogue** (see above). Over half the products are from one brand, Minimalist and
+  Simple have only two cleansers each, and 72 products record key ingredients only. Only 76
+  products have a price, so plans draw on four brands. Plans can only be as good as the
+  catalogue.
 - **Prices go stale.** They were checked on 24 December 2026. After 90 days they're flagged as
   possibly outdated and score lower until re-checked. Refreshing prices is a manual, dated
   update.
-- **No product photos.** Neutral illustrations are shown instead of guessed images.
+- **No product photos yet.** Neutral illustrations are shown instead of guessed or
+  unlicensed images (see the catalogue section).
 - **No password reset or email verification.** Both need an email-sending service, which this
   free-tier build doesn't include.
 - **Google sign-in** works when configured but hasn't been tested against a live Google

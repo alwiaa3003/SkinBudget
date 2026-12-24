@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { validateCatalogue } from "@/lib/catalogue/schema";
+import { DEFAULT_ENGINE_CONFIG } from "@/lib/engine/config";
 import { familyStatus } from "@/lib/engine/families";
+import { hardExclusions } from "@/lib/engine/filter";
 import { generatePlan } from "@/lib/engine/plan";
 import { readCatalogueFiles } from "@/server/catalogue-seed";
 import { AVOIDABLE_FAMILIES, CONCERNS, PREFERABLE_FAMILIES, PRODUCT_PREFERENCE_KEYS, SKIN_TYPES } from "@/lib/vocabulary";
@@ -76,16 +78,33 @@ describe("the multi-brand catalogue", () => {
     ...plan.categories.flatMap((c) => c.alternatives.map((a) => a.candidate.product.id)),
   ];
 
-  it("puts products from every brand into some plans", () => {
+  it("considers every brand with a priced product, and never recommends an unpriced one", () => {
     const random = mulberry32(2026);
-    const seen = new Set<string>();
+    const purchased = new Set<string>();
+    const shown = new Set<string>();
     for (let run = 0; run < 200; run++) {
       const p = profile({ skinType: SKIN_TYPES[Math.floor(random() * SKIN_TYPES.length)]!, concerns: pick(random, CONCERNS, 3) });
       const rupees = 300 + Math.floor(random() * 40) * 50;
       const plan = generatePlan(input({ catalogue, profile: p, budget: { monthlyBudgetPaise: rupees * 100, mode: "STRICT", flexPercent: 0 } }));
-      for (const x of plan.purchases) seen.add(x.candidate.product.brandName);
+      for (const x of plan.purchases) purchased.add(x.candidate.product.brandName);
+      for (const id of recommendedIds(plan)) {
+        const product = byId.get(id)!;
+        expect(product.price?.verifiedAt, `run ${run} ${id}`).toBeTruthy();
+        shown.add(product.brandName);
+      }
     }
-    expect([...seen].sort()).toEqual([...new Set(catalogue.map((p) => p.brandName))].sort());
+    // Some brands publish no prices, so their products can be browsed but never planned.
+    const pricedBrands = new Set(catalogue.filter((p) => p.price?.verifiedAt).map((p) => p.brandName));
+    expect(pricedBrands.size).toBeLessThan(new Set(catalogue.map((p) => p.brandName)).size);
+    expect([...shown].sort()).toEqual([...pricedBrands].sort());
+    expect([...purchased]).toEqual(expect.arrayContaining(["The Derma Co", "Foxtale", "Minimalist"]));
+  });
+
+  it("excludes products without a verified price, whatever else they match", () => {
+    const ctx = { profile: profile({ skinType: "DRY" }), config: DEFAULT_ENGINE_CONFIG, now: new Date() };
+    const unpriced = catalogue.filter((p) => !p.price);
+    expect(unpriced.length).toBeGreaterThan(0);
+    for (const p of unpriced) expect(hardExclusions(p, ctx).map((r) => r.kind), p.id).toContain("no-verified-price");
   });
 
   it("excludes products whose published full list contains an avoided ingredient", () => {
@@ -99,6 +118,19 @@ describe("the multi-brand catalogue", () => {
         for (const id of recommendedIds(plan)) expect(familyStatus(byId.get(id)!, avoided), `${avoided} ${skinType} ${id}`).not.toBe("present");
       }
     }
+  });
+
+  it("reads the newer brands' full lists for avoided ingredients", () => {
+    const status = (id: string, family: string) => familyStatus(byId.get(id)!, family);
+    // Homosalate, octocrylene, avobenzone and friends.
+    expect(status("neutrogena-ultra-sheer-dry-touch-sunscreen-spf50-30g", "chemical-uv-filter")).toBe("present");
+    // 3-O-ethyl ascorbic acid is a vitamin C derivative.
+    expect(status("cetaphil-bright-healthy-radiance-perfecting-serum-30ml", "vitamin-c")).toBe("present");
+    expect(status("cetaphil-oily-skin-cleanser-118ml", "fragrance")).toBe("present");
+    expect(status("cetaphil-gentle-skin-cleanser-118ml", "fragrance")).toBe("absent");
+    expect(status("cerave-sa-smoothing-cleanser-236ml", "bha")).toBe("present");
+    // A key-only list says nothing about what else is in the bottle.
+    expect(status("cerave-blemish-control-gel-40ml", "essential-oils")).toBe("unknown");
   });
 
   it("never treats a key-ingredients-only list as proof that something is absent", () => {

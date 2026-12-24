@@ -17,6 +17,7 @@ import type { CategoryReport, PlanResult, PlanWarning, PriorityLabel } from "@/l
 import { familyLabel, listFormat } from "@/lib/engine/explain";
 import { formatDate, formatINR, formatINREstimate } from "@/lib/format";
 import { CATEGORY_INFO, CONCERN_INFO, SKIN_TYPE_INFO } from "@/lib/vocabulary";
+import { getCatalogueImages } from "@/server/catalogue";
 import { getLatestPlan } from "@/server/plan";
 import { getProfileAndBudget } from "@/server/profile";
 import { getViewer } from "@/server/session";
@@ -132,7 +133,7 @@ async function PlanContent() {
     );
   }
 
-  const saved = await getLatestPlan(db, viewer.id);
+  const [saved, images] = await Promise.all([getLatestPlan(db, viewer.id), getCatalogueImages()]);
   if (!saved) {
     return (
       <>
@@ -232,7 +233,12 @@ async function PlanContent() {
                   </div>
                   <div className="mt-3 space-y-4">
                     {group.items.map((item) => (
-                      <PurchaseCard key={`${item.category}-${item.tier}`} item={item} report={reportFor(item.category)} />
+                      <PurchaseCard
+                        key={`${item.category}-${item.tier}`}
+                        item={item}
+                        report={reportFor(item.category)}
+                        image={images[item.candidate.product.slug] ?? null}
+                      />
                     ))}
                   </div>
                 </div>

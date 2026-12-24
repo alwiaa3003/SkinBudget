@@ -3,7 +3,7 @@ import Link from "next/link";
 import { io } from "next/cache";
 import { Suspense, type ReactNode } from "react";
 import { ColumnsIcon, XIcon } from "lucide-react";
-import { ProductVisual } from "@/components/catalogue/product-visual";
+import { ProductImage } from "@/components/catalogue/product-image";
 import { ComparePicker } from "@/components/compare/compare-picker";
 import { SwapButton } from "@/components/plan/plan-controls";
 import { fitScore } from "@/components/plan/plan-format";
@@ -21,7 +21,7 @@ import type { EngineProduct } from "@/lib/engine/types";
 import { formatDate, formatINR, formatINREstimate, formatSize } from "@/lib/format";
 import { getPriceFreshness } from "@/lib/pricing";
 import { CATEGORY_INFO, CLAIMS, CONCERN_INFO, SKIN_TYPE_INFO, type Claim } from "@/lib/vocabulary";
-import { getEngineCatalogue, getPickerOptions } from "@/server/catalogue";
+import { getCatalogueImages, getEngineCatalogue, getPickerOptions } from "@/server/catalogue";
 import { getLatestPlan } from "@/server/plan";
 import { getProfileAndBudget } from "@/server/profile";
 import { getViewer } from "@/server/session";
@@ -48,7 +48,12 @@ const dash = <span className="text-muted-foreground">Not stated</span>;
 async function CompareContent({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const params = await searchParams;
   const ids = parseCompareIds(params.ids);
-  const [catalogue, options, viewer] = await Promise.all([getEngineCatalogue(), getPickerOptions(), getViewer()]);
+  const [catalogue, options, viewer, images] = await Promise.all([
+    getEngineCatalogue(),
+    getPickerOptions(),
+    getViewer(),
+    getCatalogueImages(),
+  ]);
   const products = ids.map((id) => catalogue.find((p) => p.id === id)).filter((p): p is EngineProduct => Boolean(p));
   const { profile, budget } = viewer ? await getProfileAndBudget(db, viewer.id) : { profile: null, budget: null };
   const plan = viewer ? await getLatestPlan(db, viewer.id) : null;
@@ -93,7 +98,13 @@ async function CompareContent({ searchParams }: { searchParams: Promise<Record<s
                 <td className="sticky left-0 z-10 bg-surface" />
                 {products.map((p) => (
                   <th key={p.id} scope="col" className="min-w-[11rem] py-5 pr-5 text-left font-normal">
-                    <ProductVisual category={p.category} size="sm" className="mb-3 aspect-[4/3] w-full max-w-44 rounded-2xl" />
+                    <ProductImage
+                      image={images[p.slug] ?? null}
+                      category={p.category}
+                      size="sm"
+                      sizes="11rem"
+                      className="mb-3 aspect-[4/3] w-full max-w-44 rounded-2xl"
+                    />
                     <p className="text-xs text-muted-foreground">{p.brandName}</p>
                     <p className="mt-0.5 text-sm leading-snug font-medium text-ink">
                       <Link href={`/explore/${p.slug}`} className="hover:underline">

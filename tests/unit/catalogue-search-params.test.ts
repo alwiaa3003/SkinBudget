@@ -16,6 +16,7 @@ describe("parseCatalogueSearchParams", () => {
       parseCatalogueSearchParams({
         q: "  niacinamide ",
         category: "sunscreen",
+        brand: " The-Derma-Co ",
         skin: "oily",
         concern: "dark-spots",
         max: "500",
@@ -25,6 +26,7 @@ describe("parseCatalogueSearchParams", () => {
     ).toEqual({
       q: "niacinamide",
       category: "SUNSCREEN",
+      brand: "the-derma-co",
       skinType: "OILY",
       concern: "DARK_SPOTS",
       maxPriceRupees: 500,
@@ -37,6 +39,7 @@ describe("parseCatalogueSearchParams", () => {
     expect(
       parseCatalogueSearchParams({
         category: "shampoo",
+        brand: "../derma co",
         skin: "unsure", // valid for profiles, but not a product filter
         concern: "wrinkles",
         max: "cheap",
@@ -69,6 +72,7 @@ describe("catalogueFiltersToQuery", () => {
     const filters = {
       q: "vitamin c",
       category: "TREATMENT",
+      brand: "cerave",
       skinType: "COMBINATION",
       concern: "LARGE_PORES",
       maxPriceRupees: 750,
@@ -94,8 +98,9 @@ describe("countActiveFilters", () => {
         q: "gel",
         sort: "price-desc",
         category: "CLEANSER",
+        brand: "simple",
         claims: ["oil-free", "soap-free"],
       }),
-    ).toBe(3);
+    ).toBe(4);
   });
 });

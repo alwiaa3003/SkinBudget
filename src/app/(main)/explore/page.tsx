@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatDate } from "@/lib/format";
 import { parseCatalogueSearchParams } from "@/lib/validation/catalogue";
-import { getCatalogue, getCatalogueStats } from "@/server/catalogue";
+import { getCatalogue, getCatalogueBrands, getCatalogueStats } from "@/server/catalogue";
 
 export const metadata: Metadata = {
   title: "Explore products",
@@ -23,6 +23,7 @@ async function CatalogueIntro() {
     <p>
       {stats.total} products from {stats.brands} {stats.brands === 1 ? "brand" : "brands"}, with key ingredients
       as stated by the brand.
+      {stats.withVerifiedPrice < stats.total && <> {stats.withVerifiedPrice} have a price checked against a source.</>}
       {stats.lastVerifiedAt && <> Prices last checked {formatDate(stats.lastVerifiedAt)}.</>}
     </p>
   );
@@ -30,10 +31,10 @@ async function CatalogueIntro() {
 
 async function CatalogueResults({ searchParams }: { searchParams: PageProps<"/explore">["searchParams"] }) {
   const filters = parseCatalogueSearchParams(await searchParams);
-  const products = await getCatalogue(filters);
+  const [products, brands] = await Promise.all([getCatalogue(filters), getCatalogueBrands()]);
 
   return (
-    <CatalogueShell filters={filters} resultCount={products.length}>
+    <CatalogueShell filters={filters} brands={brands} resultCount={products.length}>
       {products.length === 0 ? (
         <EmptyState
           icon={<SearchXIcon />}

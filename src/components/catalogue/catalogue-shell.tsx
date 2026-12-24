@@ -30,6 +30,7 @@ import {
   PRODUCT_SKIN_TYPES,
   SKIN_TYPE_INFO,
 } from "@/lib/vocabulary";
+import type { CatalogueBrand } from "@/server/catalogue-queries";
 
 const PRICE_CAPS = [300, 500, 750, 1000];
 
@@ -60,7 +61,15 @@ function FilterSection({ title, children, note }: { title: string; children: Rea
   );
 }
 
-function FilterPanel({ filters, apply }: { filters: CatalogueFilters; apply: (n: Partial<CatalogueFilters>) => void }) {
+function FilterPanel({
+  filters,
+  brands,
+  apply,
+}: {
+  filters: CatalogueFilters;
+  brands: CatalogueBrand[];
+  apply: (n: Partial<CatalogueFilters>) => void;
+}) {
   return (
     <div className="space-y-5">
       <FilterSection title="Category">
@@ -79,6 +88,25 @@ function FilterPanel({ filters, apply }: { filters: CatalogueFilters; apply: (n:
           ))}
         </ChipGroup>
       </FilterSection>
+
+      {brands.length > 1 && (
+        <FilterSection title="Brand">
+          <ChipGroup label="Brand">
+            <SelectionChip selected={filters.brand === null} onToggle={() => apply({ brand: null })}>
+              All
+            </SelectionChip>
+            {brands.map((b) => (
+              <SelectionChip
+                key={b.slug}
+                selected={filters.brand === b.slug}
+                onToggle={() => apply({ brand: filters.brand === b.slug ? null : b.slug })}
+              >
+                {b.name}
+              </SelectionChip>
+            ))}
+          </ChipGroup>
+        </FilterSection>
+      )}
 
       <FilterSection title="Skin type" note="As stated by the brand. Many products don't say, so this narrows results a lot.">
         <ChipGroup label="Skin type">
@@ -211,10 +239,13 @@ function SearchBox({ value, onSearch }: { value: string; onSearch: (q: string) =
 
 export function CatalogueShell({
   filters,
+  brands,
   resultCount,
   children,
 }: {
   filters: CatalogueFilters;
+  /** Brands with products in the catalogue, for the brand filter. */
+  brands: CatalogueBrand[];
   resultCount: number;
   children: ReactNode;
 }) {
@@ -227,7 +258,7 @@ export function CatalogueShell({
     <div className="grid gap-10 lg:grid-cols-[17rem_1fr]">
       <aside className="hidden lg:block" aria-label="Filters">
         <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pr-2 pb-8">
-          <FilterPanel filters={filters} apply={apply} />
+          <FilterPanel filters={filters} brands={brands} apply={apply} />
         </div>
       </aside>
 
@@ -252,7 +283,7 @@ export function CatalogueShell({
                   <SheetDescription>Results update as you choose.</SheetDescription>
                 </SheetHeader>
                 <div className="overflow-y-auto px-5 py-5">
-                  <FilterPanel filters={filters} apply={apply} />
+                  <FilterPanel filters={filters} brands={brands} apply={apply} />
                 </div>
                 <SheetFooter className="flex-row border-t border-line px-5 py-4">
                   <Button

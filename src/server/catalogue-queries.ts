@@ -13,6 +13,18 @@ export interface ProductPriceView {
   sourceUrl: string | null;
 }
 
+/** A product photo with the credit and licence that must be shown with it. */
+export interface ProductImageView {
+  url: string;
+  width: number;
+  height: number;
+  alt: string;
+  credit: string | null;
+  sourceUrl: string | null;
+  license: string | null;
+  licenseUrl: string | null;
+}
+
 export interface ProductSummary {
   id: string;
   slug: string;
@@ -31,6 +43,8 @@ export interface ProductSummary {
   spf: number | null;
   paRating: string | null;
   verificationStatus: "VERIFIED" | "UNVERIFIED" | "USER_SUBMITTED";
+  /** Null when no photo can be shown; the UI then uses a neutral illustration. */
+  image: ProductImageView | null;
 }
 
 const summaryInclude = {
@@ -60,6 +74,31 @@ function toPriceView(
   };
 }
 
+export function toImageView(p: {
+  name: string;
+  imageUrl: string | null;
+  imageWidth: number | null;
+  imageHeight: number | null;
+  imageAlt: string | null;
+  imageCredit: string | null;
+  imageSourceUrl: string | null;
+  imageLicense: string | null;
+  imageLicenseUrl: string | null;
+}): ProductImageView | null {
+  // Only local files are shown, and only with known dimensions (so the page reserves their space).
+  if (!p.imageUrl || !p.imageUrl.startsWith("/images/products/") || !p.imageWidth || !p.imageHeight) return null;
+  return {
+    url: p.imageUrl,
+    width: p.imageWidth,
+    height: p.imageHeight,
+    alt: p.imageAlt ?? p.name,
+    credit: p.imageCredit,
+    sourceUrl: p.imageSourceUrl,
+    license: p.imageLicense,
+    licenseUrl: p.imageLicenseUrl,
+  };
+}
+
 function toSummary(p: ProductWithSummary, now: Date): ProductSummary {
   // Ingredients listed with a stated concentration first (they're the headline actives).
   const keyIngredients = p.ingredients
@@ -84,6 +123,7 @@ function toSummary(p: ProductWithSummary, now: Date): ProductSummary {
     spf: p.spf,
     paRating: p.paRating,
     verificationStatus: p.verificationStatus,
+    image: toImageView(p),
   };
 }
 
@@ -96,6 +136,7 @@ const publicCatalogue = {
 export function buildCatalogueWhere(filters: CatalogueFilters): Prisma.ProductWhereInput {
   const and: Prisma.ProductWhereInput[] = [publicCatalogue];
   if (filters.category) and.push({ category: filters.category });
+  if (filters.brand) and.push({ brand: { slug: filters.brand } });
   if (filters.skinType) and.push({ suitableSkinTypes: { has: filters.skinType } });
   if (filters.concern) and.push({ targetConcerns: { has: filters.concern } });
   if (filters.claims.length > 0) and.push({ claims: { hasEvery: filters.claims } });
@@ -213,14 +254,17 @@ export interface CatalogueStats {
   brands: number;
   /** Products whose facts cite a source URL. */
   withSource: number;
+  /** Products with at least one price checked against a source; only these can be planned. */
+  withVerifiedPrice: number;
   lastVerifiedAt: Date | null;
 }
 
 export async function queryCatalogueStats(db: Db): Promise<CatalogueStats> {
-  const [groups, brands, withSource, latest] = await Promise.all([
+  const [groups, brands, withSource, withVerifiedPrice, latest] = await Promise.all([
     db.product.groupBy({ by: ["category"], where: publicCatalogue, _count: { _all: true } }),
     db.brand.count({ where: { products: { some: publicCatalogue } } }),
     db.product.count({ where: { ...publicCatalogue, sourceUrl: { not: null } } }),
+    db.product.count({ where: { ...publicCatalogue, prices: { some: { verifiedAt: { not: null } } } } }),
     db.productPrice.aggregate({ _max: { verifiedAt: true }, where: { product: publicCatalogue } }),
   ]);
   const byCategory: Record<CategoryValue, number> = { CLEANSER: 0, MOISTURISER: 0, SUNSCREEN: 0, TREATMENT: 0 };
@@ -230,8 +274,50 @@ export async function queryCatalogueStats(db: Db): Promise<CatalogueStats> {
     byCategory,
     brands,
     withSource,
+    withVerifiedPrice,
     lastVerifiedAt: latest._max.verifiedAt,
   };
+}
+
+export interface CatalogueBrand {
+  slug: string;
+  name: string;
+  productCount: number;
+}
+
+/** Brands with at least one public catalogue product, for the brand filter. */
+export async function queryCatalogueBrands(db: Db): Promise<CatalogueBrand[]> {
+  const rows = await db.brand.findMany({
+    where: { products: { some: publicCatalogue } },
+    select: { slug: true, name: true, _count: { select: { products: { where: publicCatalogue } } } },
+    orderBy: { name: "asc" },
+  });
+  return rows.map((b) => ({ slug: b.slug, name: b.name, productCount: b._count.products }));
+}
+
+/** Photos of public products, by slug (for pages built from engine data, such as Compare and Plan). */
+export async function queryCatalogueImages(db: Db): Promise<Record<string, ProductImageView>> {
+  const rows = await db.product.findMany({
+    where: { ...publicCatalogue, imageUrl: { not: null } },
+    select: {
+      slug: true,
+      name: true,
+      imageUrl: true,
+      imageWidth: true,
+      imageHeight: true,
+      imageAlt: true,
+      imageCredit: true,
+      imageSourceUrl: true,
+      imageLicense: true,
+      imageLicenseUrl: true,
+    },
+  });
+  const out: Record<string, ProductImageView> = {};
+  for (const row of rows) {
+    const image = toImageView(row);
+    if (image) out[row.slug] = image;
+  }
+  return out;
 }
 
 export interface PickerOptionRow {

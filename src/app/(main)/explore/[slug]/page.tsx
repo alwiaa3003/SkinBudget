@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { ArrowLeftIcon, ExternalLinkIcon, InfoIcon } from "lucide-react";
 import { FreshnessNote, PriceTag } from "@/components/catalogue/price-tag";
 import { ProductPersonalPanel, ProductPersonalPanelSkeleton } from "@/components/catalogue/product-personal-panel";
-import { ProductVisual } from "@/components/catalogue/product-visual";
+import { ProductImage, ProductImageCredit } from "@/components/catalogue/product-image";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -59,7 +59,17 @@ async function ProductDetails({ params }: { params: PageProps<"/explore/[slug]">
 
   return (
     <div className={detailGrid}>
-      <ProductVisual category={product.category} size="lg" className="aspect-square rounded-[2rem] lg:sticky lg:top-24" />
+      <div className="lg:sticky lg:top-24 lg:self-start">
+        <ProductImage
+          image={product.image}
+          category={product.category}
+          size="lg"
+          sizes="(min-width: 1024px) 40vw, 100vw"
+          preload
+          className="aspect-square rounded-[2rem]"
+        />
+        {product.image && <ProductImageCredit image={product.image} className="mt-3 px-1" />}
+      </div>
 
       <div>
         <p className="eyebrow">{product.brand.name}</p>
@@ -70,6 +80,27 @@ async function ProductDetails({ params }: { params: PageProps<"/explore/[slug]">
 
         <div className="mt-7 rounded-3xl border border-line bg-surface p-6">
           <PriceTag price={price} sizeValue={product.sizeValue} sizeUnit={product.sizeUnit} size="lg" />
+          {!price && (
+            <p className="mt-4 border-t border-line pt-4 text-sm leading-relaxed text-muted-foreground">
+              SkinBudget doesn&apos;t have a verified price for this product yet, so it isn&apos;t included in
+              plans. Check a retailer for the current price.
+              {product.sourceUrl && product.verifiedAt && (
+                <>
+                  {" "}
+                  The details below were checked on the brand&apos;s page on {formatDate(product.verifiedAt)}.{" "}
+                  <a
+                    href={product.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    className="inline-flex items-center gap-1 font-medium text-sage-strong underline-offset-4 hover:underline"
+                  >
+                    View product page <ExternalLinkIcon className="size-3.5" aria-hidden="true" />
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                </>
+              )}
+            </p>
+          )}
           {price && (
             <p className="mt-4 border-t border-line pt-4 text-sm leading-relaxed text-muted-foreground">
               {price.verifiedAt ? (

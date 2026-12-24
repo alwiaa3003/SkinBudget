@@ -3525,5 +3525,1295 @@
         "verifiedAt": "2026-12-24"
       }
     ]
+  },
+  {
+    "slug": "simple-refreshing-facial-wash-150ml",
+    "brand": "simple",
+    "name": "Kind to Skin Refreshing Facial Wash",
+    "category": "CLEANSER",
+    "sizeValue": 150,
+    "sizeUnit": "ML",
+    "description": "Soap-free gel face wash with pro-vitamin B5, vitamin E, pro amino acids and glycerin. The brand says it suits all skin types, including sensitive skin, and is non-comedogenic.",
+    "keyIngredients": [
+      {
+        "ingredient": "panthenol"
+      },
+      {
+        "ingredient": "vitamin-e"
+      },
+      {
+        "ingredient": "glycerin"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "OILY",
+      "DRY",
+      "COMBINATION",
+      "NORMAL",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [
+      "DRYNESS"
+    ],
+    "claims": [
+      "soap-free",
+      "non-comedogenic"
+    ],
+    "texture": null,
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.simpleskincare.in/products/simple-kind-to-skin-refreshing-facial-wash-150ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Simple Refreshing Face Wash for All Skin Types, 150ml",
+    "prices": [
+      {
+        "pricePaise": 49000,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://www.simpleskincare.in/products/simple-kind-to-skin-refreshing-facial-wash-150ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "simple-moisturising-facial-wash-150ml",
+    "brand": "simple",
+    "name": "Kind to Skin Moisturising Facial Wash",
+    "category": "CLEANSER",
+    "sizeValue": 150,
+    "sizeUnit": "ML",
+    "description": "Face wash with pro-vitamin B5 and vitamin E that the brand says cleanses without stripping the skin's natural moisture. Made, the brand says, for dry and sensitive skin. Marked out of stock when the price was checked.",
+    "keyIngredients": [
+      {
+        "ingredient": "panthenol"
+      },
+      {
+        "ingredient": "vitamin-e"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "DRY",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [],
+    "claims": [],
+    "texture": null,
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.simpleskincare.in/products/moisturising-facial-wash-with-pro-vit-b5-vit-e-150ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Simple Moisturising Face Wash for Dry and Sensitive Skin, 150ml",
+    "prices": [
+      {
+        "pricePaise": 49000,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://www.simpleskincare.in/products/moisturising-facial-wash-with-pro-vit-b5-vit-e-150ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "cetaphil-gentle-skin-cleanser-118ml",
+    "brand": "cetaphil",
+    "name": "Gentle Skin Cleanser",
+    "category": "CLEANSER",
+    "sizeValue": 118,
+    "sizeUnit": "ML",
+    "description": "Creamy cleanser with niacinamide, panthenol and glycerin that the brand says removes dirt and make-up while protecting against dryness. Also sold in 236 ml, 473 ml and 1000 ml.",
+    "keyIngredients": [
+      {
+        "ingredient": "niacinamide"
+      },
+      {
+        "ingredient": "panthenol"
+      },
+      {
+        "ingredient": "glycerin"
+      }
+    ],
+    "ingredientListStatus": "FULL",
+    "fullIngredientList": "Aqua, Glycerin, Cetearyl Alcohol, Panthenol, Niacinamide, Pantolactone, Xanthan Gum, Sodium Cocoyl Isethionate, Sodium Benzoate, Citric Acid.",
+    "suitableSkinTypes": [
+      "DRY",
+      "NORMAL",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [
+      "DRYNESS"
+    ],
+    "claims": [
+      "fragrance-free",
+      "non-comedogenic"
+    ],
+    "texture": "cream",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.cetaphil.in/products/cleansers/gentle-skin-cleanser/8906005274105.html",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Gentle Skin Cleanser",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "cetaphil-soothing-foam-wash-200ml",
+    "brand": "cetaphil",
+    "name": "Soothing Foam Wash",
+    "category": "CLEANSER",
+    "sizeValue": 200,
+    "sizeUnit": "ML",
+    "description": "Foaming cleanser with ceramides to maintain hydration and allantoin to soothe, according to the brand. The page lists key ingredients only.",
+    "keyIngredients": [
+      {
+        "ingredient": "ceramides"
+      },
+      {
+        "ingredient": "allantoin"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "DRY",
+      "NORMAL",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [
+      "DRYNESS"
+    ],
+    "claims": [
+      "soap-free",
+      "fragrance-free",
+      "non-comedogenic"
+    ],
+    "texture": "foam",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.cetaphil.in/products/cleansers/cetaphil-soothing-foam-wash-200-ml-for-dry-to-normal-skin-with-ceramides/3499320016001.html",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Cetaphil Soothing Foam Wash 200 ml for Dry to Normal Skin with Ceramides",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "cetaphil-hydrating-foaming-cream-cleanser-236ml",
+    "brand": "cetaphil",
+    "name": "Hydrating Foaming Cream Cleanser",
+    "category": "CLEANSER",
+    "sizeValue": 236,
+    "sizeUnit": "ML",
+    "description": "Cream-to-foam cleanser with niacinamide, aloe vera and glycerin that the brand says removes dirt, oil and make-up without drying the skin. The page lists key ingredients only.",
+    "keyIngredients": [
+      {
+        "ingredient": "niacinamide"
+      },
+      {
+        "ingredient": "aloe-vera"
+      },
+      {
+        "ingredient": "glycerin"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "DRY",
+      "NORMAL",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [
+      "DRYNESS"
+    ],
+    "claims": [
+      "fragrance-free",
+      "non-comedogenic"
+    ],
+    "texture": null,
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.cetaphil.in/products/cleansers/cetaphil-hydrating-foaming-cream-cleanser-236-ml-for-dry-to-normal-sensitive-skin-with-niacinamide%2C-aloevera-and-glycerin/3499320016018.html",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Cetaphil Hydrating Foaming Cream Cleanser 236 ml for Dry to Normal Sensitive Skin with Niacinamide, Aloevera and Glycerin",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "cetaphil-oily-skin-cleanser-118ml",
+    "brand": "cetaphil",
+    "name": "Oily Skin Cleanser",
+    "category": "CLEANSER",
+    "sizeValue": 118,
+    "sizeUnit": "ML",
+    "description": "Low-lather gel cleanser with niacinamide and panthenol that the brand says deep cleans and minimises the look of pores. Also sold in 236 ml. Its ingredient list includes fragrance.",
+    "keyIngredients": [
+      {
+        "ingredient": "niacinamide"
+      },
+      {
+        "ingredient": "panthenol"
+      }
+    ],
+    "ingredientListStatus": "FULL",
+    "fullIngredientList": "Aqua, Glycerin, Cocamidopropyl Betaine, Disodium Laureth Sulfosuccinate, Sodium Cocoamphoacetate, Panthenol, Niacinamide, Pantolactone, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Sodium Benzoate, Parfum, Amyl Cinnamal, Citronellol, Geraniol, Hydroxycitronellal, Linalool, Sodium Chloride, Citric Acid.",
+    "suitableSkinTypes": [
+      "COMBINATION",
+      "OILY",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [
+      "LARGE_PORES"
+    ],
+    "claims": [
+      "oil-free",
+      "non-comedogenic"
+    ],
+    "texture": "gel",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.cetaphil.in/products/cleansers/oily-skin-cleanser/8906005274090.html",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Oily Skin Cleanser",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "cetaphil-moisturising-lotion-118ml",
+    "brand": "cetaphil",
+    "name": "Moisturising Lotion",
+    "category": "MOISTURISER",
+    "sizeValue": 118,
+    "sizeUnit": "ML",
+    "description": "Lightweight lotion with niacinamide, panthenol and glycerin that the brand says gives 48-hour hydration. Also sold in 236 ml and 473 ml.",
+    "keyIngredients": [
+      {
+        "ingredient": "niacinamide"
+      },
+      {
+        "ingredient": "panthenol"
+      },
+      {
+        "ingredient": "glycerin"
+      }
+    ],
+    "ingredientListStatus": "FULL",
+    "fullIngredientList": "Aqua, Glycerin, Isopropyl Palmitate, Cetearyl Alcohol, Ceteareth-20, Panthenol, Niacinamide, Tocopheryl Acetate, Dimethicone, Persea Gratissima Oil, Helianthus Annuus Seed Oil, Pantolactone, Glyceryl Stearate, Sodium Benzoate, Benzyl Alcohol, Citric Acid.",
+    "suitableSkinTypes": [
+      "NORMAL",
+      "COMBINATION",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [
+      "DRYNESS"
+    ],
+    "claims": [
+      "fragrance-free",
+      "non-comedogenic"
+    ],
+    "texture": "lotion",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.cetaphil.in/products-1/cetaphil-moisturising-lotion/8906005271623.html",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Cetaphil Moisturising Lotion",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "cetaphil-moisturising-cream-100g",
+    "brand": "cetaphil",
+    "name": "Moisturising Cream",
+    "category": "MOISTURISER",
+    "sizeValue": 100,
+    "sizeUnit": "G",
+    "description": "Rich cream with niacinamide, panthenol and glycerin that the brand says gives intense 48-hour hydration. Also sold in 250 g and 453 g.",
+    "keyIngredients": [
+      {
+        "ingredient": "niacinamide"
+      },
+      {
+        "ingredient": "panthenol"
+      },
+      {
+        "ingredient": "glycerin"
+      }
+    ],
+    "ingredientListStatus": "FULL",
+    "fullIngredientList": "Aqua, Glycerin, Petrolatum, Dicaprylyl Ether, Dimethicone, Glyceryl Stearate, Cetyl Alcohol, Helianthus Annuus Seed Oil, Peg-30 Stearate, Panthenol, Niacinamide, Prunus Amygdalus Dulcis Oil, Tocopherol, Tocopheryl Acetate, Pantolactone, Dimethiconol, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Carbomer, Propylene Glycol, Bht, Disodium Edta, Benzyl Alcohol, Phenoxyethanol, Sodium Hydroxide, Citric Acid.",
+    "suitableSkinTypes": [
+      "DRY",
+      "NORMAL",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [
+      "DRYNESS"
+    ],
+    "claims": [
+      "fragrance-free",
+      "non-comedogenic"
+    ],
+    "texture": "cream",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.cetaphil.in/moisturizers/cetaphil-moisturising-cream/8906005273436.html",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Cetaphil Moisturising Cream",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "cetaphil-cica-restoring-serum-30ml",
+    "brand": "cetaphil",
+    "name": "Soothing and Comforting CICA Restoring Serum",
+    "category": "TREATMENT",
+    "sizeValue": 30,
+    "sizeUnit": "ML",
+    "description": "Serum with centella asiatica (cica), ceramide and hyaluronic acid that the brand says soothes skin, speeds barrier recovery and reduces dullness.",
+    "keyIngredients": [
+      {
+        "ingredient": "centella-asiatica-extract"
+      },
+      {
+        "ingredient": "ceramides"
+      },
+      {
+        "ingredient": "hyaluronic-acid"
+      },
+      {
+        "ingredient": "panthenol"
+      }
+    ],
+    "ingredientListStatus": "FULL",
+    "fullIngredientList": "AQUA, PrOPANEDIOL, GLYCERIN, 1,2-HEXANEDIOL, SACCHARIDE, ISOMERATE, PANTHENOL, SODIUM PCA, CARBOMER, ALLANTOIN, CENTELLA ASIATICA LEAF EXTRACT, OCTYLDODECANOL, SODIUM HYDROXIDE, BIOSACCHARIDE GUM, POLYGLYCERYL METHYLGLUCOSE DISTEARATE, ETHYLHEXYLGLYCERIN, CERAMIDE NP, XANTHAN GUM, HYDROXYETHYLCELLULOSE, CITRIC ACID, SODIUM CITRATE, BUTYLENE GLYCOL, CAPRYLYL GLYCOL, HYDROLYZED GARDENIA FLORIDA EXTRACT, HYDROLYZED MALT EXTRACT, HYDROLYZED VIOLA TRICOLOR EXTRACT, HYALURONIC ACID, HYDROLYZED HYALURONIC ACID, SODIUM HYALURONATE",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "DULLNESS"
+    ],
+    "claims": [
+      "fragrance-free",
+      "non-comedogenic"
+    ],
+    "texture": "serum",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.cetaphil.in/products/product-categories/cetaphil-soothing-and-comforting-cica-restoring-serum---30ml/3499320017312.html",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Cetaphil Soothing and Comforting CICA Restoring Serum - 30ml",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "cetaphil-bright-healthy-radiance-perfecting-serum-30ml",
+    "brand": "cetaphil",
+    "name": "Bright Healthy Radiance Perfecting Serum",
+    "category": "TREATMENT",
+    "sizeValue": 30,
+    "sizeUnit": "ML",
+    "description": "Brightening serum for sensitive skin with niacinamide, a vitamin C derivative (3-O-ethyl ascorbic acid) and a peptide, which the brand says gives brighter, more radiant skin.",
+    "keyIngredients": [
+      {
+        "ingredient": "niacinamide"
+      },
+      {
+        "ingredient": "vitamin-c"
+      },
+      {
+        "ingredient": "peptides"
+      }
+    ],
+    "ingredientListStatus": "FULL",
+    "fullIngredientList": "AQUA, GLYCERIN, NIACINAMIDE, DIMETHICONE, 3-0-ETHYL ASCORBIC ACID, ACETYL GLYCYL BETA-ALANINE, SODIUM POLYACRYLOYLDIMETHYL TAURATE, PHENOXYETHANOL, UNDECANE, XANTHAN GUM, TRIDECANE, XYLITYLGLUCOSIDE, ANHYDROXYLITOL, CALCIUM ALUMINUM BOROSILICATE, XYLITOL, HYDROLYZED HYALURONIC ACID, SODIUM HYDROXIDE, PANCRATIUM MARITIMUM EXTRACT, CI 77891, TIN OXIDE, TOCOPHEROL, HELIANTHUS ANNUUS SEED OIL.",
+    "suitableSkinTypes": [
+      "SENSITIVE"
+    ],
+    "targetConcerns": [
+      "DULLNESS"
+    ],
+    "claims": [
+      "fragrance-free",
+      "non-comedogenic"
+    ],
+    "texture": "serum",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.cetaphil.in/product-categories/serums/cetaphil-bright-healthy-radiance-perfecting-serum-with-antioxidant-c-and-advanced-peptides/IN_3499320016056.html",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Cetaphil Bright Healthy Radiance Perfecting Serum with Antioxidant C and Advanced Peptides",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "neutrogena-hydro-boost-water-gel-50g",
+    "brand": "neutrogena",
+    "name": "Hydro Boost Hyaluronic Acid Water Gel",
+    "category": "MOISTURISER",
+    "sizeValue": 50,
+    "sizeUnit": "G",
+    "description": "Lightweight water gel with hyaluronic acid, amino acids and electrolytes that the brand says hydrates for 72 hours. The brand says it suits all skin types. Its ingredient list includes fragrance.",
+    "keyIngredients": [
+      {
+        "ingredient": "hyaluronic-acid"
+      },
+      {
+        "ingredient": "amino-acids"
+      }
+    ],
+    "ingredientListStatus": "FULL",
+    "fullIngredientList": "Water, Glycerin, Dimethicone, Cetearyl Olivate, Sorbitan Olivate, Polyacrylate Crosspolymer-6, Betaine, Caprylyl Glycol, Synthetic Beeswax, Ethylhexylglycerin, Pentylene Glycol, Sodium PCA, Fructose, Dimethicone Crosspolymer, Sodium Hyaluronate, Dimethiconol, Sodium Lactate, Urea, Citric Acid, PCA, Fragrance, Sodium Hydroxide, Maltose, Serine, Alanine, Glycine, Sodium Chloride, Trehalose, Allantoin, Glutamic Acid, Lysine HCI, Threonine, Arginine, Glucose, Proline, CI 42090",
+    "suitableSkinTypes": [
+      "OILY",
+      "DRY",
+      "COMBINATION",
+      "NORMAL",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [
+      "DRYNESS"
+    ],
+    "claims": [],
+    "texture": "gel",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.neutrogena.in/face/moisturizers/hydro-boost-hyaluronic-acid-water-gel",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Neutrogena Hydro Boost Hyaluronic Acid Water Gel",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "neutrogena-hydro-boost-nourishing-cream-50g",
+    "brand": "neutrogena",
+    "name": "Hydro Boost Hyaluronic Acid Nourishing Cream",
+    "category": "MOISTURISER",
+    "sizeValue": 50,
+    "sizeUnit": "G",
+    "description": "Rich cream with hyaluronic acid, amino acids, electrolytes and ceramide, made without fragrance or colouring according to the brand. The brand says it suits dry, sensitive skin. The page lists key ingredients only.",
+    "keyIngredients": [
+      {
+        "ingredient": "hyaluronic-acid"
+      },
+      {
+        "ingredient": "amino-acids"
+      },
+      {
+        "ingredient": "ceramides"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "DRY",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [
+      "DRYNESS"
+    ],
+    "claims": [
+      "fragrance-free"
+    ],
+    "texture": "cream",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.neutrogena.in/face/moisturizers/hydro-boost-hyaluronic-acid-nourishing-cream",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Neutrogena Hydro Boost Hyaluronic Acid Nourishing Cream 50g",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "neutrogena-hydro-boost-night-cream-50g",
+    "brand": "neutrogena",
+    "name": "Hydro Boost Hyaluronic Acid Night Cream",
+    "category": "MOISTURISER",
+    "sizeValue": 50,
+    "sizeUnit": "G",
+    "description": "Night cream with hyaluronic acid, amino acids, electrolytes and a peptide that the brand says hydrates overnight and helps firmness. The brand says it suits all skin types. Its ingredient list includes fragrance.",
+    "keyIngredients": [
+      {
+        "ingredient": "hyaluronic-acid"
+      },
+      {
+        "ingredient": "amino-acids"
+      },
+      {
+        "ingredient": "peptides"
+      }
+    ],
+    "ingredientListStatus": "FULL",
+    "fullIngredientList": "Water, Glycerin, Isopropyl Palmitate, Cetyl Alcohol, Cetearyl Olivate, Sorbitan Olivate, Caprylyl Glycol, Ethylhexylglycerin, Betaine, Dimethicone, Palmitic, Acid, Stearic Acid, Polyacrylate Crosspolymer-6, Pentylene Glycol, Sodium PCA, Carnosine, Fructose, Sodium Hyaluronate, Sodium Lactate, Urea, Citric Acid, PCA,1,2-Hexanediol, Sodium Hydroxide, Fragrance, Maltose, Serine, Alanine, Sodium Chloride, Trehalose, Glycine, Allantoin, Glutamic Acid, Lysine HCI, Threonine, Arginine, Tropolone, Glucose, Proline",
+    "suitableSkinTypes": [
+      "OILY",
+      "DRY",
+      "COMBINATION",
+      "NORMAL",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [
+      "DRYNESS"
+    ],
+    "claims": [],
+    "texture": "cream",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.neutrogena.in/face/moisturizers/hydro-boost-hyaluronic-acid-night-cream",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Neutrogena Hydro Boost Hyaluronic Acid Night Cream 50g",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "neutrogena-oil-free-acne-wash-175ml",
+    "brand": "neutrogena",
+    "name": "Oil-Free Acne Wash",
+    "category": "CLEANSER",
+    "sizeValue": 175,
+    "sizeUnit": "ML",
+    "description": "Alcohol-free acne wash with salicylic acid that the brand says cleans pores and removes excess oil to help prevent pimples. Its ingredient list includes fragrance. Neutrogena's site says the list on the pack is the most accurate.",
+    "keyIngredients": [
+      {
+        "ingredient": "salicylic-acid"
+      }
+    ],
+    "ingredientListStatus": "FULL",
+    "fullIngredientList": "Water, Sodium C14-16 Olefin Sulfonate, Cocamidopropyl Betaine, Salicylic Acid, PEG-80 Sorbitan Laurate, Benzalkonium Chloride, C12-15 Alkyl Lactate, Disodium EDTA, Fragrance, Cocamidopropyl PG-Dimonium Chloride Phosphate, Propylene Glycol, Aloe Barbadensis Leaf Extract, Anthemis Nobilis Flower Extract, Chamomila Recutita (Matricaria) Flower Extract, CI 19140, CI 16035",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "ACNE",
+      "OILINESS"
+    ],
+    "claims": [
+      "oil-free",
+      "non-comedogenic"
+    ],
+    "texture": null,
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.neutrogena.in/face/facial-cleansers-and-scrubs/oil-free-acne-wash-175ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Neutrogena Oil-Free Acne Wash 175ml",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "neutrogena-hydro-boost-cleanser-water-gel-145ml",
+    "brand": "neutrogena",
+    "name": "Hydro Boost Cleanser Water Gel",
+    "category": "CLEANSER",
+    "sizeValue": 145,
+    "sizeUnit": "ML",
+    "description": "Gel cleanser with hyaluronic acid that the brand says lathers to remove dirt, oil and make-up without disrupting the skin barrier. The brand says it suits all skin types, even sensitive skin. Its ingredient list includes fragrance. Neutrogena's site says the list on the pack is the most accurate.",
+    "keyIngredients": [
+      {
+        "ingredient": "hyaluronic-acid"
+      }
+    ],
+    "ingredientListStatus": "FULL",
+    "fullIngredientList": "Water, Glycerin, Cocamidopropyl Hydroxysultaine, Sodium Cocoyl Isethionate, Sodium Methyl Cocoyl Taurate, Sodium Hydrolyzed Potato Starch Dodecenylsuccinate, Potassium Acrylates Copolymer, Hydroxyecetophenone, Phenoxyethanol, Fragrance, Linoleamidopropyl PG-Dimonium Chloride Phosphate, Polyquaternium-10, Polysorbate 20, Sodium Hydroxide, Disodium EDTA, Citric Acid, Ethylhexylglycerin, Hydrolyzed Hyaluronic Acid.",
+    "suitableSkinTypes": [
+      "OILY",
+      "DRY",
+      "COMBINATION",
+      "NORMAL",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [
+      "DRYNESS"
+    ],
+    "claims": [
+      "soap-free",
+      "oil-free"
+    ],
+    "texture": "gel",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.neutrogena.in/face/facial-cleansers-and-scrubs/hydro-boost-cleanser-water-gel-145ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Neutrogena Hydro Boost Cleanser Water Gel 145ml",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "neutrogena-deep-clean-foaming-cleanser-100g",
+    "brand": "neutrogena",
+    "name": "Deep Clean Foaming Face Cleanser",
+    "category": "CLEANSER",
+    "sizeValue": 100,
+    "sizeUnit": "G",
+    "description": "Foaming cleanser with 8% amino acids that the brand says cleans deep into pores without disrupting the skin barrier. Also sold in 50 g. Its ingredient list includes fragrance. Neutrogena's site says the list on the pack is the most accurate.",
+    "keyIngredients": [
+      {
+        "ingredient": "amino-acids",
+        "concentration": "8%"
+      }
+    ],
+    "ingredientListStatus": "FULL",
+    "fullIngredientList": "Water, Glycerin, Sodium Cocoyl Glycinate, Sodium Cocoyl Isethionate, Cocamidopropyl Betaine, Myristic Acid, Glycol Distearate, Acrylates Copolymer, Lauric Acid, PEG-120 Methyl Glucose Dioleate, Phenoxyethanol, Caprylyl Glycol, Chlorphenesin, Fragrance, Sodium Hydroxide, Hydroxyethylcellulose, Disodium EDTA.",
+    "suitableSkinTypes": [
+      "NORMAL",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [],
+    "claims": [
+      "oil-free",
+      "non-comedogenic"
+    ],
+    "texture": "foam",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.neutrogena.in/face/facial-cleansers-and-scrubs/deep-clean-foaming-cleanser",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Neutrogena Deep Clean Foaming Face Cleanser",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "neutrogena-deep-clean-facial-cleanser-200ml",
+    "brand": "neutrogena",
+    "name": "Deep Clean Facial Cleanser",
+    "category": "CLEANSER",
+    "sizeValue": 200,
+    "sizeUnit": "ML",
+    "description": "Salicylic acid cleanser that the brand says dissolves dirt, oil and make-up and removes dead surface cells, for normal to oily skin. Also sold in 50 ml. Its ingredient list includes fragrance. Neutrogena's site says the list on the pack is the most accurate.",
+    "keyIngredients": [
+      {
+        "ingredient": "salicylic-acid"
+      }
+    ],
+    "ingredientListStatus": "FULL",
+    "fullIngredientList": "Water, Sodium Laureth Sulfate, Glycerin, Lauryl Glucoside, Cocamidopropyl Betane, PEG-120 Methyl Glucose Dioleate, Sodium Cocoamphoacetate, Salicylic Acid, Methyl Paraben, Polysorbate 20, Sodium Citrate, Fragrance, Phenoxyethanol, Citric Acid, Disodium EDTA, CI 19140, CI 17200",
+    "suitableSkinTypes": [
+      "NORMAL",
+      "OILY"
+    ],
+    "targetConcerns": [],
+    "claims": [
+      "oil-free",
+      "non-comedogenic"
+    ],
+    "texture": null,
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.neutrogena.in/face/facial-cleansers-and-scrubs/deep-clean-facial-cleanser",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Neutrogena Deep Clean Facial Cleanser",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "neutrogena-hydro-boost-hyaluronic-acid-serum-30ml",
+    "brand": "neutrogena",
+    "name": "Hydro Boost Hyaluronic Acid Serum",
+    "category": "TREATMENT",
+    "sizeValue": 30,
+    "sizeUnit": "ML",
+    "description": "Hydrating serum with micro and macro hyaluronic acid and glycerin that the brand calls its most concentrated hydrating serum yet. The brand says it suits normal to sensitive skin.",
+    "keyIngredients": [
+      {
+        "ingredient": "hyaluronic-acid"
+      },
+      {
+        "ingredient": "glycerin"
+      }
+    ],
+    "ingredientListStatus": "FULL",
+    "fullIngredientList": "Water, Glycerin, Butylene Glycol, Panthenol, Pentylene Glycol, Phenoxyethanol, Chlorphenesin, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Trehalose, Xylitylglucoside, Sodium Hyaluronate, Anhydroxylitol, Disodium Edta, Sodium Hydroxide, Yeast Extract, Xylitol, Hydrolyzed Hyaluronic Acid, Caprylyl Glycol, Carrageenan, CI 77007, Agar, Potassium Chloride, CI 77891, Mica, Xanthan Gum",
+    "suitableSkinTypes": [
+      "NORMAL",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [
+      "DRYNESS"
+    ],
+    "claims": [
+      "non-comedogenic"
+    ],
+    "texture": "serum",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.neutrogena.in/face/toners-serums-and-masks/hydro-boost-hyaluronic-acid-serum",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Neutrogena Hydro Boost Hyaluronic Acid Serum 30ml",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "neutrogena-visible-repair-serum-30ml",
+    "brand": "neutrogena",
+    "name": "Visible Repair Serum",
+    "category": "TREATMENT",
+    "sizeValue": 30,
+    "sizeUnit": "ML",
+    "description": "Retinol serum that the brand says visibly reduces lines and wrinkles in 7 days. SkinBudget has no concern for fine lines, so it isn't matched to a concern. Its ingredient list includes fragrance.",
+    "keyIngredients": [
+      {
+        "ingredient": "retinol"
+      }
+    ],
+    "ingredientListStatus": "FULL",
+    "fullIngredientList": "Water, Glycerin, C12-15 Alkyl Benzoate, Ethylhexyl Palmitate, Dimethicone, Pentylene Glycol, Cetearyl Olivate, Caprylyl Glycol, Trehalose, Sorbitan Olivate, Propanediol, 4-t-Butylcyclohexanol, Butylene Glycol, Chlorphenesin, Sodium Cocoyl Amino Acids, Carnosine, Fragrance, Xanthan Gum, Polysorbate 20, Ammonium Acryloyldimethyltaurate/VP Copolymer, Lecithin, Retinol, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Dimethiconol, BHT, Disodium EDTA, Yeast Extract, Sarcosine, Sodium Hydroxide, Magnesium Aspartate, Potassium Aspartate, Portulaca Oleracea Extract",
+    "suitableSkinTypes": [],
+    "targetConcerns": [],
+    "claims": [],
+    "texture": "serum",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.neutrogena.in/face/serum/visible-repair-serum",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Neutrogena Visible Repair Serum 30ml",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "neutrogena-visible-repair-regenerating-cream-50g",
+    "brand": "neutrogena",
+    "name": "Visible Repair Regenerating Cream",
+    "category": "MOISTURISER",
+    "sizeValue": 50,
+    "sizeUnit": "G",
+    "description": "Moisturising cream with stabilised retinol that the brand says visibly repairs fine lines and wrinkles in 7 days. Its ingredient list includes fragrance.",
+    "keyIngredients": [
+      {
+        "ingredient": "retinol"
+      }
+    ],
+    "ingredientListStatus": "FULL",
+    "fullIngredientList": "Water, Pentaerythrityl Tetraethylhexanoate, Glycerin, Dimethicone, PPG-15 Stearyl Ether, Butylene Glycol, Stearyl Alcohol, Cetearyl Alcohol, Glyceryl Behenate, Ceteareth-20, Isohexadecane, Zea Mays (Corn) Starch, Pentylene Glycol, Dimethicone Crosspolymer, Fragrance, Ammonium Acryloyldimethyltaurate/VP Copolymer, Caprylyl Glycol, Polyacrylamide, 4-t-Butylcyclohexanol, Sodium Polyacrylate, Chlorphenesin, Sodium Cocoyl Amino Acids, Carnosine, C13-14 Isoparaffin, Polysorbate 20, Retinol, Hydrolyzed Myrtus Communis Leaf Extract, Disodium EDTA, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate, Sodium Hyaluronate, Laureth- 7, Ascorbic Acid, Sarcosine, Sodium Hydroxide, Magnesium Aspartate, Potassium Aspartate, Portulaca Oleracea Extract",
+    "suitableSkinTypes": [],
+    "targetConcerns": [],
+    "claims": [],
+    "texture": "cream",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.neutrogena.in/face/moisturizers/visible-repair-regenerating-cream",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Neutrogena Visible Repair Regenerating Cream 50g",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "neutrogena-ultra-sheer-dry-touch-sunscreen-spf50-30g",
+    "brand": "neutrogena",
+    "name": "Ultra Sheer Dry Touch Sunscreen SPF 50+",
+    "category": "SUNSCREEN",
+    "sizeValue": 30,
+    "sizeUnit": "G",
+    "description": "Ultralight SPF 50+ PA++++ sunscreen with chemical UV filters (Helioplex XP) that the brand says leaves no white cast. Also sold in 80 g. Its ingredient list includes fragrance. Neutrogena's site says the list on the pack is the most accurate.",
+    "keyIngredients": [
+      {
+        "ingredient": "avobenzone"
+      },
+      {
+        "ingredient": "homosalate"
+      },
+      {
+        "ingredient": "octocrylene"
+      }
+    ],
+    "ingredientListStatus": "FULL",
+    "fullIngredientList": "Water, Homosalate, Octocrylene, Butyl Methoxydibenzoylmethane, Ethylhexyl Salicylate, Methylene Bis-Benzotriazolyl Tetramethylbutylphenol, Ethylhexyl Triazone, Glycerin, Aluminum Starch Octenylsuccinate, Sodium Potassium Aluminum Silicate, Diisopropyl Adipate, Potassium Cetyl Phosphate, Phenoxyethanol, Triacontanyl PVP, Cetyl Alcohol, Glyceryl Stearate, Hydroxyacetophenone, Silica, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Tocopheryl Acetate, Hydrolyzed Jojoba Esters, PEG-75 Stearate, Titanium Dioxide (nano), Dimethicone, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Titanium Dioxide, Ceteth-20, Fragrance, Steareth-20, Acrylates/Dimethicone Copolymer, Disodium EDTA, Jojoba Esters, Sodium Hydroxide.",
+    "suitableSkinTypes": [
+      "SENSITIVE",
+      "OILY"
+    ],
+    "targetConcerns": [],
+    "claims": [
+      "no-white-cast"
+    ],
+    "texture": null,
+    "finish": null,
+    "spf": 50,
+    "paRating": "PA++++",
+    "sourceUrl": "https://www.neutrogena.in/sun/ultra-sheer-sunscreen",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Neutrogena Ultra Sheer Dry Touch Sunscreen SPF 50+",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "cerave-foaming-oil-free-cleanser-236ml",
+    "brand": "cerave",
+    "name": "Foaming Oil-Free Cleanser",
+    "category": "CLEANSER",
+    "sizeValue": 236,
+    "sizeUnit": "ML",
+    "description": "Foaming cleanser with ceramides, niacinamide and hyaluronic acid that the brand says removes excess oil, dirt and make-up without disrupting the skin barrier. Also sold in 88 ml and 473 ml.",
+    "keyIngredients": [
+      {
+        "ingredient": "ceramides"
+      },
+      {
+        "ingredient": "niacinamide"
+      },
+      {
+        "ingredient": "hyaluronic-acid"
+      }
+    ],
+    "ingredientListStatus": "FULL",
+    "fullIngredientList": "AQUA / WATER , COCAMIDOPROPYL HYDROXYSULTAINE , GLYCERIN , SODIUM LAUROYL SARCOSINATE , PROPANEDIOL , PEG-150 PENTAERYTHRITYL TETRASTEARATE , NIACINAMIDE , PEG-6 CAPRYLIC/CAPRIC GLYCERIDES , CERAMIDE NP , CERAMIDE AP , CERAMIDE EOP , CARBOMER , SODIUM METHYL COCOYL TAURATE , SODIUM BENZOATE , SODIUM CHLORIDE , SODIUM LAUROYL LACTYLATE , SODIUM HYALURONATE , CHOLESTEROL , PHENOXYETHANOL , DISODIUM EDTA , CITRIC ACID , TETRASODIUM EDTA , PHYTOSPHINGOSINE , XANTHAN GUM , ETHYLHEXYLGLYCERIN",
+    "suitableSkinTypes": [
+      "OILY"
+    ],
+    "targetConcerns": [
+      "OILINESS"
+    ],
+    "claims": [
+      "oil-free",
+      "non-comedogenic"
+    ],
+    "texture": "foam",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.ceraveindia.com/ceramides-skin-care/cleansers/foaming-oil-free-cleanser",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "CeraVe Foaming Oil-Free Cleanser",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "cerave-sa-smoothing-cleanser-236ml",
+    "brand": "cerave",
+    "name": "SA Smoothing Cleanser",
+    "category": "CLEANSER",
+    "sizeValue": 236,
+    "sizeUnit": "ML",
+    "description": "Exfoliating cleanser with salicylic acid, ceramides, hyaluronic acid and niacinamide that the brand says smooths rough, bumpy skin. Also sold in 88 ml.",
+    "keyIngredients": [
+      {
+        "ingredient": "salicylic-acid"
+      },
+      {
+        "ingredient": "ceramides"
+      },
+      {
+        "ingredient": "hyaluronic-acid"
+      },
+      {
+        "ingredient": "niacinamide"
+      }
+    ],
+    "ingredientListStatus": "FULL",
+    "fullIngredientList": "AQUA/WATER/EAU, COCAMIDOPROPYL HYDROXYSULTAINE, GLYCERIN, SODIUM LAUROYL SARCOSINATE, NIACINAMIDE, GLUCONOLACTONE, PEG-150 PENTAERYTHRITYL TETRASTEARATE, SODIUM METHYL COCOYL TAURATE, ZEA MAYS OIL/CORN OIL, CERAMIDE NP, CERAMIDE AP, CERAMIDE EOP, CARBOMER, CALCIUM GLUCONATE, SODIUM CHLORIDE, SALICYLIC ACID, SODIUM BENZOATE, SODIUM LAUROYL LACTYLATE, CHOLECALCIFEROL, CHOLESTEROL, PHENOXYETHANOL, DISODIUM EDTA, TETRASODIUM EDTA, HYDROLYZED HYALURONIC ACID, PHYTOSPHINGOSINE, XANTHAN GUM, ETHYLHEXYLGLYCERIN",
+    "suitableSkinTypes": [
+      "DRY"
+    ],
+    "targetConcerns": [
+      "UNEVEN_TEXTURE"
+    ],
+    "claims": [
+      "fragrance-free",
+      "non-comedogenic"
+    ],
+    "texture": null,
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.ceraveindia.com/ceramides-skin-care/cleansers/sa-smoothing-cleanser",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "CeraVe SA Smoothing Cleanser",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "cerave-hydrating-cleanser-88ml",
+    "brand": "cerave",
+    "name": "Hydrating Cleanser for Normal to Dry Skin",
+    "category": "CLEANSER",
+    "sizeValue": 88,
+    "sizeUnit": "ML",
+    "description": "Hydrating cleanser with ceramides and hyaluronic acid that the brand says cleans without stripping the skin's moisture. Also sold in 236 ml and 473 ml. The ingredient list on the brand's page also appears on another product's page, so it isn't recorded.",
+    "keyIngredients": [
+      {
+        "ingredient": "ceramides"
+      },
+      {
+        "ingredient": "hyaluronic-acid"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "NORMAL",
+      "DRY"
+    ],
+    "targetConcerns": [
+      "DRYNESS"
+    ],
+    "claims": [
+      "non-comedogenic"
+    ],
+    "texture": null,
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.ceraveindia.com/ceramides-skin-care/cleansers/hydrating-cleanser",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "CeraVe Hydrating Cleanser for Normal to Dry Skin",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "cerave-blemish-control-cleanser-236ml",
+    "brand": "cerave",
+    "name": "Blemish Control Cleanser",
+    "category": "CLEANSER",
+    "sizeValue": 236,
+    "sizeUnit": "ML",
+    "description": "Gel-to-foam cleanser with 2% salicylic acid and niacinamide that the brand says helps reduce breakouts, for blemish-prone and oily skin. Also sold in 88 ml. The page lists key ingredients only.",
+    "keyIngredients": [
+      {
+        "ingredient": "salicylic-acid",
+        "concentration": "2%"
+      },
+      {
+        "ingredient": "niacinamide"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "OILY"
+    ],
+    "targetConcerns": [
+      "ACNE"
+    ],
+    "claims": [
+      "fragrance-free"
+    ],
+    "texture": "gel",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.ceraveindia.com/ceramides-skin-care/cleansers/blemish-control-cleanser",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "CeraVe Blemish Control Cleanser",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "cerave-brightening-vitamin-c-cleanser-88ml",
+    "brand": "cerave",
+    "name": "Brightening Vitamin C Cleanser",
+    "category": "CLEANSER",
+    "sizeValue": 88,
+    "sizeUnit": "ML",
+    "description": "Soap-free gel cleanser with vitamin C that the brand says gently exfoliates to correct the look of discolouration and sun-tan. Also sold in 236 ml. The ingredient list on the brand's page belongs to a different product, so it isn't recorded.",
+    "keyIngredients": [
+      {
+        "ingredient": "vitamin-c"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "NORMAL",
+      "COMBINATION",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [
+      "PIGMENTATION",
+      "DULLNESS"
+    ],
+    "claims": [
+      "soap-free",
+      "fragrance-free",
+      "non-comedogenic"
+    ],
+    "texture": "gel",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.ceraveindia.com/ceramides-skin-care/cleansers/brightening-vitamin-c-cleanser",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "CeraVe Brightening Vitamin C Cleanser",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "cerave-pm-facial-moisturising-lotion-50g",
+    "brand": "cerave",
+    "name": "PM Facial Moisturising Lotion",
+    "category": "MOISTURISER",
+    "sizeValue": 50,
+    "sizeUnit": "G",
+    "description": "Night-time facial lotion with ceramides, niacinamide and hyaluronic acid. The ingredient list on the brand's page also appears on other products' pages, so it isn't recorded.",
+    "keyIngredients": [
+      {
+        "ingredient": "ceramides"
+      },
+      {
+        "ingredient": "niacinamide"
+      },
+      {
+        "ingredient": "hyaluronic-acid"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [],
+    "claims": [
+      "oil-free",
+      "non-comedogenic"
+    ],
+    "texture": "lotion",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.ceraveindia.com/ceramides-skin-care/moisturisers/facial-moisturising-lotion-pm",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "CeraVe PM Facial Moisturising Lotion",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "cerave-moisturising-cream-50g",
+    "brand": "cerave",
+    "name": "Moisturising Cream for Dry Skin",
+    "category": "MOISTURISER",
+    "sizeValue": 50,
+    "sizeUnit": "G",
+    "description": "Rich cream with ceramides and hyaluronic acid for dry to very dry skin on the face and body, according to the brand. Also sold in 177 g, 340 g and 454 g. The ingredient list on the brand's page also appears on other products' pages, so it isn't recorded.",
+    "keyIngredients": [
+      {
+        "ingredient": "ceramides"
+      },
+      {
+        "ingredient": "hyaluronic-acid"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "DRY"
+    ],
+    "targetConcerns": [
+      "DRYNESS"
+    ],
+    "claims": [
+      "fragrance-free",
+      "non-comedogenic"
+    ],
+    "texture": "cream",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.ceraveindia.com/ceramides-skin-care/moisturisers/moisturising-cream",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "CeraVe Moisturising Cream for Dry Skin",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "cerave-oil-control-moisturising-gel-cream-52ml",
+    "brand": "cerave",
+    "name": "Oil Control Moisturising Gel Cream",
+    "category": "MOISTURISER",
+    "sizeValue": 52,
+    "sizeUnit": "ML",
+    "description": "Gel cream with ceramides, hyaluronic acid and oil-absorbing technology, for oily skin according to the brand. The ingredient list on the brand's page also appears on other products' pages, so it isn't recorded.",
+    "keyIngredients": [
+      {
+        "ingredient": "ceramides"
+      },
+      {
+        "ingredient": "hyaluronic-acid"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "OILY"
+    ],
+    "targetConcerns": [
+      "OILINESS"
+    ],
+    "claims": [
+      "non-comedogenic"
+    ],
+    "texture": "gel",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.ceraveindia.com/ceramides-skin-care/moisturisers/oil-control-moisturizing-gel-cream",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "CeraVe Oil Control Moisturising Gel Cream for Oily Skin",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "cerave-am-facial-moisturising-lotion-spf30-50ml",
+    "brand": "cerave",
+    "name": "AM Facial Moisturising Lotion with SPF 30",
+    "category": "SUNSCREEN",
+    "sizeValue": 50,
+    "sizeUnit": "ML",
+    "description": "Daytime facial lotion with SPF 30 UVA/UVB protection, ceramides and niacinamide. The brand doesn't state a PA rating. The ingredient list on the brand's page also appears on another product's page, so it isn't recorded.",
+    "keyIngredients": [
+      {
+        "ingredient": "ceramides"
+      },
+      {
+        "ingredient": "niacinamide"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [],
+    "claims": [
+      "non-comedogenic"
+    ],
+    "texture": "lotion",
+    "finish": null,
+    "spf": 30,
+    "paRating": null,
+    "sourceUrl": "https://www.ceraveindia.com/ceramides-skin-care/moisturisers/facial-moisturising-lotion-with-spf-am",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "CeraVe AM Facial Moisturising Lotion with SPF 30",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "cerave-am-facial-moisturising-lotion-spf50-52ml",
+    "brand": "cerave",
+    "name": "AM Facial Moisturising Lotion with SPF 50",
+    "category": "SUNSCREEN",
+    "sizeValue": 52,
+    "sizeUnit": "ML",
+    "description": "Daytime facial lotion with SPF 50 UVA/UVB protection, ceramides and niacinamide. The brand doesn't state a PA rating. The ingredient list on the brand's page also appears on another product's page, so it isn't recorded.",
+    "keyIngredients": [
+      {
+        "ingredient": "ceramides"
+      },
+      {
+        "ingredient": "niacinamide"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [],
+    "claims": [],
+    "texture": "lotion",
+    "finish": null,
+    "spf": 50,
+    "paRating": null,
+    "sourceUrl": "https://www.ceraveindia.com/ceramides-skin-care/moisturisers/facial-moisturising-lotion-with-spf-50",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "CeraVe AM Facial Moisturising Lotion with SPF 50",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "cerave-blemish-control-gel-40ml",
+    "brand": "cerave",
+    "name": "Blemish Control Gel with Salicylic Acid",
+    "category": "TREATMENT",
+    "sizeValue": 40,
+    "sizeUnit": "ML",
+    "description": "Leave-on gel with salicylic acid, niacinamide and ceramides for blemishes. The ingredient list on the brand's page also appears on other products' pages, so it isn't recorded.",
+    "keyIngredients": [
+      {
+        "ingredient": "salicylic-acid"
+      },
+      {
+        "ingredient": "niacinamide"
+      },
+      {
+        "ingredient": "ceramides"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "ACNE"
+    ],
+    "claims": [],
+    "texture": "gel",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.ceraveindia.com/ceramides-skin-care/facial-serums/blemish-control-gel",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "CeraVe Blemish Control Gel with Salicylic Acid",
+    "brandListsNoPrice": true,
+    "prices": []
+  },
+  {
+    "slug": "cerave-resurfacing-retinol-serum-30ml",
+    "brand": "cerave",
+    "name": "Resurfacing Retinol Serum for Acne Marks",
+    "category": "TREATMENT",
+    "sizeValue": 30,
+    "sizeUnit": "ML",
+    "description": "Retinol serum with niacinamide that the brand says refines and resurfaces skin to improve post-acne marks and uneven texture. The ingredient list on the brand's page doesn't include retinol and also appears on other products' pages, so it isn't recorded.",
+    "keyIngredients": [
+      {
+        "ingredient": "retinol"
+      },
+      {
+        "ingredient": "niacinamide"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "DARK_SPOTS",
+      "UNEVEN_TEXTURE"
+    ],
+    "claims": [],
+    "texture": "serum",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://www.ceraveindia.com/ceramides-skin-care/facial-serums/resurfacing-retinol-serum",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "CeraVe Resurfacing Retinol Serum for Acne Marks",
+    "brandListsNoPrice": true,
+    "prices": []
   }
 ]

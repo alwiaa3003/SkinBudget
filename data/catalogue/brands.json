@@ -13,5 +13,25 @@
     "slug": "foxtale",
     "name": "Foxtale",
     "websiteUrl": "https://foxtale.in"
+  },
+  {
+    "slug": "simple",
+    "name": "Simple",
+    "websiteUrl": "https://www.simpleskincare.in"
+  },
+  {
+    "slug": "cetaphil",
+    "name": "Cetaphil",
+    "websiteUrl": "https://www.cetaphil.in"
+  },
+  {
+    "slug": "neutrogena",
+    "name": "Neutrogena",
+    "websiteUrl": "https://www.neutrogena.in"
+  },
+  {
+    "slug": "cerave",
+    "name": "CeraVe",
+    "websiteUrl": "https://www.ceraveindia.com"
   }
 ]

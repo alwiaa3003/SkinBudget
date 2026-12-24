@@ -53,6 +53,33 @@ const priceSchema = z
     path: ["sourceUrl"],
   });
 
+/**
+ * A product photo stored under public/images/products. Only photos whose reuse is permitted are
+ * recorded, with where they came from and the credit and licence to show next to them.
+ */
+export const productImageSchema = z.object({
+  file: z.string().regex(/^\/images\/products\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/, "must be /images/products/<slug>.webp"),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+  alt: z.string().min(1),
+  /** The page the photo was taken from (credited with a link). */
+  sourceUrl: httpsUrl,
+  /** The original file, before cropping and resizing. */
+  originalUrl: httpsUrl,
+  /** The barcode that ties the photo to the exact product, when matched by barcode. */
+  barcode: z.string().regex(/^\d{8,14}$/).optional(),
+  provider: z.string().min(1),
+  credit: z.string().min(1),
+  license: z.string().min(1),
+  licenseUrl: httpsUrl,
+  /**
+   * What was changed from the original (licences such as CC BY-SA ask for this). The photo credit
+   * in the UI says "Cropped and resized", so that is the only value accepted.
+   */
+  changes: z.literal("Cropped to the product and resized"),
+  retrievedAt: isoDate,
+});
+
 export const productSchema = z
   .object({
     slug,
@@ -85,7 +112,13 @@ export const productSchema = z
     verifiedAt: isoDate.nullable(),
     /** The exact product title on the source page, kept for audit. Not shown in the UI. */
     sourceTitle: z.string().min(1).optional(),
+    /**
+     * The brand's own website lists no price for this product (it sends buyers to retailers).
+     * Only then may a VERIFIED product have no verified price; it is never planned without one.
+     */
+    brandListsNoPrice: z.literal(true).optional(),
     prices: z.array(priceSchema),
+    image: productImageSchema.optional(),
   })
   .superRefine((p, ctx) => {
     if (p.verificationStatus === "VERIFIED" && (!p.sourceUrl || !p.verifiedAt)) {
@@ -106,6 +139,9 @@ export const productSchema = z
     if (p.category !== "SUNSCREEN" && (p.spf !== null || p.paRating !== null)) {
       ctx.addIssue({ code: "custom", message: "only sunscreens carry SPF / PA ratings" });
     }
+    if (p.image && p.image.file !== `/images/products/${p.slug}.webp`) {
+      ctx.addIssue({ code: "custom", message: `image file must be /images/products/${p.slug}.webp` });
+    }
     const seen = new Set<string>();
     for (const k of p.keyIngredients) {
       if (seen.has(k.ingredient)) {
@@ -118,6 +154,7 @@ export const productSchema = z
 export type CatalogueBrand = z.infer<typeof brandSchema>;
 export type CatalogueIngredient = z.infer<typeof ingredientSchema>;
 export type CatalogueProduct = z.infer<typeof productSchema>;
+export type CatalogueProductImage = z.infer<typeof productImageSchema>;
 
 export interface CatalogueData {
   brands: CatalogueBrand[];
@@ -184,8 +221,11 @@ export function validateCatalogue(raw: {
     for (const price of p.prices) {
       if (price.verifiedAt && price.verifiedAt > today) issues.push({ where, message: "price verifiedAt is in the future" });
     }
-    if (p.verificationStatus === "VERIFIED" && !p.prices.some((pr) => pr.verifiedAt)) {
+    if (p.verificationStatus === "VERIFIED" && !p.prices.some((pr) => pr.verifiedAt) && !p.brandListsNoPrice) {
       issues.push({ where, message: "VERIFIED product has no verified price" });
+    }
+    if (p.brandListsNoPrice && p.prices.length > 0) {
+      issues.push({ where, message: "brandListsNoPrice is set but prices are recorded" });
     }
   }
 

@@ -286,13 +286,18 @@ them. If the account kept its own newer answers, a fresh plan is generated from 
 
 ## Limitations
 
-- **Catalogue coverage.** Every plan is limited to the catalogue: currently 74 products
-  from three brands, 57 of them from The Derma Co. A better product that isn't listed can't be
-  suggested.
-- **Key-only ingredient lists.** The 57 Derma Co products record the brand's highlighted
-  ingredients only, so for them an avoided ingredient can be flagged as unknown but never
-  ruled out. The 17 Foxtale and Minimalist products have complete published lists, which the
-  conservative INCI patterns read (sodium ascorbate, for example, counts as vitamin C).
+- **Catalogue coverage.** Every plan is limited to the catalogue: currently 107 products from
+  seven brands, 57 of them from The Derma Co. Only the 76 products with a verified price can be
+  recommended: those from The Derma Co, Foxtale, Minimalist and Simple. The 31 Cetaphil,
+  Neutrogena and CeraVe products have no price, because those brands don't publish one, so
+  they're hard-excluded ("no verified price") and never planned. A better product that isn't
+  listed, or has no price, can't be suggested.
+- **Key-only ingredient lists.** 72 products record the brand's highlighted ingredients only
+  (The Derma Co, Simple and some Cetaphil, Neutrogena and CeraVe products). For them an avoided
+  ingredient can be flagged as unknown but never ruled out. The 35 products with complete
+  published lists are read by conservative INCI patterns. For example, sodium ascorbate and
+  3-O-ethyl ascorbic acid count as vitamin C, and homosalate and octocrylene count as
+  chemical UV filters.
 - **Brand claims are taken as stated.** Skin types, concerns, SPF and "fragrance-free" come
   from the brand and aren't independently tested.
 - **Pack life is an estimate** from typical daily amounts. People's own estimates replace it.

@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { ChevronDownIcon, ClockAlertIcon, InfoIcon, PackageCheckIcon } from "lucide-react";
-import { ProductVisual } from "@/components/catalogue/product-visual";
+import { ProductImage } from "@/components/catalogue/product-image";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatDate, formatINR, formatINREstimate, formatSize } from "@/lib/format";
 import type { Alternative, CategoryReport, Explanation, PurchaseItem, ScoredProduct } from "@/lib/engine/types";
 import { CATEGORY_INFO } from "@/lib/vocabulary";
+import type { ProductImageView } from "@/server/catalogue-queries";
 import { ClearSwapButton, SkipStepButton, SwapButton } from "./plan-controls";
 import { fitScore, packLifeText } from "./plan-format";
 import { ScoreMeters } from "./score-meters";
@@ -143,13 +144,27 @@ function Disclosure({ summary, children }: { summary: string; children: React.Re
   );
 }
 
-export function PurchaseCard({ item, report }: { item: PurchaseItem; report: CategoryReport | undefined }) {
+export function PurchaseCard({
+  item,
+  report,
+  image = null,
+}: {
+  item: PurchaseItem;
+  report: CategoryReport | undefined;
+  image?: ProductImageView | null;
+}) {
   const { candidate } = item;
   const label = CATEGORY_INFO[item.category].label.toLowerCase();
   return (
     <article className="overflow-hidden rounded-3xl border border-line bg-surface" aria-labelledby={`purchase-${item.category}`}>
       <div className="flex gap-4 p-5 sm:gap-5 sm:p-6">
-        <ProductVisual category={item.category} size="sm" className="hidden size-20 shrink-0 rounded-2xl sm:flex" />
+        <ProductImage
+          image={image}
+          category={item.category}
+          size="sm"
+          sizes="5rem"
+          className="hidden size-20 shrink-0 rounded-2xl sm:flex"
+        />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
             <Badge variant="neutral">{CATEGORY_INFO[item.category].label}</Badge>
