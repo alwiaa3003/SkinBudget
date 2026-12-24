@@ -233,3 +233,42 @@ export async function queryCatalogueStats(db: Db): Promise<CatalogueStats> {
     lastVerifiedAt: latest._max.verifiedAt,
   };
 }
+
+export interface PickerOptionRow {
+  id: string;
+  slug: string;
+  name: string;
+  brandName: string;
+  category: CategoryValue;
+  sizeValue: number;
+  sizeUnit: "ML" | "G";
+  pricePaise: number | null;
+}
+
+/** A light list of every public product, for pickers (add to my products, compare). */
+export async function queryPickerOptions(db: Db): Promise<PickerOptionRow[]> {
+  const rows = await db.product.findMany({
+    where: publicCatalogue,
+    select: {
+      id: true,
+      slug: true,
+      name: true,
+      category: true,
+      sizeValue: true,
+      sizeUnit: true,
+      brand: { select: { name: true } },
+      prices: { orderBy: { verifiedAt: { sort: "desc", nulls: "last" } }, take: 5 },
+    },
+    orderBy: [{ category: "asc" }, { name: "asc" }, { sizeValue: "asc" }],
+  });
+  return rows.map((r) => ({
+    id: r.id,
+    slug: r.slug,
+    name: r.name,
+    brandName: r.brand.name,
+    category: r.category,
+    sizeValue: r.sizeValue,
+    sizeUnit: r.sizeUnit,
+    pricePaise: latestPrice(r.prices)?.pricePaise ?? null,
+  }));
+}

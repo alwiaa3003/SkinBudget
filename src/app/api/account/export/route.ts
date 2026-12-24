@@ -1,6 +1,7 @@
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { exportUserData } from "@/server/account";
+import { APP_RATE_RULES, consumeRateLimit, isRateLimitEnabled, RATE_LIMIT_MESSAGE } from "@/server/rate-limit";
 
 /** GET /api/account/export: downloads everything we store about the signed-in person (or guest). */
 export async function GET(request: Request) {
@@ -10,6 +11,15 @@ export async function GET(request: Request) {
   }
 
   try {
+    if (isRateLimitEnabled()) {
+      const decision = await consumeRateLimit(db, `export:${session.user.id}`, APP_RATE_RULES.export);
+      if (!decision.allowed) {
+        return Response.json(
+          { error: RATE_LIMIT_MESSAGE },
+          { status: 429, headers: { "Cache-Control": "no-store", "Retry-After": String(decision.retryAfter ?? 60) } },
+        );
+      }
+    }
     const data = await exportUserData(db, session.user.id);
     if (!data) {
       return Response.json({ error: "Account not found." }, { status: 404, headers: { "Cache-Control": "no-store" } });

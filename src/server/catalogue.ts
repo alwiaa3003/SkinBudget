@@ -5,10 +5,12 @@ import type { CatalogueFilters } from "@/lib/validation/catalogue";
 import {
   queryCatalogue,
   queryCatalogueStats,
+  queryPickerOptions,
   queryProductBySlug,
   querySizeVariants,
   type ProductSummary,
 } from "@/server/catalogue-queries";
+import { queryEngineCatalogue } from "@/server/engine-data";
 
 /**
  * Cached catalogue reads. Catalogue data only changes when the seed runs, so results are
@@ -42,4 +44,19 @@ export async function getCatalogueStats() {
   cacheTag("catalogue");
   cacheLife("hours");
   return queryCatalogueStats(db);
+}
+
+/** The public catalogue in the recommendation engine's input shape. */
+export async function getEngineCatalogue() {
+  "use cache";
+  cacheTag("catalogue");
+  cacheLife("hours");
+  return queryEngineCatalogue(db);
+}
+
+export async function getPickerOptions() {
+  "use cache";
+  cacheTag("catalogue");
+  cacheLife("hours");
+  return queryPickerOptions(db);
 }

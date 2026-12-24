@@ -20,6 +20,7 @@ export async function prepareTestDatabase(url: string, appUrl = process.env.DATA
   try {
     await db.user.deleteMany();
     await db.verification.deleteMany();
+    await db.rateLimit.deleteMany();
     await seedCatalogue(db, loadValidatedCatalogue());
   } finally {
     await db.$disconnect();

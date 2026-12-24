@@ -245,6 +245,9 @@ model Product {
   /// Full published ingredient list, verbatim, when ingredientListStatus = FULL.
   fullIngredientList   String?
   imageUrl             String?
+  /// For USER_SUBMITTED products: the brand name as the user typed it. Such products are
+  /// attached to the internal "user-added" brand so they never create public Brand rows.
+  customBrandName      String?
   sourceUrl            String?
   verificationStatus   VerificationStatus   @default(UNVERIFIED)
   /// When the product facts were last checked against sourceUrl.
@@ -345,8 +348,11 @@ model Routine {
   budgetMode                BudgetMode
   totalPurchaseCostPaise    Int
   estimatedMonthlyCostPaise Int
-  /// Scoring weights and engine version used, for reproducibility.
+  /// Scoring weights, engine version and the request (swaps, skipped steps) used.
   engineMeta                Json
+  /// The full engine output at generation time, so a saved plan always shows exactly
+  /// what was recommended and why, even after catalogue prices change.
+  result                    Json?
   createdAt                 DateTime   @default(now())
 
   items           RoutineItem[]
@@ -373,7 +379,9 @@ model RoutineItem {
   pricePaise  Int?
   explanation String
 
-  @@unique([routineId, category])
+  /// A step can hold an owned product and its planned replacement, so uniqueness is per
+  /// status rather than per category.
+  @@unique([routineId, category, status])
   @@map("routine_item")
 }
 
@@ -395,4 +403,20 @@ model Recommendation {
   @@unique([routineId, productId])
   @@index([routineId, category, rank])
   @@map("recommendation")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Operations
+// ─────────────────────────────────────────────────────────────
+
+/// Request counters for rate limiting: Better Auth's database storage, plus app-level
+/// limits whose keys start with "app:". Rows are short-lived and pruned as they expire.
+model RateLimit {
+  id          String @id
+  key         String @unique
+  count       Int
+  /// Milliseconds since the epoch.
+  lastRequest BigInt
+
+  @@map("rate_limit")
 }

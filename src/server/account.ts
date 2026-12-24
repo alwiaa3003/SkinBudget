@@ -71,7 +71,7 @@ export async function exportUserData(db: Db, userId: string, now = new Date()) {
           purchaseDate: true,
           estimatedUsageDays: true,
           createdAt: true,
-          product: { select: { slug: true, name: true, category: true, brand: { select: { name: true } } } },
+          product: { select: { slug: true, name: true, category: true, customBrandName: true, brand: { select: { name: true } } } },
         },
         orderBy: { createdAt: "asc" },
       },
@@ -83,6 +83,7 @@ export async function exportUserData(db: Db, userId: string, now = new Date()) {
           sizeUnit: true,
           description: true,
           createdAt: true,
+          customBrandName: true,
           brand: { select: { name: true } },
           prices: { select: { pricePaise: true, source: true, verifiedAt: true, createdAt: true } },
         },
@@ -130,9 +131,17 @@ export async function exportUserData(db: Db, userId: string, now = new Date()) {
     budget: user.budget,
     inventory: user.inventory.map(({ product, ...entry }) => ({
       ...entry,
-      product: { slug: product.slug, brand: product.brand.name, name: product.name, category: product.category },
+      product: {
+        slug: product.customBrandName ? null : product.slug,
+        brand: product.customBrandName ?? product.brand.name,
+        name: product.name,
+        category: product.category,
+      },
     })),
-    submittedProducts: user.createdProducts.map(({ brand, ...product }) => ({ ...product, brand: brand.name })),
+    submittedProducts: user.createdProducts.map(({ brand, customBrandName, ...product }) => ({
+      ...product,
+      brand: customBrandName ?? brand.name,
+    })),
     routines: user.routines,
   };
 }

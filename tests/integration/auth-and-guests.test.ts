@@ -1,7 +1,9 @@
 import { afterAll, describe, expect, it } from "vitest";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { queryEngineCatalogue } from "@/server/engine-data";
 import { mergeGuestData } from "@/server/guest-merge";
+import { generateAndSavePlan, getLatestPlan } from "@/server/plan";
 import { getProfileAndBudget, saveOnboarding } from "@/server/profile";
 import { createUser, sampleOnboarding, someProducts, uniqueEmail } from "../support/factories";
 
@@ -115,6 +117,50 @@ describe("signing up keeps what a guest saved", () => {
     const inventory = await db.userProduct.findMany({ where: { userId: accountId } });
     expect(inventory.map((i) => i.productId).sort()).toEqual([owned!.id, shared!.id].sort());
     expect(await db.user.findUnique({ where: { id: guestId } })).toBeNull();
+  });
+
+  it("keeps the plan a guest generated when they sign up (no regeneration, same recommendations)", async () => {
+    const { guestId, cookie } = await startGuest();
+    await saveOnboarding(db, guestId, sampleOnboarding);
+    const [product] = await someProducts(db, 1);
+    await db.userProduct.create({ data: { userId: guestId, productId: product!.id, percentRemaining: 70 } });
+    const guestPlan = await generateAndSavePlan(db, guestId, { catalogue: await queryEngineCatalogue(db) });
+    if (guestPlan.status === "no-profile") throw new Error("expected a plan");
+
+    const signUp = await callAuth("/sign-up/email", { cookie, body: { email: uniqueEmail("plan"), password: "correct horse battery", name: "Isha" } });
+    expect(signUp.status).toBe(200);
+    const accountId = (signUp.json!.user as { id: string }).id;
+
+    const latest = await getLatestPlan(db, accountId);
+    expect(latest?.id).toBe(guestPlan.plan.id);
+    expect(latest?.result.purchases.map((p) => p.candidate.product.id)).toEqual(guestPlan.plan.result.purchases.map((p) => p.candidate.product.id));
+    expect(latest?.result.owned.map((o) => o.product.id)).toEqual(guestPlan.plan.result.owned.map((o) => o.product.id));
+    expect(await db.routine.count({ where: { userId: accountId } })).toBe(1);
+  });
+
+  it("rebuilds the plan on sign-in when the account keeps its own newer profile", async () => {
+    const email = uniqueEmail("rebuild");
+    const password = "yet another long password";
+    const { guestId, cookie } = await startGuest();
+    await saveOnboarding(db, guestId, { ...sampleOnboarding, skinType: "OILY" });
+    const guestPlan = await generateAndSavePlan(db, guestId, { catalogue: await queryEngineCatalogue(db) });
+    if (guestPlan.status === "no-profile") throw new Error("expected a plan");
+
+    // The account's answers are newer than the guest's.
+    const created = await callAuth("/sign-up/email", { body: { email, password, name: "Kiran" } });
+    const accountId = (created.json!.user as { id: string }).id;
+    await saveOnboarding(db, accountId, { ...sampleOnboarding, skinType: "DRY" });
+
+    const signIn = await callAuth("/sign-in/email", { cookie, body: { email, password } });
+    expect(signIn.status).toBe(200);
+    expect((await getProfileAndBudget(db, accountId)).profile?.skinType).toBe("DRY");
+    const latest = await getLatestPlan(db, accountId);
+    expect(latest?.id).not.toBe(guestPlan.plan.id);
+    expect(await db.routine.count({ where: { userId: accountId } })).toBe(2);
+    expect(latest?.result.purchases.length).toBeGreaterThan(0);
+    // The newest plan reflects the kept profile, not the guest's.
+    const summaries = latest!.result.purchases.map((p) => p.explanation.summary).join(" ");
+    expect(summaries).not.toMatch(/oily skin/i);
   });
 
   it("rejects a wrong password without touching guest data", async () => {
