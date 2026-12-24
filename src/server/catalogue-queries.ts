@@ -1,0 +1,235 @@
+import type { Db } from "@/lib/db";
+import type { Prisma } from "@/generated/prisma/client";
+import { getPriceFreshness, latestPrice, type PriceFreshness } from "@/lib/pricing";
+import type { CatalogueFilters } from "@/lib/validation/catalogue";
+import type { CategoryValue, ConcernValue, ProductSkinType } from "@/lib/vocabulary";
+
+export interface ProductPriceView {
+  pricePaise: number;
+  mrpPaise: number | null;
+  verifiedAt: Date | null;
+  freshness: PriceFreshness;
+  source: "BRAND_SITE" | "RETAILER" | "USER_ENTERED";
+  sourceUrl: string | null;
+}
+
+export interface ProductSummary {
+  id: string;
+  slug: string;
+  name: string;
+  brand: { name: string; slug: string };
+  category: CategoryValue;
+  sizeValue: number;
+  sizeUnit: "ML" | "G";
+  price: ProductPriceView | null;
+  keyIngredients: { name: string; concentration: string | null }[];
+  claims: string[];
+  suitableSkinTypes: ProductSkinType[];
+  targetConcerns: ConcernValue[];
+  texture: string | null;
+  finish: string | null;
+  spf: number | null;
+  paRating: string | null;
+  verificationStatus: "VERIFIED" | "UNVERIFIED" | "USER_SUBMITTED";
+}
+
+const summaryInclude = {
+  brand: { select: { name: true, slug: true } },
+  ingredients: {
+    where: { isKey: true },
+    select: { concentration: true, ingredient: { select: { name: true } } },
+    orderBy: { ingredient: { name: "asc" } },
+  },
+  prices: { orderBy: { verifiedAt: { sort: "desc", nulls: "last" } }, take: 5 },
+} satisfies Prisma.ProductInclude;
+
+type ProductWithSummary = Prisma.ProductGetPayload<{ include: typeof summaryInclude }>;
+
+function toPriceView(
+  price: { pricePaise: number; mrpPaise: number | null; verifiedAt: Date | null; source: ProductPriceView["source"]; sourceUrl: string | null } | null,
+  now: Date,
+): ProductPriceView | null {
+  if (!price) return null;
+  return {
+    pricePaise: price.pricePaise,
+    mrpPaise: price.mrpPaise,
+    verifiedAt: price.verifiedAt,
+    freshness: getPriceFreshness(price.verifiedAt, now),
+    source: price.source,
+    sourceUrl: price.sourceUrl,
+  };
+}
+
+function toSummary(p: ProductWithSummary, now: Date): ProductSummary {
+  // Ingredients listed with a stated concentration first (they're the headline actives).
+  const keyIngredients = p.ingredients
+    .map((pi) => ({ name: pi.ingredient.name, concentration: pi.concentration }))
+    .sort((a, b) => Number(b.concentration !== null) - Number(a.concentration !== null));
+
+  return {
+    id: p.id,
+    slug: p.slug,
+    name: p.name,
+    brand: p.brand,
+    category: p.category,
+    sizeValue: p.sizeValue,
+    sizeUnit: p.sizeUnit,
+    price: toPriceView(latestPrice(p.prices), now),
+    keyIngredients,
+    claims: p.claims,
+    suitableSkinTypes: p.suitableSkinTypes.filter((s): s is ProductSkinType => s !== "UNSURE"),
+    targetConcerns: p.targetConcerns,
+    texture: p.texture,
+    finish: p.finish,
+    spf: p.spf,
+    paRating: p.paRating,
+    verificationStatus: p.verificationStatus,
+  };
+}
+
+/** Public catalogue rows: never user-submitted products. */
+const publicCatalogue = {
+  createdById: null,
+  verificationStatus: { in: ["VERIFIED", "UNVERIFIED"] },
+} satisfies Prisma.ProductWhereInput;
+
+export function buildCatalogueWhere(filters: CatalogueFilters): Prisma.ProductWhereInput {
+  const and: Prisma.ProductWhereInput[] = [publicCatalogue];
+  if (filters.category) and.push({ category: filters.category });
+  if (filters.skinType) and.push({ suitableSkinTypes: { has: filters.skinType } });
+  if (filters.concern) and.push({ targetConcerns: { has: filters.concern } });
+  if (filters.claims.length > 0) and.push({ claims: { hasEvery: filters.claims } });
+  if (filters.q) {
+    const contains = { contains: filters.q, mode: "insensitive" } as const;
+    and.push({
+      OR: [
+        { name: contains },
+        { brand: { name: contains } },
+        { ingredients: { some: { ingredient: { name: contains } } } },
+      ],
+    });
+  }
+  return { AND: and };
+}
+
+function unitPrice(p: ProductSummary): number {
+  return p.price ? p.price.pricePaise / p.sizeValue : Number.POSITIVE_INFINITY;
+}
+
+/**
+ * Filters run in the database; price filtering and sorting run in memory because the
+ * current price is derived from price history (latest verified observation), which isn't
+ * a plain column. The catalogue is small (hundreds of rows), so this is cheap.
+ */
+export async function queryCatalogue(db: Db, filters: CatalogueFilters, now: Date = new Date()): Promise<ProductSummary[]> {
+  const rows = await db.product.findMany({
+    where: buildCatalogueWhere(filters),
+    include: summaryInclude,
+    orderBy: [{ category: "asc" }, { name: "asc" }, { sizeValue: "asc" }],
+  });
+
+  let products = rows.map((row) => toSummary(row, now));
+
+  if (filters.maxPriceRupees !== null) {
+    const maxPaise = filters.maxPriceRupees * 100;
+    products = products.filter((p) => p.price !== null && p.price.pricePaise <= maxPaise);
+  }
+
+  const byPrice = (p: ProductSummary) => p.price?.pricePaise ?? Number.POSITIVE_INFINITY;
+  switch (filters.sort) {
+    case "price-asc":
+      products.sort((a, b) => byPrice(a) - byPrice(b));
+      break;
+    case "price-desc":
+      products.sort((a, b) => (b.price?.pricePaise ?? -1) - (a.price?.pricePaise ?? -1));
+      break;
+    case "unit-price":
+      products.sort((a, b) => unitPrice(a) - unitPrice(b));
+      break;
+    case "featured":
+      break;
+  }
+  return products;
+}
+
+export interface ProductDetail extends ProductSummary {
+  description: string | null;
+  ingredientListStatus: "FULL" | "KEY_ONLY" | "UNAVAILABLE";
+  fullIngredientList: string | null;
+  sourceUrl: string | null;
+  verifiedAt: Date | null;
+  priceHistory: ProductPriceView[];
+  keyIngredientDetails: { name: string; concentration: string | null; description: string | null; families: string[] }[];
+}
+
+export async function queryProductBySlug(db: Db, slug: string, now: Date = new Date()): Promise<ProductDetail | null> {
+  const row = await db.product.findFirst({
+    where: { slug, ...publicCatalogue },
+    include: {
+      ...summaryInclude,
+      prices: { orderBy: { verifiedAt: { sort: "desc", nulls: "last" } } },
+      ingredients: {
+        where: { isKey: true },
+        select: { concentration: true, ingredient: { select: { name: true, description: true, families: true } } },
+        orderBy: { ingredient: { name: "asc" } },
+      },
+    },
+  });
+  if (!row) return null;
+
+  const summary = toSummary(row, now);
+  return {
+    ...summary,
+    description: row.description,
+    ingredientListStatus: row.ingredientListStatus,
+    fullIngredientList: row.fullIngredientList,
+    sourceUrl: row.sourceUrl,
+    verifiedAt: row.verifiedAt,
+    priceHistory: row.prices.map((p) => toPriceView(p, now)!),
+    keyIngredientDetails: row.ingredients
+      .map((pi) => ({
+        name: pi.ingredient.name,
+        concentration: pi.concentration,
+        description: pi.ingredient.description,
+        families: pi.ingredient.families,
+      }))
+      .sort((a, b) => Number(b.concentration !== null) - Number(a.concentration !== null)),
+  };
+}
+
+/** Other sizes of the same product line (same brand, category and name). */
+export async function querySizeVariants(db: Db, product: Pick<ProductSummary, "id" | "name" | "category" | "brand">, now: Date = new Date()) {
+  const rows = await db.product.findMany({
+    where: { ...publicCatalogue, name: product.name, category: product.category, brand: { slug: product.brand.slug }, NOT: { id: product.id } },
+    include: summaryInclude,
+    orderBy: { sizeValue: "asc" },
+  });
+  return rows.map((row) => toSummary(row, now));
+}
+
+export interface CatalogueStats {
+  total: number;
+  byCategory: Record<CategoryValue, number>;
+  brands: number;
+  /** Products whose facts cite a source URL. */
+  withSource: number;
+  lastVerifiedAt: Date | null;
+}
+
+export async function queryCatalogueStats(db: Db): Promise<CatalogueStats> {
+  const [groups, brands, withSource, latest] = await Promise.all([
+    db.product.groupBy({ by: ["category"], where: publicCatalogue, _count: { _all: true } }),
+    db.brand.count({ where: { products: { some: publicCatalogue } } }),
+    db.product.count({ where: { ...publicCatalogue, sourceUrl: { not: null } } }),
+    db.productPrice.aggregate({ _max: { verifiedAt: true }, where: { product: publicCatalogue } }),
+  ]);
+  const byCategory: Record<CategoryValue, number> = { CLEANSER: 0, MOISTURISER: 0, SUNSCREEN: 0, TREATMENT: 0 };
+  for (const g of groups) byCategory[g.category] = g._count._all;
+  return {
+    total: Object.values(byCategory).reduce((a, b) => a + b, 0),
+    byCategory,
+    brands,
+    withSource,
+    lastVerifiedAt: latest._max.verifiedAt,
+  };
+}

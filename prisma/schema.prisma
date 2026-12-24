@@ -1,0 +1,398 @@
+// SkinBudget database schema.
+//
+// Conventions
+// - Money is stored as integer paise (₹1 = 100 paise) to avoid floating-point rounding.
+// - Auth tables (User, Session, Account, Verification) follow Better Auth's expected shape.
+//   Guests are real User rows with isAnonymous = true, so every domain table simply
+//   references userId — there is no separate "guest" code path.
+// - Catalogue facts carry provenance: every price has a source and a verifiedAt timestamp,
+//   and products record how complete their ingredient information is.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─────────────────────────────────────────────────────────────
+// Enums
+// ─────────────────────────────────────────────────────────────
+
+enum SkinType {
+  OILY
+  DRY
+  COMBINATION
+  NORMAL
+  SENSITIVE
+  UNSURE
+}
+
+enum Concern {
+  ACNE
+  OILINESS
+  DRYNESS
+  PIGMENTATION
+  DARK_SPOTS
+  UNEVEN_TEXTURE
+  DULLNESS
+  LARGE_PORES
+  REDNESS
+}
+
+enum ProductCategory {
+  CLEANSER
+  MOISTURISER
+  SUNSCREEN
+  TREATMENT
+}
+
+/// How trustworthy a product's catalogue facts are.
+enum VerificationStatus {
+  /// Facts were read from the cited source on `verifiedAt`.
+  VERIFIED
+  /// Present in the catalogue but not (or no longer) confirmed against a source.
+  UNVERIFIED
+  /// Entered by a user for their own inventory. Never shown in the public catalogue.
+  USER_SUBMITTED
+}
+
+/// How much of a product's ingredient list we actually know.
+enum IngredientListStatus {
+  /// The complete published ingredient list (INCI) is recorded.
+  FULL
+  /// Only the ingredients the brand highlights are recorded; others are unknown.
+  KEY_ONLY
+  /// No ingredient information available.
+  UNAVAILABLE
+}
+
+enum SizeUnit {
+  ML
+  G
+}
+
+enum PriceSource {
+  BRAND_SITE
+  RETAILER
+  USER_ENTERED
+}
+
+enum BudgetMode {
+  /// Never exceed the monthly budget.
+  STRICT
+  /// May exceed the budget by up to `flexPercent`, always disclosed.
+  FLEXIBLE
+}
+
+enum RoutineItemStatus {
+  OWNED
+  BUY_NOW
+  DEFERRED
+  OPTIONAL
+}
+
+// ─────────────────────────────────────────────────────────────
+// Auth (Better Auth)
+// ─────────────────────────────────────────────────────────────
+
+model User {
+  id            String   @id
+  name          String
+  email         String   @unique
+  emailVerified Boolean  @default(false)
+  image         String?
+  /// Guest users created before sign-up (Better Auth anonymous plugin).
+  isAnonymous   Boolean? @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  sessions        Session[]
+  accounts        Account[]
+  skinProfile     SkinProfile?
+  budget          Budget?
+  inventory       UserProduct[]
+  routines        Routine[]
+  createdProducts Product[]     @relation("UserSubmittedProducts")
+
+  @@index([isAnonymous, updatedAt])
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+// ─────────────────────────────────────────────────────────────
+// User preferences
+// ─────────────────────────────────────────────────────────────
+
+model SkinProfile {
+  id                   String    @id @default(cuid())
+  userId               String    @unique
+  user                 User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  skinType             SkinType
+  concerns             Concern[]
+  /// Ingredient families the user reports reacting to. Treated as hard exclusions.
+  sensitivities        String[]
+  /// Ingredient families the user prefers to avoid. Treated as hard exclusions.
+  excludedIngredients  String[]
+  /// Ingredient families the user would like. Used only as a soft scoring signal.
+  preferredIngredients String[]
+  /// Product preferences such as "fragrance-free" or "lightweight-texture".
+  productPreferences   String[]
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  @@map("skin_profile")
+}
+
+model Budget {
+  id                 String     @id @default(cuid())
+  userId             String     @unique
+  user               User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  monthlyBudgetPaise Int
+  mode               BudgetMode @default(STRICT)
+  /// Allowed overspend for FLEXIBLE mode, as a whole percentage (0–25).
+  flexPercent        Int        @default(0)
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+
+  @@map("budget")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Catalogue
+// ─────────────────────────────────────────────────────────────
+
+model Brand {
+  id         String    @id @default(cuid())
+  slug       String    @unique
+  name       String    @unique
+  websiteUrl String?
+  products   Product[]
+
+  @@map("brand")
+}
+
+model Product {
+  id                   String               @id @default(cuid())
+  slug                 String               @unique
+  name                 String
+  brandId              String
+  brand                Brand                @relation(fields: [brandId], references: [id], onDelete: Restrict)
+  category             ProductCategory
+  sizeValue            Int
+  sizeUnit             SizeUnit
+  /// Short factual summary based on the brand's own description.
+  description          String?
+  /// Skin types the brand says the product suits. Empty means the brand doesn't say.
+  suitableSkinTypes    SkinType[]
+  /// Concerns the brand says the product targets.
+  targetConcerns       Concern[]
+  /// Brand-stated claims, e.g. "fragrance-free", "non-comedogenic" (see catalogue vocabulary).
+  claims               String[]
+  texture              String?
+  finish               String?
+  spf                  Int?
+  paRating             String?
+  ingredientListStatus IngredientListStatus @default(UNAVAILABLE)
+  /// Full published ingredient list, verbatim, when ingredientListStatus = FULL.
+  fullIngredientList   String?
+  imageUrl             String?
+  sourceUrl            String?
+  verificationStatus   VerificationStatus   @default(UNVERIFIED)
+  /// When the product facts were last checked against sourceUrl.
+  verifiedAt           DateTime?
+  /// Set only for USER_SUBMITTED products: the user who entered it.
+  createdById          String?
+  createdBy            User?                @relation("UserSubmittedProducts", fields: [createdById], references: [id], onDelete: Cascade)
+  createdAt            DateTime             @default(now())
+  updatedAt            DateTime             @updatedAt
+
+  ingredients     ProductIngredient[]
+  prices          ProductPrice[]
+  owners          UserProduct[]
+  routineItems    RoutineItem[]
+  recommendations Recommendation[]
+
+  @@index([category, verificationStatus])
+  @@index([brandId])
+  @@index([createdById])
+  @@map("product")
+}
+
+model Ingredient {
+  id          String              @id @default(cuid())
+  slug        String              @unique
+  name        String              @unique
+  /// Neutral, functional description (what it is), never a safety or efficacy claim.
+  description String?
+  /// Families used for filtering, e.g. "bha", "fragrance", "retinoid".
+  families    String[]
+  products    ProductIngredient[]
+
+  @@map("ingredient")
+}
+
+model ProductIngredient {
+  productId     String
+  product       Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
+  ingredientId  String
+  ingredient    Ingredient @relation(fields: [ingredientId], references: [id], onDelete: Restrict)
+  /// True when the brand highlights it as a key ingredient.
+  isKey         Boolean    @default(false)
+  /// Brand-stated concentration, e.g. "2%". Null when not stated.
+  concentration String?
+
+  @@id([productId, ingredientId])
+  @@index([ingredientId])
+  @@map("product_ingredient")
+}
+
+/// Price observations are append-only history: a new check adds a row, it never overwrites.
+model ProductPrice {
+  id         String      @id @default(cuid())
+  productId  String
+  product    Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  /// The price a shopper would pay at the source when checked.
+  pricePaise Int
+  /// The printed MRP when the source showed one different from the selling price.
+  mrpPaise   Int?
+  source     PriceSource
+  sourceUrl  String?
+  /// When the price was read from the source. Null means it was never verified.
+  verifiedAt DateTime?
+  createdAt  DateTime    @default(now())
+
+  @@index([productId, verifiedAt(sort: Desc)])
+  @@map("product_price")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Inventory and recommendations
+// ─────────────────────────────────────────────────────────────
+
+model UserProduct {
+  id                 String    @id @default(cuid())
+  userId             String
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId          String
+  product            Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  /// Rough amount left, 0–100.
+  percentRemaining   Int?
+  purchaseDate       DateTime?
+  /// The user's own estimate of how long one pack lasts them, in days.
+  estimatedUsageDays Int?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@unique([userId, productId])
+  @@map("user_product")
+}
+
+model Routine {
+  id                        String     @id @default(cuid())
+  userId                    String
+  user                      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// Budget used for this run, copied so history stays meaningful if the budget changes.
+  budgetPaise               Int
+  budgetMode                BudgetMode
+  totalPurchaseCostPaise    Int
+  estimatedMonthlyCostPaise Int
+  /// Scoring weights and engine version used, for reproducibility.
+  engineMeta                Json
+  createdAt                 DateTime   @default(now())
+
+  items           RoutineItem[]
+  recommendations Recommendation[]
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("routine")
+}
+
+model RoutineItem {
+  id          String            @id @default(cuid())
+  routineId   String
+  routine     Routine           @relation(fields: [routineId], references: [id], onDelete: Cascade)
+  productId   String
+  /// Cascade: deleting a user removes their submitted products and their plans in one go,
+  /// in whatever order Postgres runs the cascades. Published catalogue products are never
+  /// hard-deleted (the seed only upserts), so saved plans aren't put at risk by this.
+  product     Product           @relation(fields: [productId], references: [id], onDelete: Cascade)
+  category    ProductCategory
+  status      RoutineItemStatus
+  /// 1 = buy first.
+  priority    Int
+  /// Price used for the calculation, copied from the price observation at generation time.
+  pricePaise  Int?
+  explanation String
+
+  @@unique([routineId, category])
+  @@map("routine_item")
+}
+
+/// Scored candidates considered for a routine — powers "alternatives" and "why this product".
+model Recommendation {
+  id             String          @id @default(cuid())
+  routineId      String
+  routine        Routine         @relation(fields: [routineId], references: [id], onDelete: Cascade)
+  productId      String
+  /// Cascade for the same reason as RoutineItem.product.
+  product        Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  category       ProductCategory
+  score          Float
+  scoreBreakdown Json
+  rank           Int
+  explanation    String
+  createdAt      DateTime        @default(now())
+
+  @@unique([routineId, productId])
+  @@index([routineId, category, rank])
+  @@map("recommendation")
+}

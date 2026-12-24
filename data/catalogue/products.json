@@ -1,0 +1,2654 @@
+[
+  {
+    "slug": "dermaco-benzoyl-peroxide-face-wash-100ml",
+    "brand": "the-derma-co",
+    "name": "2.5% Benzoyl Peroxide Gel Face Wash",
+    "category": "CLEANSER",
+    "sizeValue": 100,
+    "sizeUnit": "ML",
+    "description": "Gel face wash with micronised 2.5% benzoyl peroxide, glycerin and allantoin, aimed by the brand at active acne.",
+    "keyIngredients": [
+      {
+        "ingredient": "benzoyl-peroxide",
+        "concentration": "2.5%"
+      },
+      {
+        "ingredient": "glycerin"
+      },
+      {
+        "ingredient": "allantoin"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "ACNE"
+    ],
+    "claims": [],
+    "texture": "gel",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/benzoyl-peroxide-gel-face-wash-100ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "2.5% Benzoyl Peroxide Gel Face Wash with Glycerin & Allantoin for Active Acne - 100 ml",
+    "prices": [
+      {
+        "pricePaise": 32900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/benzoyl-peroxide-gel-face-wash-100ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-cica-glow-face-wash-100ml",
+    "brand": "the-derma-co",
+    "name": "2% Cica-Glow Daily Face Wash",
+    "category": "CLEANSER",
+    "sizeValue": 100,
+    "sizeUnit": "ML",
+    "description": "Fragrance-free clear gel face wash with cica extract, tranexamic acid and licorice extract.",
+    "keyIngredients": [
+      {
+        "ingredient": "centella-asiatica-extract",
+        "concentration": "2%"
+      },
+      {
+        "ingredient": "tranexamic-acid"
+      },
+      {
+        "ingredient": "licorice-extract"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "PIGMENTATION",
+      "DULLNESS"
+    ],
+    "claims": [
+      "fragrance-free"
+    ],
+    "texture": "gel",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/2-cica-glow-daily-face-wash-with-tranexamic-acid-licorice-extract-100ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "2% Cica-Glow Daily Face Wash with Tranexamic Acid & Licorice Extract - 100ml",
+    "prices": [
+      {
+        "pricePaise": 34900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/2-cica-glow-daily-face-wash-with-tranexamic-acid-licorice-extract-100ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-kojic-acid-face-wash-150ml",
+    "brand": "the-derma-co",
+    "name": "1% Kojic Acid Face Wash with Niacinamide & Alpha Arbutin",
+    "category": "CLEANSER",
+    "sizeValue": 150,
+    "sizeUnit": "ML",
+    "description": "Daily face wash with kojic acid, niacinamide and alpha arbutin. The brand says it is formulated for all skin types and aimed at dark spots and uneven-looking tone.",
+    "keyIngredients": [
+      {
+        "ingredient": "kojic-acid",
+        "concentration": "1%"
+      },
+      {
+        "ingredient": "niacinamide"
+      },
+      {
+        "ingredient": "alpha-arbutin"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "OILY",
+      "DRY",
+      "COMBINATION",
+      "NORMAL",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [
+      "DARK_SPOTS",
+      "PIGMENTATION",
+      "DULLNESS"
+    ],
+    "claims": [],
+    "texture": null,
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/1-kojic-acid-face-wash-with-niacinamide-alpha-arbutin-for-dark-spots-pigmentation-150-ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "1% Kojic Acid Face Wash with Niacinamide & Alpha Arbutin | 150 ml",
+    "prices": [
+      {
+        "pricePaise": 54900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/1-kojic-acid-face-wash-with-niacinamide-alpha-arbutin-for-dark-spots-pigmentation-150-ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-kojic-acid-face-wash-200ml",
+    "brand": "the-derma-co",
+    "name": "1% Kojic Acid Face Wash with Niacinamide & Alpha Arbutin",
+    "category": "CLEANSER",
+    "sizeValue": 200,
+    "sizeUnit": "ML",
+    "description": "Daily face wash with kojic acid, niacinamide and alpha arbutin. The brand says it is formulated for all skin types and aimed at dark spots and uneven-looking tone.",
+    "keyIngredients": [
+      {
+        "ingredient": "kojic-acid",
+        "concentration": "1%"
+      },
+      {
+        "ingredient": "niacinamide"
+      },
+      {
+        "ingredient": "alpha-arbutin"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "OILY",
+      "DRY",
+      "COMBINATION",
+      "NORMAL",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [
+      "DARK_SPOTS",
+      "PIGMENTATION",
+      "DULLNESS"
+    ],
+    "claims": [],
+    "texture": null,
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/1-kojic-acid-face-wash-with-niacinamide-alpha-arbutin-for-dark-spots-pigmentation-200ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "1% Kojic Acid Face Wash with Niacinamide & Alpha Arbutin | 200 ml",
+    "prices": [
+      {
+        "pricePaise": 69900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/1-kojic-acid-face-wash-with-niacinamide-alpha-arbutin-for-dark-spots-pigmentation-200ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-niacinamide-foaming-face-wash-100ml",
+    "brand": "the-derma-co",
+    "name": "3% Niacinamide Foaming Face Wash",
+    "category": "CLEANSER",
+    "sizeValue": 100,
+    "sizeUnit": "ML",
+    "description": "Foaming face wash with niacinamide, positioned by the brand for excess oil and acne marks.",
+    "keyIngredients": [
+      {
+        "ingredient": "niacinamide",
+        "concentration": "3%"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "OILINESS",
+      "DARK_SPOTS"
+    ],
+    "claims": [],
+    "texture": "foam",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/3-niacinamide-foaming-face-wash",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "3% Niacinamide Foaming Face Wash - 100ml",
+    "prices": [
+      {
+        "pricePaise": 34900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/3-niacinamide-foaming-face-wash",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-niacinamide-gentle-cleanser-125ml",
+    "brand": "the-derma-co",
+    "name": "2% Niacinamide Gentle Skin Cleanser",
+    "category": "CLEANSER",
+    "sizeValue": 125,
+    "sizeUnit": "ML",
+    "description": "Soap-free creamy cleanser with niacinamide and cica extract, positioned by the brand for sensitive, dry and normal skin.",
+    "keyIngredients": [
+      {
+        "ingredient": "niacinamide",
+        "concentration": "2%"
+      },
+      {
+        "ingredient": "centella-asiatica-extract"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "SENSITIVE",
+      "DRY",
+      "NORMAL"
+    ],
+    "targetConcerns": [
+      "DRYNESS"
+    ],
+    "claims": [
+      "soap-free"
+    ],
+    "texture": "cream",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/2-niacinamide-gentle-skin-cleanser-for-sensitive-dry-normal-skin-125-ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "2% Niacinamide Gentle Skin Cleanser for Sensitive, Dry & Normal Skin - 125 ml",
+    "prices": [
+      {
+        "pricePaise": 39900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/2-niacinamide-gentle-skin-cleanser-for-sensitive-dry-normal-skin-125-ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-niacinamide-gentle-cleanser-250ml",
+    "brand": "the-derma-co",
+    "name": "2% Niacinamide Gentle Skin Cleanser",
+    "category": "CLEANSER",
+    "sizeValue": 250,
+    "sizeUnit": "ML",
+    "description": "Soap-free creamy cleanser with niacinamide and cica extract, positioned by the brand for sensitive, dry and normal skin.",
+    "keyIngredients": [
+      {
+        "ingredient": "niacinamide",
+        "concentration": "2%"
+      },
+      {
+        "ingredient": "centella-asiatica-extract"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "SENSITIVE",
+      "DRY",
+      "NORMAL"
+    ],
+    "targetConcerns": [
+      "DRYNESS"
+    ],
+    "claims": [
+      "soap-free"
+    ],
+    "texture": "cream",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/2-niacinamide-gentle-skin-cleanser-for-sensitive-dry-normal-skin-250-ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "2% Niacinamide Gentle Skin Cleanser for Sensitive, Dry & Normal Skin - 250 ml",
+    "prices": [
+      {
+        "pricePaise": 79900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/2-niacinamide-gentle-skin-cleanser-for-sensitive-dry-normal-skin-250-ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-niacinamide-oily-skin-cleanser-125ml",
+    "brand": "the-derma-co",
+    "name": "2% Niacinamide Oily Skin Cleanser",
+    "category": "CLEANSER",
+    "sizeValue": 125,
+    "sizeUnit": "ML",
+    "description": "Soap-free, gently foaming gel cleanser with niacinamide, cica extract and salicylic acid, positioned by the brand for sensitive, oily and combination skin.",
+    "keyIngredients": [
+      {
+        "ingredient": "niacinamide",
+        "concentration": "2%"
+      },
+      {
+        "ingredient": "centella-asiatica-extract"
+      },
+      {
+        "ingredient": "salicylic-acid"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "SENSITIVE",
+      "OILY",
+      "COMBINATION"
+    ],
+    "targetConcerns": [
+      "OILINESS"
+    ],
+    "claims": [
+      "soap-free"
+    ],
+    "texture": "gel",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/2-niacinamide-oily-skin-cleanser-for-sensitive-oily-combination-skin-125-ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "2% Niacinamide Oily Skin Cleanser for Sensitive, Oily & Combination Skin 125 ml  Non-Irritant | 100% Soap-Free | Non-Drying | Gently Cleanses Makeup",
+    "prices": [
+      {
+        "pricePaise": 39900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/2-niacinamide-oily-skin-cleanser-for-sensitive-oily-combination-skin-125-ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-niacinamide-oily-skin-cleanser-250ml",
+    "brand": "the-derma-co",
+    "name": "2% Niacinamide Oily Skin Cleanser",
+    "category": "CLEANSER",
+    "sizeValue": 250,
+    "sizeUnit": "ML",
+    "description": "Soap-free, gently foaming gel cleanser with niacinamide, cica extract and salicylic acid, positioned by the brand for sensitive, oily and combination skin.",
+    "keyIngredients": [
+      {
+        "ingredient": "niacinamide",
+        "concentration": "2%"
+      },
+      {
+        "ingredient": "centella-asiatica-extract"
+      },
+      {
+        "ingredient": "salicylic-acid"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "SENSITIVE",
+      "OILY",
+      "COMBINATION"
+    ],
+    "targetConcerns": [
+      "OILINESS"
+    ],
+    "claims": [
+      "soap-free"
+    ],
+    "texture": "gel",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/2-niacinamide-oily-skin-cleanser-for-sensitive-oily-combination-skin-250-ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "2% Niacinamide Oily Skin Cleanser for Sensitive, Oily &  Combination Skin - 250 ml",
+    "prices": [
+      {
+        "pricePaise": 79900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/2-niacinamide-oily-skin-cleanser-for-sensitive-oily-combination-skin-250-ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-oil-free-daily-face-wash-100ml",
+    "brand": "the-derma-co",
+    "name": "Oil-Free Daily Face Wash",
+    "category": "CLEANSER",
+    "sizeValue": 100,
+    "sizeUnit": "ML",
+    "description": "Oil-free face wash with hyaluronic acid, glycolic acid and multivitamins, positioned by the brand for oily skin.",
+    "keyIngredients": [
+      {
+        "ingredient": "hyaluronic-acid"
+      },
+      {
+        "ingredient": "glycolic-acid"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "OILY"
+    ],
+    "targetConcerns": [
+      "OILINESS"
+    ],
+    "claims": [
+      "oil-free"
+    ],
+    "texture": null,
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/oil-free-daily-face-wash-with-hyaluronic-acid-glycolic-acid-multivitamins-for-clear-hydrated-skin-100ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Oil-Free Daily Face Wash With Hyaluronic Acid, Glycolic Acid & Multivitamins for Clear & Hydrated Skin - 100ml",
+    "prices": [
+      {
+        "pricePaise": 27500,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/oil-free-daily-face-wash-with-hyaluronic-acid-glycolic-acid-multivitamins-for-clear-hydrated-skin-100ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-pore-minimizing-clay-face-wash-100ml",
+    "brand": "the-derma-co",
+    "name": "Pore Minimizing Clay Daily Face Wash",
+    "category": "CLEANSER",
+    "sizeValue": 100,
+    "sizeUnit": "ML",
+    "description": "Fragrance-free clay face wash with niacinamide, PHA and French green clay, aimed by the brand at the look of open pores.",
+    "keyIngredients": [
+      {
+        "ingredient": "niacinamide",
+        "concentration": "1%"
+      },
+      {
+        "ingredient": "polyhydroxy-acids",
+        "concentration": "2%"
+      },
+      {
+        "ingredient": "french-green-clay"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "LARGE_PORES"
+    ],
+    "claims": [
+      "fragrance-free"
+    ],
+    "texture": null,
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/pore-minimizing-clay-daily-face-wash-with-1-niacinamide-2-pha-100-ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Pore Minimizing Clay Daily Face Wash with 1% Niacinamide & 2% PHA - 100 ml",
+    "prices": [
+      {
+        "pricePaise": 34900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/pore-minimizing-clay-daily-face-wash-with-1-niacinamide-2-pha-100-ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-sali-cinamide-face-wash-150ml",
+    "brand": "the-derma-co",
+    "name": "Sali-Cinamide Anti-Acne Face Wash",
+    "category": "CLEANSER",
+    "sizeValue": 150,
+    "sizeUnit": "ML",
+    "description": "Soap-free, fragrance-free gel face wash with 2% salicylic acid and 2% niacinamide. The brand describes it as suitable for oily, combination, sensitive and acne-prone skin.",
+    "keyIngredients": [
+      {
+        "ingredient": "salicylic-acid",
+        "concentration": "2%"
+      },
+      {
+        "ingredient": "niacinamide",
+        "concentration": "2%"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "OILY",
+      "COMBINATION",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [
+      "ACNE",
+      "OILINESS",
+      "DARK_SPOTS"
+    ],
+    "claims": [
+      "fragrance-free",
+      "soap-free"
+    ],
+    "texture": "gel",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/2-sali-cinamide-anti-acne-face-wash-with-2-salicylic-acid-2-niacinamide-150-ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Sali-Cinamide Face Wash 2% Salicylic Acid, 2% Niacinamide - 150 ml",
+    "prices": [
+      {
+        "pricePaise": 54900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/2-sali-cinamide-anti-acne-face-wash-with-2-salicylic-acid-2-niacinamide-150-ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-sali-cinamide-face-wash-200ml",
+    "brand": "the-derma-co",
+    "name": "Sali-Cinamide Anti-Acne Face Wash",
+    "category": "CLEANSER",
+    "sizeValue": 200,
+    "sizeUnit": "ML",
+    "description": "Soap-free, fragrance-free gel face wash with 2% salicylic acid and 2% niacinamide. The brand describes it as suitable for oily, combination, sensitive and acne-prone skin.",
+    "keyIngredients": [
+      {
+        "ingredient": "salicylic-acid",
+        "concentration": "2%"
+      },
+      {
+        "ingredient": "niacinamide",
+        "concentration": "2%"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "OILY",
+      "COMBINATION",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [
+      "ACNE",
+      "OILINESS",
+      "DARK_SPOTS"
+    ],
+    "claims": [
+      "fragrance-free",
+      "soap-free"
+    ],
+    "texture": "gel",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/2-sali-cinamide-anti-acne-face-wash-with-2-salicylic-acid-2-niacinamide-200ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Sali-Cinamide Face Wash 2% Salicylic Acid, 2% Niacinamide - 200 ml",
+    "prices": [
+      {
+        "pricePaise": 69900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/2-sali-cinamide-anti-acne-face-wash-with-2-salicylic-acid-2-niacinamide-200ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-sali-cinamide-face-wash-80ml",
+    "brand": "the-derma-co",
+    "name": "Sali-Cinamide Anti-Acne Face Wash",
+    "category": "CLEANSER",
+    "sizeValue": 80,
+    "sizeUnit": "ML",
+    "description": "Soap-free, fragrance-free gel face wash with 2% salicylic acid and 2% niacinamide. The brand describes it as suitable for oily, combination, sensitive and acne-prone skin.",
+    "keyIngredients": [
+      {
+        "ingredient": "salicylic-acid",
+        "concentration": "2%"
+      },
+      {
+        "ingredient": "niacinamide",
+        "concentration": "2%"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "OILY",
+      "COMBINATION",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [
+      "ACNE",
+      "OILINESS",
+      "DARK_SPOTS"
+    ],
+    "claims": [
+      "fragrance-free",
+      "soap-free"
+    ],
+    "texture": "gel",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/sali-cinamide-anti-acne-face-wash-with-2-salicylic-acid-2-niacinamide-100ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Sali-Cinamide Face Wash 2% Salicylic Acid, 2% Niacinamide - 80 ml",
+    "prices": [
+      {
+        "pricePaise": 24900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/sali-cinamide-anti-acne-face-wash-with-2-salicylic-acid-2-niacinamide-100ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-salicylic-acid-foaming-face-wash-100ml",
+    "brand": "the-derma-co",
+    "name": "1% Salicylic Acid Foaming Daily Face Wash",
+    "category": "CLEANSER",
+    "sizeValue": 100,
+    "sizeUnit": "ML",
+    "description": "Foaming face wash with salicylic acid, zinc PCA and PHA, aimed by the brand at acne-prone skin.",
+    "keyIngredients": [
+      {
+        "ingredient": "salicylic-acid",
+        "concentration": "1%"
+      },
+      {
+        "ingredient": "zinc-pca"
+      },
+      {
+        "ingredient": "polyhydroxy-acids"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "ACNE",
+      "OILINESS"
+    ],
+    "claims": [],
+    "texture": "foam",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/1-salicylic-acid-foaming-daily-face-wash-with-salicylic-acid-zinc-pca-pha-100-ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "1% Salicylic Acid Foaming Daily Face Wash with Salicylic Acid, Zinc PCA & PHA  - 100 ml",
+    "prices": [
+      {
+        "pricePaise": 34900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/1-salicylic-acid-foaming-daily-face-wash-with-salicylic-acid-zinc-pca-pha-100-ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-skin-renew-anti-pollution-face-wash-100ml",
+    "brand": "the-derma-co",
+    "name": "Skin Renew Peptide Anti-Pollution Face Wash",
+    "category": "CLEANSER",
+    "sizeValue": 100,
+    "sizeUnit": "ML",
+    "description": "Face wash with peptides and niacinamide from the brand's Skin Renew line.",
+    "keyIngredients": [
+      {
+        "ingredient": "peptides"
+      },
+      {
+        "ingredient": "niacinamide"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [],
+    "claims": [],
+    "texture": null,
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/skin-renew-peptide-anti-pollution-face-wash-with-peptides-niacinamide-100-ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "The Derma Co. X Dr V Skin Renew Peptide Anti-Pollution Face Wash with Peptides & Niacinamide - 100 ml",
+    "prices": [
+      {
+        "pricePaise": 44900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/skin-renew-peptide-anti-pollution-face-wash-with-peptides-niacinamide-100-ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-snail-peptide-96-face-wash-80ml",
+    "brand": "the-derma-co",
+    "name": "Snail Peptide 96 Hydrating Face Wash",
+    "category": "CLEANSER",
+    "sizeValue": 80,
+    "sizeUnit": "ML",
+    "description": "Non-drying gel face wash with snail secretion filtrate and a peptide complex, positioned for hydration.",
+    "keyIngredients": [
+      {
+        "ingredient": "snail-secretion-filtrate"
+      },
+      {
+        "ingredient": "peptides"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "DRYNESS"
+    ],
+    "claims": [],
+    "texture": "gel",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/snail-peptide-96-hydrating-face-wash-with-snail-mucin-peptide-complex-for-deep-hydration-80-ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Snail Peptide 96 Hydrating Face Wash with Snail Mucin & Peptide Complex for Deep Hydration - 80 ml",
+    "prices": [
+      {
+        "pricePaise": 29900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/snail-peptide-96-hydrating-face-wash-with-snail-mucin-peptide-complex-for-deep-hydration-80-ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-vitamin-c-gel-face-wash-80ml",
+    "brand": "the-derma-co",
+    "name": "2% Vitamin C Gel Daily Face Wash",
+    "category": "CLEANSER",
+    "sizeValue": 80,
+    "sizeUnit": "ML",
+    "description": "Gel face wash with vitamin C, rosehip extract and orange peel extract, positioned by the brand for dullness and uneven-looking tone.",
+    "keyIngredients": [
+      {
+        "ingredient": "vitamin-c",
+        "concentration": "2%"
+      },
+      {
+        "ingredient": "rosehip-extract"
+      },
+      {
+        "ingredient": "orange-peel-extract"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "DULLNESS",
+      "PIGMENTATION"
+    ],
+    "claims": [],
+    "texture": "gel",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/2-vitamin-c-gel-daily-face-wash-with-vitamin-c-rosehip-orange-peel-extract-for-glowing-skin-80ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "2% Vitamin C Gel Daily Face Wash with Vitamin C, Rosehip & Orange Peel Extract for Glowing Skin - 80ml",
+    "prices": [
+      {
+        "pricePaise": 24900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/2-vitamin-c-gel-daily-face-wash-with-vitamin-c-rosehip-orange-peel-extract-for-glowing-skin-80ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-ceramide-barrier-repair-moisturizer-100g",
+    "brand": "the-derma-co",
+    "name": "4% Ceramide Barrier Repair Moisturizer",
+    "category": "MOISTURISER",
+    "sizeValue": 100,
+    "sizeUnit": "G",
+    "description": "Moisturiser with ceramides and niacinamide, positioned by the brand for dry, flaky skin and barrier support.",
+    "keyIngredients": [
+      {
+        "ingredient": "ceramides",
+        "concentration": "4%"
+      },
+      {
+        "ingredient": "niacinamide"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "DRY"
+    ],
+    "targetConcerns": [
+      "DRYNESS"
+    ],
+    "claims": [],
+    "texture": null,
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/4-ceramide-barrier-repair-moisturizer-with-ceramide-niacinamide-and-oxylance-100-gm",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "4% Ceramide Barrier Repair Moisturizer with Ceramide, Niacinamide, and Oxylance - 100gm",
+    "prices": [
+      {
+        "pricePaise": 39900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/4-ceramide-barrier-repair-moisturizer-with-ceramide-niacinamide-and-oxylance-100-gm",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-ceramide-barrier-repair-moisturizer-50g",
+    "brand": "the-derma-co",
+    "name": "4% Ceramide Barrier Repair Moisturizer",
+    "category": "MOISTURISER",
+    "sizeValue": 50,
+    "sizeUnit": "G",
+    "description": "Moisturiser with ceramides and niacinamide, positioned by the brand for dry, flaky skin and barrier support.",
+    "keyIngredients": [
+      {
+        "ingredient": "ceramides",
+        "concentration": "4%"
+      },
+      {
+        "ingredient": "niacinamide"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "DRY"
+    ],
+    "targetConcerns": [
+      "DRYNESS"
+    ],
+    "claims": [],
+    "texture": null,
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/4-ceramide-barrier-repair-moisturizer-with-ceramide-niacinamide-and-oxylance-50-gm",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "4% Ceramide Barrier Repair Moisturizer with Ceramide, Niacinamide, and Oxylance - 50 gm",
+    "prices": [
+      {
+        "pricePaise": 22900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/4-ceramide-barrier-repair-moisturizer-with-ceramide-niacinamide-and-oxylance-50-gm",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-cica-glow-moisturizer-50g",
+    "brand": "the-derma-co",
+    "name": "5% Cica-Glow Daily Face Moisturizer",
+    "category": "MOISTURISER",
+    "sizeValue": 50,
+    "sizeUnit": "G",
+    "description": "Non-greasy moisturiser with cica extract, alpha arbutin and tranexamic acid.",
+    "keyIngredients": [
+      {
+        "ingredient": "centella-asiatica-extract",
+        "concentration": "5%"
+      },
+      {
+        "ingredient": "alpha-arbutin"
+      },
+      {
+        "ingredient": "tranexamic-acid"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "DARK_SPOTS",
+      "DULLNESS"
+    ],
+    "claims": [],
+    "texture": null,
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/5-cica-glow-daily-face-moisturizer-with-alpha-arbutin-tranexamic-acid-50-g",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "5% Cica-Glow Daily Face Moisturizer with Alpha Arbutin & Tranexamic Acid - 50 g",
+    "prices": [
+      {
+        "pricePaise": 34900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/5-cica-glow-daily-face-moisturizer-with-alpha-arbutin-tranexamic-acid-50-g",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-nia-ceramide-moisturizer-100g",
+    "brand": "the-derma-co",
+    "name": "5% Nia-Ceramide Daily Hydrating Moisturizer",
+    "category": "MOISTURISER",
+    "sizeValue": 100,
+    "sizeUnit": "G",
+    "description": "Lightweight moisturiser with niacinamide and a ceramide complex. The brand says it is formulated for normal to combination skin.",
+    "keyIngredients": [
+      {
+        "ingredient": "niacinamide",
+        "concentration": "5%"
+      },
+      {
+        "ingredient": "ceramides",
+        "concentration": "2%"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "NORMAL",
+      "COMBINATION"
+    ],
+    "targetConcerns": [
+      "DRYNESS",
+      "DARK_SPOTS"
+    ],
+    "claims": [],
+    "texture": null,
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/5-nia-ceramide-daily-hydrating-moisturizer-100g",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "5% Nia-Ceramide Daily Hydrating Moisturizer with 5% Niacinamide & 2% Ceramide - 100g",
+    "prices": [
+      {
+        "pricePaise": 44900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/5-nia-ceramide-daily-hydrating-moisturizer-100g",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-oil-free-daily-moisturizer-100g",
+    "brand": "the-derma-co",
+    "name": "Oil-Free Daily Face Moisturizer",
+    "category": "MOISTURISER",
+    "sizeValue": 100,
+    "sizeUnit": "G",
+    "description": "Fragrance-free, oil-free moisturiser with hyaluronic acid, ceramides and multivitamins, positioned for non-greasy hydration.",
+    "keyIngredients": [
+      {
+        "ingredient": "hyaluronic-acid"
+      },
+      {
+        "ingredient": "ceramides"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "OILY"
+    ],
+    "targetConcerns": [
+      "OILINESS"
+    ],
+    "claims": [
+      "oil-free",
+      "fragrance-free"
+    ],
+    "texture": null,
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/oil-free-daily-face-moisturizer-with-hyaluronic-acid-ceramides-multivitamins-for-non-greasy-hydrated-skin-100g",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Oil-Free Daily Face Moisturizer With Hyaluronic Acid, Ceramides & Multivitamins for Non-Greasy & Hydrated Skin - 100g",
+    "prices": [
+      {
+        "pricePaise": 34900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/oil-free-daily-face-moisturizer-with-hyaluronic-acid-ceramides-multivitamins-for-non-greasy-hydrated-skin-100g",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-pore-minimizing-moisturizer-50g",
+    "brand": "the-derma-co",
+    "name": "Pore Minimizing Daily Face Moisturizer",
+    "category": "MOISTURISER",
+    "sizeValue": 50,
+    "sizeUnit": "G",
+    "description": "Fragrance-free moisturiser with niacinamide, PHA and p-REFINYL®, aimed by the brand at the look of enlarged pores.",
+    "keyIngredients": [
+      {
+        "ingredient": "niacinamide",
+        "concentration": "3%"
+      },
+      {
+        "ingredient": "polyhydroxy-acids",
+        "concentration": "3%"
+      },
+      {
+        "ingredient": "p-refinyl"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "LARGE_PORES",
+      "DRYNESS"
+    ],
+    "claims": [
+      "fragrance-free"
+    ],
+    "texture": null,
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/pore-minimizing-daily-face-moisturizer-with-3-niacinamide-3-pha-and-p-refinylr-50-g",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Pore Minimizing Daily Face Moisturizer with 3% Niacinamide 3% PHA and p-REFINYL®  - 50 g",
+    "prices": [
+      {
+        "pricePaise": 34900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/pore-minimizing-daily-face-moisturizer-with-3-niacinamide-3-pha-and-p-refinylr-50-g",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-propylene-oil-free-moisturizer-100g",
+    "brand": "the-derma-co",
+    "name": "5% Propylene Oil-Free Moisturizer",
+    "category": "MOISTURISER",
+    "sizeValue": 100,
+    "sizeUnit": "G",
+    "description": "Light, oil-free moisturiser with propylene glycol and hyaluronic acid as humectants.",
+    "keyIngredients": [
+      {
+        "ingredient": "propylene-glycol",
+        "concentration": "5%"
+      },
+      {
+        "ingredient": "hyaluronic-acid",
+        "concentration": "1%"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "DRYNESS"
+    ],
+    "claims": [
+      "oil-free"
+    ],
+    "texture": null,
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/5-propylene-oil-free-moisturizer-with-propylene-glycol-hyaluronic-acid-100-g",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "5% Propylene Oil-Free Moisturizer with Propylene Glycol & Hyaluronic Acid  - 100 g",
+    "prices": [
+      {
+        "pricePaise": 32900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/5-propylene-oil-free-moisturizer-with-propylene-glycol-hyaluronic-acid-100-g",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-salicylic-acid-oil-free-moisturizer-50g",
+    "brand": "the-derma-co",
+    "name": "1% Salicylic Acid Oil-Free Moisturizer",
+    "category": "MOISTURISER",
+    "sizeValue": 50,
+    "sizeUnit": "G",
+    "description": "Oil-free moisturiser with salicylic acid and oat extract, with a matte finish according to the brand.",
+    "keyIngredients": [
+      {
+        "ingredient": "salicylic-acid",
+        "concentration": "1%"
+      },
+      {
+        "ingredient": "oat-extract"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "ACNE",
+      "OILINESS"
+    ],
+    "claims": [
+      "oil-free"
+    ],
+    "texture": null,
+    "finish": "matte",
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/1-salicylic-acid-oil-free-moisturizer-for-face-with-oat-extract-50g",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "1% Salicylic Acid Oil-Free Moisturizer For Face with Oat Extract  - 50g",
+    "prices": [
+      {
+        "pricePaise": 34900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/1-salicylic-acid-oil-free-moisturizer-for-face-with-oat-extract-50g",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-skin-renew-barrier-repair-moisturizer-50g",
+    "brand": "the-derma-co",
+    "name": "Skin Renew Barrier Repair Peptide Moisturizer",
+    "category": "MOISTURISER",
+    "sizeValue": 50,
+    "sizeUnit": "G",
+    "description": "Moisturiser with peptides and vitamin C from the brand's Skin Renew line.",
+    "keyIngredients": [
+      {
+        "ingredient": "peptides"
+      },
+      {
+        "ingredient": "vitamin-c"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "DRYNESS"
+    ],
+    "claims": [],
+    "texture": null,
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/skin-renew-barrier-repair-peptide-moisturizer-with-peptide-vitamin-c-50-ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "The Derma Co. X Dr V Skin Renew Barrier Repair Peptide Moisturizer with Peptide & Vitamin C - 50g",
+    "prices": [
+      {
+        "pricePaise": 49900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/skin-renew-barrier-repair-peptide-moisturizer-with-peptide-vitamin-c-50-ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-vitamin-c-oil-free-moisturizer-100g",
+    "brand": "the-derma-co",
+    "name": "5% Vitamin C Oil-Free Daily Face Moisturizer",
+    "category": "MOISTURISER",
+    "sizeValue": 100,
+    "sizeUnit": "G",
+    "description": "Lightweight, oil-free moisturiser with vitamin C, PENTAVITIN® and glycerin. The brand says it suits normal, oily and combination skin.",
+    "keyIngredients": [
+      {
+        "ingredient": "vitamin-c",
+        "concentration": "5%"
+      },
+      {
+        "ingredient": "pentavitin"
+      },
+      {
+        "ingredient": "glycerin"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "NORMAL",
+      "OILY",
+      "COMBINATION"
+    ],
+    "targetConcerns": [
+      "DARK_SPOTS",
+      "DULLNESS"
+    ],
+    "claims": [
+      "oil-free"
+    ],
+    "texture": null,
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/5-vitamin-c-oil-free-daily-face-moisturizer-for-skin-radiance-100g",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "5% Vitamin C Oil-Free Daily Face Moisturizer for Skin Radiance - 100g",
+    "prices": [
+      {
+        "pricePaise": 34900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/5-vitamin-c-oil-free-daily-face-moisturizer-for-skin-radiance-100g",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-vitamin-e-moisturizer-100g",
+    "brand": "the-derma-co",
+    "name": "3% Vitamin E Face Moisturizer",
+    "category": "MOISTURISER",
+    "sizeValue": 100,
+    "sizeUnit": "G",
+    "description": "Lightweight, fragrance-free moisturiser with vitamin E and lactic acid, positioned by the brand for dry and sensitive skin.",
+    "keyIngredients": [
+      {
+        "ingredient": "vitamin-e",
+        "concentration": "3%"
+      },
+      {
+        "ingredient": "lactic-acid"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "DRY",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [
+      "DRYNESS"
+    ],
+    "claims": [
+      "fragrance-free"
+    ],
+    "texture": null,
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/3-vitamin-e-face-moisturizer",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "3% Vitamin E Face Moisturizer With Vitamin E & Lactic Acid - 100g",
+    "prices": [
+      {
+        "pricePaise": 34900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/3-vitamin-e-face-moisturizer",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-c-cinamide-sunscreen-50g",
+    "brand": "the-derma-co",
+    "name": "C-Cinamide Radiance Sunscreen Aqua Gel SPF 50 PA++++",
+    "category": "SUNSCREEN",
+    "sizeValue": 50,
+    "sizeUnit": "G",
+    "description": "Oil-free aqua gel sunscreen with vitamin C and niacinamide.",
+    "keyIngredients": [
+      {
+        "ingredient": "vitamin-c"
+      },
+      {
+        "ingredient": "niacinamide"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "DULLNESS"
+    ],
+    "claims": [
+      "oil-free"
+    ],
+    "texture": "gel",
+    "finish": null,
+    "spf": 50,
+    "paRating": "PA++++",
+    "sourceUrl": "https://thedermaco.com/products/c-cinamide-radiance-sunscreen-aqua-gel-with-spf-50-pa-50g",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "C-Cinamide Radiance Sunscreen Aqua Gel with SPF 50 & PA++++ - 50g",
+    "prices": [
+      {
+        "pricePaise": 49900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/c-cinamide-radiance-sunscreen-aqua-gel-with-spf-50-pa-50g",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-hyaluronic-invisible-sunscreen-50g",
+    "brand": "the-derma-co",
+    "name": "Hyaluronic Invisible Sunscreen Gel SPF 30",
+    "category": "SUNSCREEN",
+    "sizeValue": 50,
+    "sizeUnit": "G",
+    "description": "SPF 30 gel sunscreen with hyaluronic acid and vitamin E. No PA rating is stated.",
+    "keyIngredients": [
+      {
+        "ingredient": "hyaluronic-acid"
+      },
+      {
+        "ingredient": "vitamin-e"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [],
+    "claims": [
+      "no-white-cast"
+    ],
+    "texture": "gel",
+    "finish": null,
+    "spf": 30,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/hyaluronic-invisible-sunscreen-gel-with-hyaluronic-acid-vitamin-e-50g",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Hyaluronic Invisible Sunscreen Gel with Hyaluronic Acid & Vitamin E - 50g",
+    "prices": [
+      {
+        "pricePaise": 59900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/hyaluronic-invisible-sunscreen-gel-with-hyaluronic-acid-vitamin-e-50g",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-hyaluronic-sunscreen-aqua-gel-125g",
+    "brand": "the-derma-co",
+    "name": "1% Hyaluronic Sunscreen Aqua Gel SPF 50 PA++++",
+    "category": "SUNSCREEN",
+    "sizeValue": 125,
+    "sizeUnit": "G",
+    "description": "Water-based aqua gel sunscreen with six UV filters named by the brand. The brand says it is non-comedogenic and leaves no white cast.",
+    "keyIngredients": [
+      {
+        "ingredient": "hyaluronic-acid",
+        "concentration": "1%"
+      },
+      {
+        "ingredient": "avobenzone"
+      },
+      {
+        "ingredient": "ecamsule"
+      },
+      {
+        "ingredient": "tinosorb-m"
+      },
+      {
+        "ingredient": "ensulizole"
+      },
+      {
+        "ingredient": "octinoxate"
+      },
+      {
+        "ingredient": "octisalate"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "OILY",
+      "DRY",
+      "NORMAL"
+    ],
+    "targetConcerns": [],
+    "claims": [
+      "non-comedogenic",
+      "no-white-cast"
+    ],
+    "texture": "gel",
+    "finish": null,
+    "spf": 50,
+    "paRating": "PA++++",
+    "sourceUrl": "https://thedermaco.com/products/1-hyaluronic-sunscreen-aqua-gel-with-spf-50-pa-125-g",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "1% Hyaluronic Sunscreen Aqua Gel SPF 50 PA++++ | 125 g",
+    "prices": [
+      {
+        "pricePaise": 124900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/1-hyaluronic-sunscreen-aqua-gel-with-spf-50-pa-125-g",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-hyaluronic-sunscreen-aqua-gel-50g",
+    "brand": "the-derma-co",
+    "name": "1% Hyaluronic Sunscreen Aqua Gel SPF 50 PA++++",
+    "category": "SUNSCREEN",
+    "sizeValue": 50,
+    "sizeUnit": "G",
+    "description": "Water-based aqua gel sunscreen with six UV filters named by the brand. The brand says it is non-comedogenic and leaves no white cast.",
+    "keyIngredients": [
+      {
+        "ingredient": "hyaluronic-acid",
+        "concentration": "1%"
+      },
+      {
+        "ingredient": "avobenzone"
+      },
+      {
+        "ingredient": "ecamsule"
+      },
+      {
+        "ingredient": "tinosorb-m"
+      },
+      {
+        "ingredient": "ensulizole"
+      },
+      {
+        "ingredient": "octinoxate"
+      },
+      {
+        "ingredient": "octisalate"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "OILY",
+      "DRY",
+      "NORMAL"
+    ],
+    "targetConcerns": [],
+    "claims": [
+      "non-comedogenic",
+      "no-white-cast"
+    ],
+    "texture": "gel",
+    "finish": null,
+    "spf": 50,
+    "paRating": "PA++++",
+    "sourceUrl": "https://thedermaco.com/products/1-hyaluronic-sunscreen-aqua-gel",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "1% Hyaluronic Sunscreen Aqua Gel SPF 50 PA++++ | 50 g",
+    "prices": [
+      {
+        "pricePaise": 49900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/1-hyaluronic-sunscreen-aqua-gel",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-hyaluronic-sunscreen-aqua-gel-80g",
+    "brand": "the-derma-co",
+    "name": "1% Hyaluronic Sunscreen Aqua Gel SPF 50 PA++++",
+    "category": "SUNSCREEN",
+    "sizeValue": 80,
+    "sizeUnit": "G",
+    "description": "Water-based aqua gel sunscreen with six UV filters named by the brand. The brand says it is non-comedogenic and leaves no white cast.",
+    "keyIngredients": [
+      {
+        "ingredient": "hyaluronic-acid",
+        "concentration": "1%"
+      },
+      {
+        "ingredient": "avobenzone"
+      },
+      {
+        "ingredient": "ecamsule"
+      },
+      {
+        "ingredient": "tinosorb-m"
+      },
+      {
+        "ingredient": "ensulizole"
+      },
+      {
+        "ingredient": "octinoxate"
+      },
+      {
+        "ingredient": "octisalate"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "OILY",
+      "DRY",
+      "NORMAL"
+    ],
+    "targetConcerns": [],
+    "claims": [
+      "non-comedogenic",
+      "no-white-cast"
+    ],
+    "texture": "gel",
+    "finish": null,
+    "spf": 50,
+    "paRating": "PA++++",
+    "sourceUrl": "https://thedermaco.com/products/1-hyaluronic-sunscreen-aqua-gel-with-spf-50-pa-80g",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "1% Hyaluronic Sunscreen Aqua Gel SPF 50 PA++++ | 80 g",
+    "prices": [
+      {
+        "pricePaise": 69900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/1-hyaluronic-sunscreen-aqua-gel-with-spf-50-pa-80g",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-hyaluronic-sunscreen-hydrating-gel-50g",
+    "brand": "the-derma-co",
+    "name": "1% Hyaluronic Sunscreen Hydrating Gel SPF 50 PA++++",
+    "category": "SUNSCREEN",
+    "sizeValue": 50,
+    "sizeUnit": "G",
+    "description": "Hydrating gel sunscreen with a dewy finish. The brand says it was formulated for dry and sensitive skin.",
+    "keyIngredients": [
+      {
+        "ingredient": "hyaluronic-acid",
+        "concentration": "1%"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "DRY",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [
+      "DRYNESS"
+    ],
+    "claims": [],
+    "texture": "gel",
+    "finish": "dewy",
+    "spf": 50,
+    "paRating": "PA++++",
+    "sourceUrl": "https://thedermaco.com/products/1-hyaluronic-sunscreen-hydrating-gel-50-g",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "1% Hyaluronic Sunscreen Hydrating Gel In Vivo Tested (ISO 24444:2019 Certified, CTRI/2025/01/079445) with SPF 50 PA++++, Dewy Finish for Dry & Sensitive Skin - 50 g",
+    "prices": [
+      {
+        "pricePaise": 49900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/1-hyaluronic-sunscreen-hydrating-gel-50-g",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-hyaluronic-sunscreen-matte-gel-50g",
+    "brand": "the-derma-co",
+    "name": "1% Hyaluronic Sunscreen Oil-Free Matte Gel SPF 50 PA++++",
+    "category": "SUNSCREEN",
+    "sizeValue": 50,
+    "sizeUnit": "G",
+    "description": "Oil-free matte gel sunscreen. The brand says it was formulated for oily and acne-prone skin.",
+    "keyIngredients": [
+      {
+        "ingredient": "hyaluronic-acid",
+        "concentration": "1%"
+      },
+      {
+        "ingredient": "zinc-pca"
+      },
+      {
+        "ingredient": "niacinamide"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "OILY"
+    ],
+    "targetConcerns": [
+      "OILINESS",
+      "LARGE_PORES"
+    ],
+    "claims": [
+      "oil-free"
+    ],
+    "texture": "gel",
+    "finish": "matte",
+    "spf": 50,
+    "paRating": "PA++++",
+    "sourceUrl": "https://thedermaco.com/products/1-hyaluronic-sunscreen-oil-free-gel-50-g",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "1% Hyaluronic Sunscreen Oil-Free Matte Gel SPF 50 PA++++ | 50 g",
+    "prices": [
+      {
+        "pricePaise": 49900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/1-hyaluronic-sunscreen-oil-free-gel-50-g",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-hyaluronic-sunscreen-matte-gel-80g",
+    "brand": "the-derma-co",
+    "name": "1% Hyaluronic Sunscreen Oil-Free Matte Gel SPF 50 PA++++",
+    "category": "SUNSCREEN",
+    "sizeValue": 80,
+    "sizeUnit": "G",
+    "description": "Oil-free matte gel sunscreen. The brand says it was formulated for oily and acne-prone skin.",
+    "keyIngredients": [
+      {
+        "ingredient": "hyaluronic-acid",
+        "concentration": "1%"
+      },
+      {
+        "ingredient": "zinc-pca"
+      },
+      {
+        "ingredient": "niacinamide"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "OILY"
+    ],
+    "targetConcerns": [
+      "OILINESS",
+      "LARGE_PORES"
+    ],
+    "claims": [
+      "oil-free"
+    ],
+    "texture": "gel",
+    "finish": "matte",
+    "spf": 50,
+    "paRating": "PA++++",
+    "sourceUrl": "https://thedermaco.com/products/1-hyaluronic-sunscreen-oil-free-matte-gel-80-g",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "1% Hyaluronic Sunscreen Oil-Free Matte Gel SPF 50 PA++++ | 80 g",
+    "prices": [
+      {
+        "pricePaise": 69900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/1-hyaluronic-sunscreen-oil-free-matte-gel-80-g",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-hyaluronic-tinted-sunscreen-30g",
+    "brand": "the-derma-co",
+    "name": "1% Hyaluronic Tinted Sunscreen Gel SPF 60 PA++++",
+    "category": "SUNSCREEN",
+    "sizeValue": 30,
+    "sizeUnit": "G",
+    "description": "Fragrance-free tinted gel sunscreen with titanium dioxide and zinc oxide.",
+    "keyIngredients": [
+      {
+        "ingredient": "hyaluronic-acid",
+        "concentration": "1%"
+      },
+      {
+        "ingredient": "titanium-dioxide"
+      },
+      {
+        "ingredient": "zinc-oxide"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [],
+    "claims": [
+      "fragrance-free",
+      "no-white-cast"
+    ],
+    "texture": "gel",
+    "finish": "tinted",
+    "spf": 60,
+    "paRating": "PA++++",
+    "sourceUrl": "https://thedermaco.com/products/1-hyaluronic-tinted-sunscreen-gel-with-spf-60-pa-for-broad-spectrum-protection-30g",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "1% Hyaluronic Tinted Sunscreen Gel with SPF 60 & PA++++ for Broad Spectrum Protection - 30g",
+    "prices": [
+      {
+        "pricePaise": 49900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/1-hyaluronic-tinted-sunscreen-gel-with-spf-60-pa-for-broad-spectrum-protection-30g",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-long-lasting-sunscreen-50g",
+    "brand": "the-derma-co",
+    "name": "1% Hyaluronic Long Lasting Sunscreen SPF 50 PA++++",
+    "category": "SUNSCREEN",
+    "sizeValue": 50,
+    "sizeUnit": "G",
+    "description": "Sunscreen with hyaluronic acid and vitamin E and a dewy finish, described by the brand as for all skin types.",
+    "keyIngredients": [
+      {
+        "ingredient": "hyaluronic-acid",
+        "concentration": "1%"
+      },
+      {
+        "ingredient": "vitamin-e"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "OILY",
+      "DRY",
+      "COMBINATION",
+      "NORMAL",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [],
+    "claims": [
+      "no-white-cast"
+    ],
+    "texture": null,
+    "finish": "dewy",
+    "spf": 50,
+    "paRating": "PA++++",
+    "sourceUrl": "https://thedermaco.com/products/vitamin-e-sunscreen-for-long-lasting-effect-50g",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "1% Hyaluronic Long Lasting Sunscreen SPF 50 & PA++++ with Hyaluronic Acid & Vitamin E  for Upto 6-Hour Sun Protection , Dewy Finish for All Skin Types- 50 g",
+    "prices": [
+      {
+        "pricePaise": 64900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/vitamin-e-sunscreen-for-long-lasting-effect-50g",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-pore-minimizing-sunscreen-50g",
+    "brand": "the-derma-co",
+    "name": "Pore Minimizing Sunscreen Gel SPF 50 PA+++",
+    "category": "SUNSCREEN",
+    "sizeValue": 50,
+    "sizeUnit": "G",
+    "description": "Lightweight sunscreen-primer gel with niacinamide, p-REFINYL® and Seboclear™, aimed by the brand at the look of pores.",
+    "keyIngredients": [
+      {
+        "ingredient": "niacinamide"
+      },
+      {
+        "ingredient": "p-refinyl"
+      },
+      {
+        "ingredient": "seboclear"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "LARGE_PORES"
+    ],
+    "claims": [],
+    "texture": "gel",
+    "finish": "natural",
+    "spf": 50,
+    "paRating": "PA+++",
+    "sourceUrl": "https://thedermaco.com/products/pore-minimizing-priming-sunscreen-with-spf-50-pa-for-open-pores-uva-uvb-protection-50g",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Pore Minimizing Sunscreen Gel with SPF 50 & PA+++ For Open Pores & UVA/UVB Protection - 50 g",
+    "prices": [
+      {
+        "pricePaise": 44900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/pore-minimizing-priming-sunscreen-with-spf-50-pa-for-open-pores-uva-uvb-protection-50g",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-ultra-light-zinc-mineral-sunscreen-50g",
+    "brand": "the-derma-co",
+    "name": "Ultra Light Zinc Mineral Sunscreen SPF 50",
+    "category": "SUNSCREEN",
+    "sizeValue": 50,
+    "sizeUnit": "G",
+    "description": "Oil-free mineral sunscreen with zinc oxide. The brand says it is water- and sweat-resistant and works for all skin types. No PA rating is stated.",
+    "keyIngredients": [
+      {
+        "ingredient": "zinc-oxide"
+      },
+      {
+        "ingredient": "glycerin"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "OILY",
+      "DRY",
+      "COMBINATION",
+      "NORMAL",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [],
+    "claims": [
+      "oil-free",
+      "no-white-cast",
+      "water-resistant"
+    ],
+    "texture": null,
+    "finish": null,
+    "spf": 50,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/ultra-light-zinc-mineral-sunscreen-with-spf-50-for-broad-spectrum-uva-uvb-blue-light-protection-50g",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Ultra Light Zinc Mineral Sunscreen with SPF 50 For Broad Spectrum, UVA, UVB & Blue Light Protection - 50g",
+    "prices": [
+      {
+        "pricePaise": 69900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/ultra-light-zinc-mineral-sunscreen-with-spf-50-for-broad-spectrum-uva-uvb-blue-light-protection-50g",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-alpha-arbutin-serum-30ml",
+    "brand": "the-derma-co",
+    "name": "2% Alpha Arbutin Face Serum",
+    "category": "TREATMENT",
+    "sizeValue": 30,
+    "sizeUnit": "ML",
+    "description": "Serum with alpha arbutin, aimed by the brand at dark spots and uneven-looking tone.",
+    "keyIngredients": [
+      {
+        "ingredient": "alpha-arbutin",
+        "concentration": "2%"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "DARK_SPOTS",
+      "PIGMENTATION"
+    ],
+    "claims": [],
+    "texture": "serum",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/2-alpha-arbutin-face-serum",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "2% Alpha Arbutin Face Serum - 30ml",
+    "prices": [
+      {
+        "pricePaise": 49900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/2-alpha-arbutin-face-serum",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-kojic-acid-serum-30ml",
+    "brand": "the-derma-co",
+    "name": "2% Kojic Acid Serum with 1% Alpha Arbutin & Niacinamide",
+    "category": "TREATMENT",
+    "sizeValue": 30,
+    "sizeUnit": "ML",
+    "description": "Water-based, fragrance-free serum with kojic acid, alpha arbutin and niacinamide.",
+    "keyIngredients": [
+      {
+        "ingredient": "kojic-acid",
+        "concentration": "2%"
+      },
+      {
+        "ingredient": "alpha-arbutin",
+        "concentration": "1%"
+      },
+      {
+        "ingredient": "niacinamide"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "PIGMENTATION",
+      "DARK_SPOTS"
+    ],
+    "claims": [
+      "fragrance-free"
+    ],
+    "texture": "serum",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/2-kojic-acid-face-serum-with-1-alpha-arbutin-niacinamide-30-ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "2% Kojic Acid Serum with 1% Alpha Arbutin & Niacinamide | 30 ml",
+    "prices": [
+      {
+        "pricePaise": 59900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/2-kojic-acid-face-serum-with-1-alpha-arbutin-niacinamide-30-ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-kojic-arbutin-night-serum-gel-50g",
+    "brand": "the-derma-co",
+    "name": "1% Kojic + Arbutin Night Repair Face Serum-Gel",
+    "category": "TREATMENT",
+    "sizeValue": 50,
+    "sizeUnit": "G",
+    "description": "Fragrance-free night serum-gel with kojic acid and alpha arbutin, with a matte texture according to the brand.",
+    "keyIngredients": [
+      {
+        "ingredient": "kojic-acid",
+        "concentration": "1%"
+      },
+      {
+        "ingredient": "alpha-arbutin"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "PIGMENTATION",
+      "DARK_SPOTS"
+    ],
+    "claims": [
+      "fragrance-free"
+    ],
+    "texture": "gel",
+    "finish": "matte",
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/1-kojic-arbutin-night-repair-face-serum-gel-50g",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "1% Kojic + Arbutin Night Repair Face Serum-Gel - 50g",
+    "prices": [
+      {
+        "pricePaise": 59900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/1-kojic-arbutin-night-repair-face-serum-gel-50g",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-nia-zelaic-serum-30ml",
+    "brand": "the-derma-co",
+    "name": "Nia-Zelaic Oil Control Face Serum",
+    "category": "TREATMENT",
+    "sizeValue": 30,
+    "sizeUnit": "ML",
+    "description": "Serum with 10% niacinamide and 5% azelaic acid, aimed by the brand at acne, acne marks and oil.",
+    "keyIngredients": [
+      {
+        "ingredient": "niacinamide",
+        "concentration": "10%"
+      },
+      {
+        "ingredient": "azelaic-acid",
+        "concentration": "5%"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "ACNE",
+      "OILINESS",
+      "DARK_SPOTS"
+    ],
+    "claims": [],
+    "texture": "serum",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/nia-zelaic-oil-control-face-serum-30-ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Nia-Zelaic Oil Control Face Serum - 30 ml",
+    "prices": [
+      {
+        "pricePaise": 64900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/nia-zelaic-oil-control-face-serum-30-ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-niacinamide-10-serum-30ml",
+    "brand": "the-derma-co",
+    "name": "10% Niacinamide Face Serum with 2% Zinc PCA",
+    "category": "TREATMENT",
+    "sizeValue": 30,
+    "sizeUnit": "ML",
+    "description": "Serum with niacinamide and zinc PCA, aimed by the brand at acne marks.",
+    "keyIngredients": [
+      {
+        "ingredient": "niacinamide",
+        "concentration": "10%"
+      },
+      {
+        "ingredient": "zinc-pca",
+        "concentration": "2%"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "DARK_SPOTS"
+    ],
+    "claims": [],
+    "texture": "serum",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/10-percent-niacinamide-serum",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "10% Niacinamide Face Serum with 2% Zinc PCA | 30 ml",
+    "prices": [
+      {
+        "pricePaise": 59900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/10-percent-niacinamide-serum",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-niacinamide-10-serum-50ml",
+    "brand": "the-derma-co",
+    "name": "10% Niacinamide Face Serum with 2% Zinc PCA",
+    "category": "TREATMENT",
+    "sizeValue": 50,
+    "sizeUnit": "ML",
+    "description": "Serum with niacinamide and zinc PCA, aimed by the brand at acne marks.",
+    "keyIngredients": [
+      {
+        "ingredient": "niacinamide",
+        "concentration": "10%"
+      },
+      {
+        "ingredient": "zinc-pca",
+        "concentration": "2%"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "DARK_SPOTS"
+    ],
+    "claims": [],
+    "texture": "serum",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/10-niacinamide-face-serum-50ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "10% Niacinamide Face Serum with 2% Zinc PCA | 50 ml",
+    "prices": [
+      {
+        "pricePaise": 84900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/10-niacinamide-face-serum-50ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-niacinamide-5-serum-30ml",
+    "brand": "the-derma-co",
+    "name": "5% Niacinamide Daily Face Serum with Alpha Arbutin",
+    "category": "TREATMENT",
+    "sizeValue": 30,
+    "sizeUnit": "ML",
+    "description": "Fragrance-free serum with niacinamide, alpha arbutin and multivitamins.",
+    "keyIngredients": [
+      {
+        "ingredient": "niacinamide",
+        "concentration": "5%"
+      },
+      {
+        "ingredient": "alpha-arbutin"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "PIGMENTATION",
+      "UNEVEN_TEXTURE"
+    ],
+    "claims": [
+      "fragrance-free"
+    ],
+    "texture": "serum",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/5-niacinamide-daily-face-serum-with-alpha-arbutin-multivitamin-30ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "5% Niacinamide Daily Face Serum with Alpha Arbutin & Multivitamin  - 30ml",
+    "prices": [
+      {
+        "pricePaise": 49900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/5-niacinamide-daily-face-serum-with-alpha-arbutin-multivitamin-30ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-pore-minimizing-serum-30ml",
+    "brand": "the-derma-co",
+    "name": "Pore Minimizing Face Serum",
+    "category": "TREATMENT",
+    "sizeValue": 30,
+    "sizeUnit": "ML",
+    "description": "Fragrance-free serum with niacinamide, PHA and p-REFINYL®. The brand says it suits all skin types, including sensitive skin.",
+    "keyIngredients": [
+      {
+        "ingredient": "niacinamide",
+        "concentration": "4%"
+      },
+      {
+        "ingredient": "polyhydroxy-acids",
+        "concentration": "5%"
+      },
+      {
+        "ingredient": "p-refinyl"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "OILY",
+      "DRY",
+      "COMBINATION",
+      "NORMAL",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [
+      "LARGE_PORES",
+      "OILINESS"
+    ],
+    "claims": [
+      "fragrance-free"
+    ],
+    "texture": "serum",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/pore-minimizing-face-serum-with-4-niacinamide-5-pha-and-p-refinylr-30-ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Pore Minimizing Face Serum with 4% Niacinamide, 5% PHA and p-REFINYL® - 30 ml",
+    "prices": [
+      {
+        "pricePaise": 59900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/pore-minimizing-face-serum-with-4-niacinamide-5-pha-and-p-refinylr-30-ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-sali-cinamide-serum-30ml",
+    "brand": "the-derma-co",
+    "name": "Sali-Cinamide Anti-Acne Serum",
+    "category": "TREATMENT",
+    "sizeValue": 30,
+    "sizeUnit": "ML",
+    "description": "Serum with 2% salicylic acid and 5% niacinamide. The brand says it suits all skin types.",
+    "keyIngredients": [
+      {
+        "ingredient": "salicylic-acid",
+        "concentration": "2%"
+      },
+      {
+        "ingredient": "niacinamide",
+        "concentration": "5%"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "OILY",
+      "DRY",
+      "COMBINATION",
+      "NORMAL",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [
+      "ACNE",
+      "DARK_SPOTS"
+    ],
+    "claims": [],
+    "texture": "serum",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/sali-cinamide-anti-acne-serum-with-2-salicylic-acid-5-niacinamide-30ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Sali-Cinamide Anti-Acne Serum with 2% Salicylic Acid & 5% Niacinamide - 30ml",
+    "prices": [
+      {
+        "pricePaise": 59900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/sali-cinamide-anti-acne-serum-with-2-salicylic-acid-5-niacinamide-30ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-skin-renew-hyperpigmentation-serum-30ml",
+    "brand": "the-derma-co",
+    "name": "Skin Renew Hyperpigmentation Peptide Serum",
+    "category": "TREATMENT",
+    "sizeValue": 30,
+    "sizeUnit": "ML",
+    "description": "Peptide serum from the brand's Skin Renew line, positioned for hyperpigmentation.",
+    "keyIngredients": [
+      {
+        "ingredient": "peptides"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "PIGMENTATION"
+    ],
+    "claims": [],
+    "texture": "serum",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/skin-renew-hyperpigmentation-peptide-serum-30ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Skin Renew Hyperpigmentation Peptide Serum - 30 ml",
+    "prices": [
+      {
+        "pricePaise": 159900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/skin-renew-hyperpigmentation-peptide-serum-30ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-skin-renew-peptide-retinol-serum-cream-30ml",
+    "brand": "the-derma-co",
+    "name": "Skin Renew Peptide Retinol Serum-Cream",
+    "category": "TREATMENT",
+    "sizeValue": 30,
+    "sizeUnit": "ML",
+    "description": "Serum-cream with peptides and retinol from the brand's Skin Renew line.",
+    "keyIngredients": [
+      {
+        "ingredient": "peptides"
+      },
+      {
+        "ingredient": "retinol"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "UNEVEN_TEXTURE"
+    ],
+    "claims": [],
+    "texture": "cream",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/skin-renew-peptide-retinol-serum-cream-with-peptide-retinol-30-ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "The Derma Co. X Dr V Skin Renew Peptide Retinol Serum-Cream with Peptide & Retinol - 30 ml",
+    "prices": [
+      {
+        "pricePaise": 159900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/skin-renew-peptide-retinol-serum-cream-with-peptide-retinol-30-ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-snail-peptide-96-serum-80ml",
+    "brand": "the-derma-co",
+    "name": "Snail Peptide 96 Hydrating Serum",
+    "category": "TREATMENT",
+    "sizeValue": 80,
+    "sizeUnit": "ML",
+    "description": "Hydrating serum with 96% snail secretion filtrate and peptides.",
+    "keyIngredients": [
+      {
+        "ingredient": "snail-secretion-filtrate",
+        "concentration": "96%"
+      },
+      {
+        "ingredient": "peptides"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "DRYNESS",
+      "DULLNESS"
+    ],
+    "claims": [],
+    "texture": "serum",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/peptide-serum-with-snail-mucin-80ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "Snail Peptide 96 Hydrating Serum with Snail Mucin & Peptide Complex for Smooth & Moisturized Skin - 80 ml",
+    "prices": [
+      {
+        "pricePaise": 74900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/peptide-serum-with-snail-mucin-80ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-vitamin-c-10-serum-30ml",
+    "brand": "the-derma-co",
+    "name": "10% Vitamin C Serum with 5% Niacinamide & Hyaluronic Acid",
+    "category": "TREATMENT",
+    "sizeValue": 30,
+    "sizeUnit": "ML",
+    "description": "Water-based, fragrance-free serum with vitamin C (3-O-ethyl ascorbic acid), niacinamide, hyaluronic acid and ferulic acid. The brand says it suits all skin types.",
+    "keyIngredients": [
+      {
+        "ingredient": "vitamin-c",
+        "concentration": "10%"
+      },
+      {
+        "ingredient": "niacinamide",
+        "concentration": "5%"
+      },
+      {
+        "ingredient": "hyaluronic-acid"
+      },
+      {
+        "ingredient": "ferulic-acid"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "OILY",
+      "DRY",
+      "COMBINATION",
+      "NORMAL",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [
+      "DULLNESS",
+      "DARK_SPOTS",
+      "PIGMENTATION"
+    ],
+    "claims": [
+      "fragrance-free"
+    ],
+    "texture": "serum",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/10-vitamin-c-face-serum-with-niacinamide-hyaluronic-acid-for-skin-radiance-30ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "10% Vitamin C Serum with 5% Niacinamide & Hyaluronic Acid | 30 ml",
+    "prices": [
+      {
+        "pricePaise": 69900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/10-vitamin-c-face-serum-with-niacinamide-hyaluronic-acid-for-skin-radiance-30ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-vitamin-c-10-serum-50ml",
+    "brand": "the-derma-co",
+    "name": "10% Vitamin C Serum with 5% Niacinamide & Hyaluronic Acid",
+    "category": "TREATMENT",
+    "sizeValue": 50,
+    "sizeUnit": "ML",
+    "description": "Water-based, fragrance-free serum with vitamin C (3-O-ethyl ascorbic acid), niacinamide, hyaluronic acid and ferulic acid. The brand says it suits all skin types.",
+    "keyIngredients": [
+      {
+        "ingredient": "vitamin-c",
+        "concentration": "10%"
+      },
+      {
+        "ingredient": "niacinamide",
+        "concentration": "5%"
+      },
+      {
+        "ingredient": "hyaluronic-acid"
+      },
+      {
+        "ingredient": "ferulic-acid"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [
+      "OILY",
+      "DRY",
+      "COMBINATION",
+      "NORMAL",
+      "SENSITIVE"
+    ],
+    "targetConcerns": [
+      "DULLNESS",
+      "DARK_SPOTS",
+      "PIGMENTATION"
+    ],
+    "claims": [
+      "fragrance-free"
+    ],
+    "texture": "serum",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/10-vitamin-c-face-serum-with-niacinamide-hyaluronic-acid-for-skin-radiance-50ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "10% Vitamin C Serum with 5% Niacinamide & Hyaluronic Acid | 50 ml",
+    "prices": [
+      {
+        "pricePaise": 94900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/10-vitamin-c-face-serum-with-niacinamide-hyaluronic-acid-for-skin-radiance-50ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-vitamin-c-15-serum-30ml",
+    "brand": "the-derma-co",
+    "name": "15% Vitamin C Face Serum",
+    "category": "TREATMENT",
+    "sizeValue": 30,
+    "sizeUnit": "ML",
+    "description": "Serum with vitamin C (3-O-ethyl ascorbic acid), niacinamide and hyaluronic acid.",
+    "keyIngredients": [
+      {
+        "ingredient": "vitamin-c",
+        "concentration": "15%"
+      },
+      {
+        "ingredient": "niacinamide"
+      },
+      {
+        "ingredient": "hyaluronic-acid"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "DULLNESS",
+      "PIGMENTATION",
+      "DARK_SPOTS"
+    ],
+    "claims": [],
+    "texture": "serum",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/15-vitamin-c-face-serum-30ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "15% Vitamin C Face Serum - 30ml",
+    "prices": [
+      {
+        "pricePaise": 79900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/15-vitamin-c-face-serum-30ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  },
+  {
+    "slug": "dermaco-vitamin-c-5-serum-30ml",
+    "brand": "the-derma-co",
+    "name": "5% Vitamin C Daily Face Serum with Ferulic Acid",
+    "category": "TREATMENT",
+    "sizeValue": 30,
+    "sizeUnit": "ML",
+    "description": "Serum with vitamin C, ferulic acid and multivitamins.",
+    "keyIngredients": [
+      {
+        "ingredient": "vitamin-c",
+        "concentration": "5%"
+      },
+      {
+        "ingredient": "ferulic-acid"
+      }
+    ],
+    "ingredientListStatus": "KEY_ONLY",
+    "suitableSkinTypes": [],
+    "targetConcerns": [
+      "PIGMENTATION",
+      "DARK_SPOTS",
+      "DULLNESS"
+    ],
+    "claims": [],
+    "texture": "serum",
+    "finish": null,
+    "spf": null,
+    "paRating": null,
+    "sourceUrl": "https://thedermaco.com/products/5-vitamin-c-daily-face-serum-with-ferulic-acid-multivitamin-30ml",
+    "verificationStatus": "VERIFIED",
+    "verifiedAt": "2026-12-24",
+    "sourceTitle": "5% Vitamin C Daily Face Serum with Ferulic Acid & Multivitamin - 30ml",
+    "prices": [
+      {
+        "pricePaise": 54900,
+        "mrpPaise": null,
+        "source": "BRAND_SITE",
+        "sourceUrl": "https://thedermaco.com/products/5-vitamin-c-daily-face-serum-with-ferulic-acid-multivitamin-30ml",
+        "verifiedAt": "2026-12-24"
+      }
+    ]
+  }
+]

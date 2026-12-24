@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * SkinBudget design tokens.
+ *
+ * Brand palette (from the design brief):
+ *   background #FAF8F4 · surface #FFFFFF · ink #292720 · ink-secondary #77746D
+ *   sage #82917A · terracotta #C78C70 · line #EAE6DE
+ *
+ * Accessibility adjustments (WCAG 2.2 AA, measured):
+ *   - Secondary text uses #6E6B64 (5.0:1 on background). #77746D measures 4.4:1, just
+ *     under the 4.5:1 minimum, so it's kept only for non-essential decoration.
+ *   - Sage and terracotta are too light for text or for white-on-colour buttons
+ *     (3.3:1 and 2.7:1), so each has a deeper "strong" shade for text and fills,
+ *     and a "soft" tint for selected/hover backgrounds. They are the same hues, not new colours.
+ */
+
+:root {
+  /* Brand palette */
+  --sb-canvas: #faf8f4;
+  --sb-surface: #ffffff;
+  --sb-ink: #292720;
+  --sb-ink-secondary: #77746d;
+  --sb-ink-muted: #6e6b64;
+  --sb-line: #eae6de;
+  --sb-line-strong: #c9c3b8;
+
+  --sb-sage: #82917a;
+  --sb-sage-strong: #5e6b57;
+  --sb-sage-deep: #4f5c49;
+  --sb-sage-soft: #eef1ea;
+  --sb-sage-wash: #f4f6f1;
+
+  --sb-terracotta: #c78c70;
+  --sb-terracotta-strong: #9a5f45;
+  --sb-terracotta-soft: #f7ece5;
+
+  --sb-danger: #a8402e;
+  --sb-danger-soft: #f8e9e5;
+
+  /* shadcn semantic tokens, mapped onto the palette */
+  --background: var(--sb-canvas);
+  --foreground: var(--sb-ink);
+  --card: var(--sb-surface);
+  --card-foreground: var(--sb-ink);
+  --popover: var(--sb-surface);
+  --popover-foreground: var(--sb-ink);
+  --primary: var(--sb-sage-strong);
+  --primary-foreground: #ffffff;
+  --secondary: var(--sb-sage-soft);
+  --secondary-foreground: var(--sb-sage-deep);
+  --muted: #f3f0ea;
+  --muted-foreground: var(--sb-ink-muted);
+  --accent: var(--sb-sage-soft);
+  --accent-foreground: var(--sb-sage-deep);
+  --destructive: var(--sb-danger);
+  --border: var(--sb-line);
+  --input: var(--sb-line-strong);
+  --ring: var(--sb-sage);
+
+  --chart-1: var(--sb-sage-strong);
+  --chart-2: var(--sb-terracotta);
+  --chart-3: #b7c0ae;
+  --chart-4: #e3c3b2;
+  --chart-5: var(--sb-ink);
+
+  --radius: 0.875rem;
+
+  --sb-shadow-soft: 0 1px 2px rgb(41 39 32 / 0.04), 0 6px 20px -8px rgb(41 39 32 / 0.08);
+  --sb-shadow-lift: 0 2px 4px rgb(41 39 32 / 0.04), 0 16px 32px -12px rgb(41 39 32 / 0.14);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Brand utilities: bg-sage, text-terracotta-strong, border-line … */
+  --color-canvas: var(--sb-canvas);
+  --color-surface: var(--sb-surface);
+  --color-ink: var(--sb-ink);
+  --color-ink-muted: var(--sb-ink-muted);
+  --color-line: var(--sb-line);
+  --color-line-strong: var(--sb-line-strong);
+  --color-sage: var(--sb-sage);
+  --color-sage-strong: var(--sb-sage-strong);
+  --color-sage-deep: var(--sb-sage-deep);
+  --color-sage-soft: var(--sb-sage-soft);
+  --color-sage-wash: var(--sb-sage-wash);
+  --color-terracotta: var(--sb-terracotta);
+  --color-terracotta-strong: var(--sb-terracotta-strong);
+  --color-terracotta-soft: var(--sb-terracotta-soft);
+  --color-danger: var(--sb-danger);
+  --color-danger-soft: var(--sb-danger-soft);
+
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-dm-serif), ui-serif, Georgia, serif;
+  --font-heading: var(--font-dm-serif), ui-serif, Georgia, serif;
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.25);
+  --radius-2xl: calc(var(--radius) * 1.5);
+  --radius-3xl: calc(var(--radius) * 2);
+  --radius-4xl: calc(var(--radius) * 2.5);
+
+  --shadow-soft: var(--sb-shadow-soft);
+  --shadow-lift: var(--sb-shadow-lift);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01";
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--sb-sage-soft);
+    color: var(--sb-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--sb-sage-strong);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Page-level layout container: consistent margins across every page. */
+  .page-container {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  /* Small uppercase label above headings. */
+  .eyebrow {
+    @apply text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase;
+  }
+}

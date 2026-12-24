@@ -1,0 +1,45 @@
+import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
+import { db } from "@/lib/db";
+import type { CatalogueFilters } from "@/lib/validation/catalogue";
+import {
+  queryCatalogue,
+  queryCatalogueStats,
+  queryProductBySlug,
+  querySizeVariants,
+  type ProductSummary,
+} from "@/server/catalogue-queries";
+
+/**
+ * Cached catalogue reads. Catalogue data only changes when the seed runs, so results are
+ * cached for hours and tagged "catalogue" for on-demand invalidation. Price freshness is
+ * computed inside the cache, so it is accurate to within the cache lifetime.
+ */
+
+export async function getCatalogue(filters: CatalogueFilters) {
+  "use cache";
+  cacheTag("catalogue");
+  cacheLife("hours");
+  return queryCatalogue(db, filters);
+}
+
+export async function getProduct(slug: string) {
+  "use cache";
+  cacheTag("catalogue", `product:${slug}`);
+  cacheLife("hours");
+  return queryProductBySlug(db, slug);
+}
+
+export async function getSizeVariants(product: Pick<ProductSummary, "id" | "name" | "category" | "brand">) {
+  "use cache";
+  cacheTag("catalogue");
+  cacheLife("hours");
+  return querySizeVariants(db, product);
+}
+
+export async function getCatalogueStats() {
+  "use cache";
+  cacheTag("catalogue");
+  cacheLife("hours");
+  return queryCatalogueStats(db);
+}
