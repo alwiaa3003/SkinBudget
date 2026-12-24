@@ -51,6 +51,22 @@ checks these files on every test run, and the seed refuses to load invalid data.
 4. Each product's `sourceUrl` points to its page on the brand's site. Every price observation
    cites the same page and the check date.
 
+### Coverage and known gaps
+
+- **One brand.** Collecting other Indian brands (for example Minimalist, Foxtale, Aqualogica,
+  Plum, Dot & Key, mCaffeine, Re'equil, The Deconstruct) was attempted on 24 December 2026
+  through each brand's public product listing. Every request was rate-limited ("too many
+  requests", HTTP 429) and returned no product data. Following principle 5, there was no
+  attempt to get around that, and no data was taken from memory or third-party aggregators.
+  Those brands are missing until their data can be collected legitimately.
+- **Key ingredients only.** No product has a full INCI list recorded, so the app never
+  treats an ingredient as confirmed absent (except fragrance, where the brand states the
+  product is fragrance-free).
+- **Prices age.** Prices are flagged as possibly outdated 90 days after their check date, and
+  the planner scores them lower until a newer observation is added.
+- **No images.** Product photos aren't stored. The app shows neutral illustrations rather than
+  risk showing an image of a different product.
+
 ## Adding products
 
 Add the brand to `brands.json` if it's new, add any new ingredients to `ingredients.json`, then

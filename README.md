@@ -1,39 +1,84 @@
 # SkinBudget
 
-A budget-first skincare routine planner for India. Set a monthly budget, describe your skin and
-preferences, and SkinBudget helps you build a practical routine from real products sold in India,
-with prices in rupees and every price traceable to its source.
+A budget-first skincare planner for India. Tell SkinBudget your monthly budget, your skin and
+what's already on your shelf. It builds a complete routine and a prioritised shopping list from
+real products sold in India, with prices in rupees and every price traceable to its source.
 
-SkinBudget is not medical advice. It doesn't diagnose or treat skin conditions.
+SkinBudget is not medical advice. It doesn't diagnose or treat skin conditions, and its fit
+scores are not clinical ratings.
 
-## Status
+## What it does
 
-**Milestone 1 (foundation): complete.** Users can browse the catalogue, set up a skin profile
-and budget (as a guest or with an account), and manage or delete their data.
-
-| Milestone | Scope | Status |
-| --- | --- | --- |
-| 1. Foundation | Project setup, database, catalogue, landing, onboarding, auth, guest support | Done |
-| 2. Recommendation engine | Rules-based scoring, budget optimisation, explanations | Not started |
-| 3. Inventory & planning | Owned products, routine page, budget planner, comparison | Not started |
-| 4. Polish & deploy | Hardening, rate limiting, deployment | Not started |
+- **Onboarding** (no account needed): monthly budget (strict, or flexible by a chosen %), skin
+  type, up to three concerns, ingredients to avoid or prefer, product preferences.
+- **My plan**, the main page:
+  - morning and evening routine, using products you own first;
+  - a shopping list in three bands: **Buy first**, **Can wait** and **Optional**;
+  - for every item: upfront price, monthly cost, fit score with its breakdown, and the reasons
+    it was chosen or deferred;
+  - alternatives for each step: swap any suggestion and the whole plan recalculates;
+  - "Not now" to skip a step, "I already have one" to record what you own;
+  - budget split, money left and honest notes when the budget can't cover everything.
+- **My products** (inventory): add products from the catalogue or your own. Record roughly how
+  much is left, when you bought it and how long a pack lasts you. Running-low products become
+  replacements in the plan. Owned products always come before suggested purchases.
+- **Budget planner**: change the budget and recalculate. See what your budget covers, the
+  smallest budgets that cover every essential step and everything, and upfront price vs
+  monthly cost for each product.
+- **Compare**: up to four products side by side. Price, size, price per ml/g, monthly cost,
+  key ingredients, brand claims, and fit with your profile. No equivalence claims.
+- **Explore**: the catalogue with search and filters; product pages with sourced prices and
+  a personal "how it fits you" panel.
+- **Guests and accounts**: everything works as a guest. Creating an account (email and
+  password, or Google when configured) moves the guest's profile, products and plans across.
+  Export everything as JSON, or delete it, at any time.
 
 ## Stack
 
-- **Next.js 16** (App Router, Cache Components, Turbopack), **React 19**, **TypeScript**
-- **Tailwind CSS 4** + **shadcn/ui** (Radix primitives), custom design tokens in `src/app/globals.css`
+- **Next.js 16** (App Router, Cache Components, Turbopack, React Compiler), **React 19**, **TypeScript 5.9**
+- **Tailwind CSS 4** + **shadcn/ui** (Radix primitives); design tokens in `src/app/globals.css`
 - **PostgreSQL** via **Prisma 7** (driver adapter `@prisma/adapter-pg`)
-- **Better Auth**: email + password, optional Google, anonymous guest sessions
-- **Zod** for validation, **Vitest** and **Playwright** for tests
-- Designed for **Vercel** + **Neon** free tiers. No extra services (no Redis, queues or Python).
+- **Better Auth**: email and password, optional Google, anonymous guests, database-backed rate limits
+- **Zod** validation; **Vitest** and **Playwright** tests
+- Built for the **Vercel** and **Neon** free tiers. No other services: no Redis, queues, Python
+  or LLM APIs.
+
+## How recommendations work
+
+The engine ([`src/lib/engine/`](src/lib/engine)) is deterministic, explainable TypeScript with
+no machine learning. The full method, with formulas, complexity and limitations, is in
+**[docs/recommendation-engine.md](docs/recommendation-engine.md)**. In short:
+
+1. **Inventory.** Owned products are assessed as usable, running low or used up. Usable ones
+   fill their step, and running-low ones create a replacement need. An empty inventory never
+   means "buy everything": only steps the routine needs are planned, and a treatment only
+   when you've chosen concerns.
+2. **Hard filters.** These remove products containing an ingredient family you avoid
+   (confirmed from recorded ingredients), products the brand describes only for other skin
+   types, products without a verified price, sunscreens below SPF 30, treatments for none of
+   your concerns, and private user-added products. Where only key ingredients are known, an
+   avoided ingredient can't be ruled out: the plan adds a caution instead of a guarantee.
+3. **Scoring** (configurable weights): skin type 30%, concerns 25%, ingredients 20%,
+   affordability 15%, preferences 10%. A per-step preference filter runs first, so a cheaper
+   product never wins by ignoring a stated preference.
+4. **Optimisation.** The whole routine is chosen at once with an exact
+   **multiple-choice 0/1 knapsack** (dynamic programming). Constraints: the budget, at most
+   one product per step, and at most 2 strong leave-on actives (1 for sensitive skin). The
+   objective is lexicographic: cover essential steps, then replacements, then maximise
+   suitability. O(G·K·C·A) time, about 1–4 ms per plan. A **strict** budget is never
+   exceeded. A **flexible** one stretches only to cover more essentials, never for extras,
+   and the overspend is always shown.
+5. **Prioritisation and explanations.** Every pick and every deferral carries its real
+   reason: the trade-off against a closer match, the amount left after earlier items, or the
+   actives limit.
 
 ## Getting started
 
-Requirements: Node.js 20.9+ (developed on 22), npm.
+Requirements: Node.js 20.9+ (developed on 22) and npm.
 
 ```bash
 npm install                 # also generates the Prisma client
-cp .env.example .env        # then fill in BETTER_AUTH_SECRET (see the file for a command)
+cp .env.example .env        # then fill in BETTER_AUTH_SECRET (the file has a command for it)
 npm run db:start            # local Postgres (Prisma dev server) in the background
 npx prisma dev ls           # check the URL matches DATABASE_URL in .env
 npm run db:deploy           # apply migrations
@@ -41,134 +86,191 @@ npm run db:seed             # load the curated catalogue
 npm run dev                 # http://localhost:3000
 ```
 
-The seed is idempotent: re-running it updates product facts and only adds price observations
+The seed is idempotent. Re-running it updates product facts and adds only price observations
 it hasn't stored before, so price history is never overwritten.
 
 ## Environment variables
 
-All variables are documented in [`.env.example`](.env.example).
+All variables are documented in [`.env.example`](.env.example). Never commit `.env`.
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `DATABASE_URL` | Yes | Postgres connection string (local dev server or Neon) |
-| `BETTER_AUTH_SECRET` | Yes | Secret for signing sessions |
+| `DATABASE_URL` | Yes | Postgres connection string (local dev server, or Neon's pooled string) |
+| `BETTER_AUTH_SECRET` | Yes | Secret for signing sessions (32+ random bytes) |
 | `BETTER_AUTH_URL` | Yes | Public URL of the app |
 | `NEXT_PUBLIC_APP_URL` | Yes | Public URL of the app, available to the browser |
+| `CRON_SECRET` | Production | Protects the daily clean-up route. Unset, the route is switched off. |
+| `RATE_LIMIT_ENABLED` | No | `true`/`false` overrides the default (on in production, off elsewhere) |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | No | Enable "Continue with Google". The button is hidden when unset. |
 | `SHADOW_DATABASE_URL` | Local only | Used by `prisma migrate dev` when creating migrations |
-| `TEST_DATABASE_URL` | Tests only | Separate database for integration and e2e tests (wiped on each run) |
+| `TEST_DATABASE_URL` | Tests only | A separate database for integration and e2e tests (wiped on each run) |
 
 ## Scripts
 
 | Script | What it does |
 | --- | --- |
 | `npm run dev` | Development server |
-| `npm run build` / `npm start` | Production build / server (needs a seeded database at build time) |
+| `npm run build` / `npm start` | Production build / server (needs a migrated, seeded database at build time) |
 | `npm run typecheck` | Regenerates route types and runs `tsc` |
 | `npm run lint` | ESLint |
-| `npm run test` | Unit + integration tests (Vitest) |
+| `npm run test` | Unit and integration tests (Vitest) |
 | `npm run test:unit` | Unit tests only (no database needed) |
 | `npm run test:integration` | Integration tests against `TEST_DATABASE_URL` |
-| `npm run test:e2e` | Playwright: builds the app against the test database and drives it in Chromium |
-| `npm run check` | Typecheck, lint and unit + integration tests |
+| `npm run test:e2e` | Playwright: builds the app against the test database and drives it on desktop and a phone |
+| `npm run check` | Typecheck, lint, unit and integration tests |
 | `npm run db:start` / `db:test:start` / `db:stop` | Start or stop the local dev and test database servers |
 | `npm run db:migrate` | Create and apply a new migration (development) |
-| `npm run db:deploy` | Apply pending migrations (CI / production) |
+| `npm run db:deploy` | Apply pending migrations (CI / production). Never resets data. |
 | `npm run db:seed` | Load or update the curated catalogue |
-| `npm run db:cleanup-guests` | Delete guest data inactive for 30+ days |
+| `npm run db:cleanup-guests` | Run the clean-up by hand: inactive guests (30+ days) and expired rate-limit counters |
 
 ## Testing
 
 ```bash
-npm run db:test:start        # once: a second, separate local database server
-npx prisma dev ls            # copy its URL into TEST_DATABASE_URL in .env
+npm run db:test:start             # once: a second, separate local database server
+npx prisma dev ls                 # copy its URL into TEST_DATABASE_URL in .env
 npx playwright install chromium   # once, for e2e
 npm run check
 npm run test:e2e
 ```
 
-The integration and e2e setups wipe users in the test database. Before doing so they prove the
-test database is isolated from `DATABASE_URL` by creating a marker table through one URL and
-checking it can't be seen through the other. This matters because the local `prisma dev` server
-serves a single database whatever name the URL uses, so two URLs that differ only by database
-name reach the same data.
+The integration and e2e setups wipe users in the test database. Before doing so, they prove
+it is isolated from `DATABASE_URL`: they create a marker table through one URL and check it
+can't be seen through the other. This matters because the local `prisma dev` server serves a
+single database whatever name the URL uses.
 
-- **Unit** (`tests/unit`): formatting, price freshness, budget scale, URL filter parsing,
-  onboarding validation, and validation of the catalogue data itself.
-- **Integration** (`tests/integration`): catalogue queries and seeding, saving profiles, the real
-  Better Auth flows (guest session → sign-up/sign-in keeps the guest's data, account and guest
-  deletion), data export without secrets, cascading deletes, guest clean-up.
-- **End-to-end** (`tests/e2e`): guest onboarding with validation → profile → sign-up keeps the
-  profile → edit → export → delete; catalogue filters and search; 404s; mobile menu and filter
-  sheet; no horizontal scrolling on phones.
+- **Unit** (`tests/unit`):
+  - the optimiser against brute force on 300 random instances;
+  - every scoring component and filter;
+  - the 14 engine scenarios from the brief (owned cleanser, strict ₹500, no sunscreen fits,
+    excluded ingredient, outdated price, flexible budget, duplicates, incomplete data and
+    more);
+  - 400 random profiles on the real catalogue;
+  - budget milestones against an exhaustive scan;
+  - costs, inventory states, validation, formatting and the catalogue data itself.
+- **Integration** (`tests/integration`):
+  - real Better Auth flows: guest → sign-up keeps the guest's profile, products and plan
+    (scenario 15); sign-in merges; deletion;
+  - plan saving and de-duplication; swaps carried forward;
+  - inventory ownership checks; private products;
+  - data export without secrets;
+  - atomic rate limits, including concurrent requests;
+  - the clean-up route's authorisation.
+- **End-to-end** (`tests/e2e`, desktop and Pixel 7):
+  - onboarding → plan → sign-up keeps the plan → edit → export → delete;
+  - adding an owned product, swapping, skipping, changing the budget, comparing, product
+    pages;
+  - catalogue filters; mobile menu; no horizontal scrolling on the main pages at phone width.
 
-## How it's built
+## Project structure
 
 ```
-data/catalogue/          Curated catalogue (JSON) + how it was sourced
-prisma/                  Schema, migrations, seed script
-src/app/                 Routes (App Router)
-  (main)/                Pages with the site header and footer
-  onboarding/            Focused onboarding flow (own layout)
-  api/auth/[...all]/     Better Auth handler
-  api/account/export/    "Download my data"
-src/components/          UI, grouped by feature (catalogue, onboarding, account, layout, shared, ui)
-src/lib/                 Client-safe code: vocabulary, validation, formatting, pricing, auth client
-src/server/              Server-only code: queries, profile, guest merge, export, maintenance
-tests/                   unit / integration / e2e + shared support code
+data/catalogue/            Curated catalogue (JSON) and how it was sourced
+docs/                      Recommendation engine: method, complexity, limitations
+prisma/                    Schema, migrations, seed script
+src/app/                   Routes (App Router)
+  (main)/                  Pages with the site header and footer: plan, inventory, budget, compare, explore…
+  onboarding/              Focused onboarding flow (own layout)
+  api/auth/[...all]/       Better Auth handler
+  api/account/export/      "Download my data"
+  api/cron/cleanup/        Daily clean-up (Vercel Cron)
+src/components/            UI by feature (plan, inventory, compare, catalogue, onboarding, account, layout, shared, ui)
+src/lib/engine/            The recommendation engine (pure TypeScript, no I/O)
+src/lib/                   Client-safe code: vocabulary, validation, formatting, pricing, auth client
+src/server/                Server-only code: queries, plans, inventory, profile, guest merge, export, rate limits
+tests/                     unit / integration / e2e and shared support code
 ```
 
-Key decisions:
+## Database
 
-- **Money is stored as integer paise** and formatted only for display, so there are no
-  floating-point rounding errors.
-- **Price history is append-only.** Each `ProductPrice` row is an observation with a source and a
-  verification time. The current price is the most recently verified observation. Prices
-  without a verification time are labelled "not verified", and those older than 90 days are
-  labelled "may be outdated".
-- **Guests are real (anonymous) users**, created only when they first save. Browsing creates
-  nothing. On sign-up or sign-in, Better Auth creates or loads the real account and
-  `mergeGuestData` moves the guest's profile, budget, products and plans across in one
-  transaction. The guest record is then deleted.
-- **Ingredient "families"** (for example `retinoid`, `fragrance` or `bha`) connect user exclusions
-  and preferences to individual ingredients. Where only key ingredients are known, the UI says
-  so, and absence of an ingredient is never treated as confirmed.
-- **Catalogue reads are cached** with `"use cache"` and the `catalogue` cache tag. Pages that
-  depend on the signed-in person stream in behind `<Suspense>`.
-- **Accessibility:** the brief's palette is kept, but secondary text (#77746D) and the sage and
-  terracotta accents fall short of WCAG AA contrast for text. Each has a deeper shade of the
-  same hue for text and buttons. The measurements are noted in `globals.css`.
+PostgreSQL through Prisma. Migrations live in `prisma/migrations` and are applied with
+`prisma migrate deploy`, which never drops data.
 
-## Data and privacy
+- **Money is integer paise**, formatted only for display.
+- **Price history is append-only.** Each `ProductPrice` row is an observation with a source
+  and a verification time. The current price is the most recently verified one. Prices older
+  than 90 days are labelled "may be outdated" and count against affordability.
+- **Plans are history.** Each `Routine` stores the full plan result, its items and ranked
+  recommendations. A new row is written only when the result changes (fingerprinted), and old
+  plans are never edited.
+- **User-added products** are `USER_SUBMITTED` products owned by their creator. They are never
+  shown to others or recommended, and are deleted when removed from the inventory.
+- **Rate-limit counters** (`rate_limit`) are shared by Better Auth and the app, and cleaned
+  daily.
 
-- What's stored, guest retention (30 days), export and deletion are described on the in-app
-  `/privacy` page.
-- "Download my data" returns everything stored about the person as JSON, without passwords,
-  tokens, IP addresses or user agents.
-- Deleting an account removes the profile, budget, inventory, plans, submitted products,
-  sessions and sign-in accounts (enforced by database cascades and covered by tests).
-- Server logs record error types only, never request bodies or personal data.
+## Security and privacy
 
-## Catalogue
+- **Server-side validation** (Zod) on every action. Every inventory and plan query is scoped
+  to the signed-in user (or guest), and tests check cross-user access fails.
+- **Rate limits** (database-backed, so they hold across serverless instances), on in
+  production:
+  - sign-in 5/min and sign-up 10/hour per IP;
+  - guest creation 30/hour per IP;
+  - plan changes 40, profile saves 30 and inventory edits 80 per 10 minutes;
+  - custom products 20/hour; data export 10/hour.
+- **API responses** don't include other people's data, password hashes, tokens, IP addresses
+  or user agents. Server logs record error types only.
+- **What's stored, retention and controls** are described on the in-app `/privacy` page.
+  Guests inactive for 30 days are deleted by the daily clean-up. Rate-limit counters are
+  deleted after 24 hours.
+- **Export:** "Download my data" returns the profile, budget, products (including private
+  ones) and plans as JSON.
+- **Deletion:** deleting an account removes all of it, through database cascades covered by
+  tests.
 
-See [`data/catalogue/README.md`](data/catalogue/README.md) for how products and prices were
-sourced and validated. The catalogue currently has **57 real products from one brand**, checked
-on 24 December 2026.
+## Catalogue: sourcing and limits
 
-## Deploying (Vercel + Neon)
+See [`data/catalogue/README.md`](data/catalogue/README.md). The catalogue has
+**57 real products from one brand (The Derma Co)**, recorded from the brand's own website on
+24 December 2026, with:
 
-1. Create a Neon project and copy its pooled connection string.
-2. With `DATABASE_URL` set to Neon, run `npm run db:deploy` and `npm run db:seed` from your
-   machine.
-3. In Vercel, set `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` and
-   `NEXT_PUBLIC_APP_URL` (and the Google variables if used), then deploy. The build reads the
-   catalogue from the database, so it must be migrated and seeded first.
-4. Run `npm run db:cleanup-guests` periodically. Scheduling it is planned for Milestone 4.
+- each product's source URL and check date;
+- prices as listed (MRP recorded where higher);
+- brand claims attributed to the brand;
+- key ingredients only (`KEY_ONLY`), because the source didn't publish full ingredient lists.
 
-## Known limitations (Milestone 1)
+Nothing is invented. Fields the source doesn't state are left empty, and the UI says
+"Not stated by the brand".
 
-- The catalogue covers one brand. More brands are needed before recommendations are useful.
-- Product photos aren't included. Neutral illustrations are shown instead of guessed images.
-- Unknown product URLs show a "not found" page with a `noindex` tag but an HTTP 200 status. This
-  is a consequence of streaming with Next.js Cache Components. Unmatched URLs return a real 404.
-- Rate limiting for guest creation and auth endpoints is planned for Milestone 4.
+Adding more brands was attempted, but every request to their official product listings was
+rate-limited (HTTP 429) and returned no data. The sourcing rules don't allow working around
+that, so the catalogue stays at one brand until data can be collected legitimately. Diversity is the main limitation of the plans today.
+
+## Deploying (Vercel + Neon, free tiers)
+
+1. **Database.** Create a Neon project. Note both connection strings: the **pooled** one (for
+   the app) and the **direct** one (for migrations).
+2. **Migrate and seed** from your machine, against Neon's direct string:
+   ```bash
+   DATABASE_URL="<neon direct url>" npm run db:deploy
+   DATABASE_URL="<neon direct url>" npm run db:seed
+   ```
+   The build reads the catalogue from the database, so this must happen before the first deploy.
+3. **Vercel project.** Import the repository. The defaults are correct (`npm install` runs
+   `prisma generate`, then `next build`). Set these environment variables:
+   - `DATABASE_URL`: Neon's pooled string;
+   - `BETTER_AUTH_SECRET`: a new random value, not your local one;
+   - `BETTER_AUTH_URL` and `NEXT_PUBLIC_APP_URL`: the production URL;
+   - `CRON_SECRET`: a long random value;
+   - optionally the Google variables, with redirect URI `<BETTER_AUTH_URL>/api/auth/callback/google`.
+4. **Deploy.** `vercel.json` schedules `/api/cron/cleanup` daily at 03:00 India time (Vercel
+   Cron, included on the Hobby plan). Leave `RATE_LIMIT_ENABLED` unset: limits are on in
+   production.
+5. **Later schema changes:** run `npm run db:deploy` against the direct URL before deploying
+   code that needs them.
+
+## Known limitations
+
+- **One brand, key ingredients only** (see above). Plans can only be as good as the catalogue.
+- **Prices go stale.** They were checked on 24 December 2026. After 90 days they're flagged as
+  possibly outdated and score lower until re-checked. Refreshing prices is a manual, dated
+  update.
+- **No product photos.** Neutral illustrations are shown instead of guessed images.
+- **No password reset or email verification.** Both need an email-sending service, which this
+  free-tier build doesn't include.
+- **Google sign-in** works when configured but hasn't been tested against a live Google
+  project.
+- **Unknown product URLs** render a "not found" page with `noindex` but an HTTP 200 status, a
+  consequence of streaming with Cache Components. Unmatched routes return a real 404.
+- **Rate limits are per IP** and fixed-window. People sharing an IP share limits, and there's
+  no CAPTCHA.
