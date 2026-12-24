@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { validateCatalogue } from "@/lib/catalogue/schema";
+import { INCI_PATTERNS } from "@/lib/engine/families";
 import { readCatalogueFiles } from "@/server/catalogue-seed";
 
 const files = readCatalogueFiles();
@@ -47,6 +48,17 @@ describe("curated catalogue data (data/catalogue)", () => {
       expect(product.spf, product.slug).toBeGreaterThan(0);
     }
   });
+
+  it("never records a fragrance-free claim that the brand's own full list contradicts", () => {
+    for (const product of products.filter((p) => p.ingredientListStatus === "FULL" && p.claims.includes("fragrance-free"))) {
+      expect(product.fullIngredientList, product.slug).not.toMatch(INCI_PATTERNS.fragrance!);
+    }
+  });
+
+  it("gives every brand at least one product, and every product a known brand", () => {
+    const brands = result.data?.brands ?? [];
+    for (const brand of brands) expect(products.some((p) => p.brand === brand.slug), brand.slug).toBe(true);
+  });
 });
 
 describe("validateCatalogue catches bad data", () => {
@@ -77,6 +89,13 @@ describe("validateCatalogue catches bad data", () => {
 
   it("rejects duplicate slugs", () => {
     expect(messages({ ...base, products: [firstProduct, firstProduct] })).toContain(`duplicate slug ${firstProduct.slug}`);
+  });
+
+  it("rejects the same product and size listed under another slug", () => {
+    const copy = { ...firstProduct, slug: `${firstProduct.slug}-copy`, name: ` ${String(firstProduct.name).toUpperCase()} ` };
+    expect(messages({ ...base, products: [firstProduct, copy] }).some((m) => m.startsWith("duplicate product "))).toBe(true);
+    const otherSize = { ...firstProduct, slug: `${firstProduct.slug}-big`, sizeValue: Number(firstProduct.sizeValue) * 2 };
+    expect(messages({ ...base, products: [firstProduct, otherSize] }).some((m) => m.startsWith("duplicate product "))).toBe(false);
   });
 
   it("rejects an MRP lower than the selling price", () => {

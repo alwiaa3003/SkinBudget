@@ -50,6 +50,18 @@ describe("ingredient families", () => {
     expect(familyStatus(full, "bha")).toBe("absent");
   });
 
+  it("recognises vitamin C salts in a full list, and doesn't read the antioxidant BHA as salicylic acid", () => {
+    // From a real published list: sodium ascorbate is a vitamin C form; "BHA" here is butylated hydroxyanisole.
+    const full = product({
+      category: "TREATMENT",
+      ingredientListStatus: "FULL",
+      fullIngredientList: "Aqua, Propylene glycol, Retinol, BHT, BHA, Sodium Ascorbate, Betaine, Niacinamide",
+    });
+    expect(familyStatus(full, "vitamin-c")).toBe("present");
+    expect(familyStatus(full, "retinoid")).toBe("present");
+    expect(familyStatus(full, "bha")).toBe("absent");
+  });
+
   it("counts strong actives only in leave-on products", () => {
     expect(leaveOnStrongActives(product({ category: "CLEANSER", families: ["bha"] }), DEFAULT_ENGINE_CONFIG.strongActiveFamilies)).toEqual([]);
     expect(leaveOnStrongActives(product({ category: "TREATMENT", families: ["bha", "niacinamide"] }), DEFAULT_ENGINE_CONFIG.strongActiveFamilies)).toEqual(["bha"]);

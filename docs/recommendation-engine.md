@@ -286,10 +286,13 @@ them. If the account kept its own newer answers, a fresh plan is generated from 
 
 ## Limitations
 
-- **Catalogue coverage.** Every plan is limited to the catalogue: currently 57 products
-  from one brand. A better product that isn't listed can't be suggested.
-- **Key-only ingredient lists.** All current products record the brand's highlighted
-  ingredients only, so an avoided ingredient can be flagged as unknown but never ruled out.
+- **Catalogue coverage.** Every plan is limited to the catalogue: currently 74 products
+  from three brands, 57 of them from The Derma Co. A better product that isn't listed can't be
+  suggested.
+- **Key-only ingredient lists.** The 57 Derma Co products record the brand's highlighted
+  ingredients only, so for them an avoided ingredient can be flagged as unknown but never
+  ruled out. The 17 Foxtale and Minimalist products have complete published lists, which the
+  conservative INCI patterns read (sodium ascorbate, for example, counts as vitamin C).
 - **Brand claims are taken as stated.** Skin types, concerns, SPF and "fragrance-free" come
   from the brand and aren't independently tested.
 - **Pack life is an estimate** from typical daily amounts. People's own estimates replace it.

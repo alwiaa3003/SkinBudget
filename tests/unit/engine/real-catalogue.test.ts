@@ -69,3 +69,42 @@ describe("engine invariants on the real catalogue", () => {
     }
   });
 });
+
+describe("the multi-brand catalogue", () => {
+  const recommendedIds = (plan: ReturnType<typeof generatePlan>) => [
+    ...plan.purchases.map((x) => x.candidate.product.id),
+    ...plan.categories.flatMap((c) => c.alternatives.map((a) => a.candidate.product.id)),
+  ];
+
+  it("puts products from every brand into some plans", () => {
+    const random = mulberry32(2026);
+    const seen = new Set<string>();
+    for (let run = 0; run < 200; run++) {
+      const p = profile({ skinType: SKIN_TYPES[Math.floor(random() * SKIN_TYPES.length)]!, concerns: pick(random, CONCERNS, 3) });
+      const rupees = 300 + Math.floor(random() * 40) * 50;
+      const plan = generatePlan(input({ catalogue, profile: p, budget: { monthlyBudgetPaise: rupees * 100, mode: "STRICT", flexPercent: 0 } }));
+      for (const x of plan.purchases) seen.add(x.candidate.product.brandName);
+    }
+    expect([...seen].sort()).toEqual([...new Set(catalogue.map((p) => p.brandName))].sort());
+  });
+
+  it("excludes products whose published full list contains an avoided ingredient", () => {
+    expect(catalogue.some((p) => p.ingredientListStatus === "FULL" && familyStatus(p, "fragrance") === "present")).toBe(true);
+    // The retinol serum lists sodium ascorbate, a vitamin C form.
+    expect(familyStatus(byId.get("foxtale-retinol-0-15-night-serum-30ml")!, "vitamin-c")).toBe("present");
+    for (const avoided of ["fragrance", "vitamin-c", "chemical-uv-filter"] as const) {
+      for (const skinType of SKIN_TYPES) {
+        const p = profile({ skinType, concerns: ["DULLNESS", "PIGMENTATION"], excludedIngredients: [avoided] });
+        const plan = generatePlan(input({ catalogue, profile: p, budget: { monthlyBudgetPaise: 300_000, mode: "STRICT", flexPercent: 0 } }));
+        for (const id of recommendedIds(plan)) expect(familyStatus(byId.get(id)!, avoided), `${avoided} ${skinType} ${id}`).not.toBe("present");
+      }
+    }
+  });
+
+  it("never treats a key-ingredients-only list as proof that something is absent", () => {
+    for (const p of catalogue.filter((x) => x.ingredientListStatus !== "FULL")) {
+      expect(familyStatus(p, "essential-oils"), p.id).not.toBe("absent");
+      if (!p.claims.includes("fragrance-free")) expect(familyStatus(p, "fragrance"), p.id).toBe("unknown");
+    }
+  });
+});

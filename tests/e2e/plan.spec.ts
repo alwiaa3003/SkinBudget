@@ -7,7 +7,8 @@ const toast = (page: Page, text: string | RegExp) => page.locator("[data-sonner-
 
 async function onboardOilyGuest(page: Page) {
   await page.goto("/onboarding");
-  await page.getByRole("button", { name: "₹1,000" }).click();
+  // ₹800: below the cheapest full set of essentials for this profile, but enough once a cleanser is owned.
+  await page.getByLabel("Or type an amount").fill("800");
   await page.getByRole("radio", { name: /^Strict/ }).click();
   await page.getByRole("button", { name: "Continue" }).click();
   await page.getByRole("radio", { name: /^Oily/ }).click();
@@ -29,7 +30,7 @@ test("a guest builds a plan, adds what they own, swaps, skips, changes the budge
   await onboardOilyGuest(page);
   await expect(toast(page, "Here's your plan")).toBeVisible();
 
-  // ₹1,000 doesn't cover all three essentials from this catalogue, and the plan says so.
+  // ₹800 doesn't cover all three essentials from this catalogue, and the plan says so.
   const covered = visible(page.getByText(/^\d of 3$/));
   await expect(covered).toHaveText("2 of 3");
   await expect(visible(page.getByText(/Covering all of them would need at least/))).toBeVisible();

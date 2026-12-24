@@ -36,6 +36,36 @@ test.describe("catalogue", () => {
     await expect(page.getByText(/Price checked on the brand's website on/)).toBeVisible();
   });
 
+  test("lists every brand and labels full and key-only ingredient lists honestly", async ({ page }) => {
+    // A newer brand is searchable.
+    await page.goto("/explore?q=foxtale");
+    await expect(page.locator("#results-heading")).toHaveText(/^\d+ products? for “foxtale”$/);
+    await expect(page.getByRole("article").first()).toContainText("Foxtale");
+
+    // A product with a published full list shows it, cites its page, and carries no "unknown" warning.
+    await page.goto("/explore/foxtale-niacinamide-12-clarifying-serum-30ml");
+    await expect(page.getByRole("heading", { level: 1, name: "12% Niacinamide Clarifying Serum" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /View source/ })).toHaveAttribute("href", "https://foxtale.in/products/niacinamide-clarifying-serum");
+    await expect(page.getByText("Full ingredient list", { exact: true })).toBeVisible();
+    await expect(page.getByText(/full ingredient list wasn.t published/)).toHaveCount(0);
+
+    // A key-only product says the rest of its ingredients are unknown.
+    await page.goto("/explore/dermaco-sali-cinamide-face-wash-80ml");
+    await expect(page.getByText(/full ingredient list wasn.t published on the source we checked/)).toBeVisible();
+
+    // Comparing them labels each list.
+    await page.goto("/compare");
+    const picker = page.getByLabel("Add a product to compare");
+    await picker.fill("Niacinamide Clarifying");
+    await page.getByRole("list", { name: "Matching products" }).getByRole("button").first().click();
+    await expect(page.getByRole("table", { name: "Product comparison" })).toBeVisible();
+    await picker.fill("Sali-Cinamide Anti-Acne Face Wash");
+    await page.getByRole("list", { name: "Matching products" }).getByRole("button").first().click();
+    const row = page.getByRole("table", { name: "Product comparison" }).getByRole("row").filter({ has: page.getByRole("rowheader", { name: "Ingredient list" }) });
+    await expect(row).toContainText("Full list recorded");
+    await expect(row).toContainText("Key ingredients only");
+  });
+
   test("shows an empty state when nothing matches, and can clear filters", async ({ page }) => {
     await page.goto("/explore?q=zzzz-nothing-matches");
     await expect(page.getByRole("heading", { name: "No products match" })).toBeVisible();

@@ -24,7 +24,7 @@ export const INCI_PATTERNS: Partial<Record<IngredientFamily, RegExp>> = {
   bha: /\b(salicylic acid|betaine salicylate|capryloyl salicylic acid)\b/i,
   pha: /\b(gluconolactone|lactobionic acid)\b/i,
   retinoid: /\b(retinol|retinal|retinaldehyde|retinyl \w+|hydroxypinacolone retinoate|adapalene|tretinoin)\b/i,
-  "vitamin-c": /\b(ascorbic acid|ascorbyl \w+|ascorbyl|tetrahexyldecyl ascorbate)\b/i,
+  "vitamin-c": /\b(ascorbic acid|ascorbyl \w+|ascorbyl|(?:sodium|calcium|magnesium|tetrahexyldecyl) ascorbate)\b/i,
   niacinamide: /\bniacinamide\b/i,
   "benzoyl-peroxide": /\bbenzoyl peroxide\b/i,
   "azelaic-acid": /\b(azelaic acid|potassium azeloyl diglycinate)\b/i,

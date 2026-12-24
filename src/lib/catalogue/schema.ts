@@ -167,6 +167,9 @@ export function validateCatalogue(raw: {
   for (const d of dupes(ingredients.data.map((i) => i.slug))) issues.push({ where: "ingredients.json", message: `duplicate slug ${d}` });
   for (const d of dupes(ingredients.data.map((i) => i.name))) issues.push({ where: "ingredients.json", message: `duplicate name ${d}` });
   for (const d of dupes(products.data.map((p) => p.slug))) issues.push({ where: "products.json", message: `duplicate slug ${d}` });
+  // The same product at the same size must not be listed twice under different slugs.
+  const productKey = (p: CatalogueProduct) => `${p.brand} / ${p.name.trim().toLowerCase()} / ${p.sizeValue}${p.sizeUnit}`;
+  for (const d of dupes(products.data.map(productKey))) issues.push({ where: "products.json", message: `duplicate product ${d}` });
 
   const brandSlugs = new Set(brands.data.map((b) => b.slug));
   const ingredientSlugs = new Set(ingredients.data.map((i) => i.slug));

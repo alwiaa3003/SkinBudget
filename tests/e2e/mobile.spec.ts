@@ -52,7 +52,7 @@ test.describe("on a phone", () => {
   });
 
   test("pages don't scroll sideways", async ({ page }) => {
-    for (const path of ["/", "/explore", "/onboarding", "/privacy", "/sign-up", "/explore/dermaco-sali-cinamide-face-wash-80ml", "/plan", "/budget", "/compare"]) {
+    for (const path of ["/", "/explore", "/onboarding", "/privacy", "/sign-up", "/explore/dermaco-sali-cinamide-face-wash-80ml", "/explore/foxtale-vitamin-c-brightening-moisturizer-50ml", "/explore/minimalist-salicylic-lha-cleanser-100ml", "/plan", "/budget", "/compare"]) {
       await page.goto(path);
       await page.waitForLoadState("networkidle");
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

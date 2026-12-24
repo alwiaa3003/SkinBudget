@@ -3,5 +3,15 @@
     "slug": "the-derma-co",
     "name": "The Derma Co",
     "websiteUrl": "https://thedermaco.com"
+  },
+  {
+    "slug": "minimalist",
+    "name": "Minimalist",
+    "websiteUrl": "https://beminimalist.co"
+  },
+  {
+    "slug": "foxtale",
+    "name": "Foxtale",
+    "websiteUrl": "https://foxtale.in"
   }
 ]

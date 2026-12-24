@@ -221,20 +221,31 @@ PostgreSQL through Prisma. Migrations live in `prisma/migrations` and are applie
 ## Catalogue: sourcing and limits
 
 See [`data/catalogue/README.md`](data/catalogue/README.md). The catalogue has
-**57 real products from one brand (The Derma Co)**, recorded from the brand's own website on
-24 December 2026, with:
+**74 real products from three brands**, recorded from each brand's own website on
+24 December 2026:
 
-- each product's source URL and check date;
-- prices as listed (MRP recorded where higher);
+| Brand | Products | Cleansers | Moisturisers | Sunscreens | Treatments | Ingredient lists |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| The Derma Co | 57 | 18 | 11 | 12 | 16 | Key ingredients only |
+| Foxtale | 15 | 3 | 4 | 4 | 4 | Full, as published |
+| Minimalist | 2 | 2 | 0 | 0 | 0 | Full, as published |
+
+Every product has:
+
+- its source URL and check date;
+- prices as listed (MRP recorded where a higher one is listed, never coupon prices);
 - brand claims attributed to the brand;
-- key ingredients only (`KEY_ONLY`), because the source didn't publish full ingredient lists.
+- an honest ingredient-list status: `FULL` only where the brand publishes the complete list
+  (copied verbatim), otherwise `KEY_ONLY`.
 
 Nothing is invented. Fields the source doesn't state are left empty, and the UI says
 "Not stated by the brand".
 
-Adding more brands was attempted, but every request to their official product listings was
-rate-limited (HTTP 429) and returned no data. The sourcing rules don't allow working around
-that, so the catalogue stays at one brand until data can be collected legitimately. Diversity is the main limitation of the plans today.
+Each brand's `robots.txt` and agent guidance were checked first, and each page was read
+once, slowly. Minimalist refused further requests after two product pages, so it contributes
+only two cleansers. Plum's agent rules require a request-signing method this project doesn't
+have, so no Plum pages were read. Coverage is still uneven, and the catalogue README lists
+the gaps.
 
 ## Deploying (Vercel + Neon, free tiers)
 
@@ -261,7 +272,9 @@ that, so the catalogue stays at one brand until data can be collected legitimate
 
 ## Known limitations
 
-- **One brand, key ingredients only** (see above). Plans can only be as good as the catalogue.
+- **Uneven catalogue** (see above). Most products are from one brand, Minimalist has only
+  two cleansers, and The Derma Co's 57 products record key ingredients only. Plans can only be as
+  good as the catalogue.
 - **Prices go stale.** They were checked on 24 December 2026. After 90 days they're flagged as
   possibly outdated and score lower until re-checked. Refreshing prices is a manual, dated
   update.

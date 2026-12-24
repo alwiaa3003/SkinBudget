@@ -17,9 +17,27 @@ describe("catalogue seed", () => {
 
   it("is idempotent and never rewrites price history", async () => {
     const pricesBefore = await db.productPrice.count();
+    const productsBefore = await db.product.count();
+    const linksBefore = await db.productIngredient.count();
     const summary = await seedCatalogue(db, catalogue);
     expect(summary.pricesAdded).toBe(0);
     expect(await db.productPrice.count()).toBe(pricesBefore);
+    expect(await db.product.count()).toBe(productsBefore);
+    expect(await db.productIngredient.count()).toBe(linksBefore);
+  });
+
+  it("stores every brand, and full ingredient lists and MRPs exactly as recorded", async () => {
+    expect((await db.brand.findMany({ select: { slug: true } })).map((b) => b.slug)).toEqual(expect.arrayContaining(catalogue.brands.map((b) => b.slug)));
+    for (const recorded of catalogue.products.filter((p) => p.ingredientListStatus === "FULL")) {
+      const stored = await queryProductBySlug(db, recorded.slug);
+      expect(stored?.ingredientListStatus, recorded.slug).toBe("FULL");
+      expect(stored?.fullIngredientList, recorded.slug).toBe(recorded.fullIngredientList);
+    }
+    const withMrp = catalogue.products.filter((p) => p.prices.some((x) => x.mrpPaise));
+    for (const recorded of withMrp) {
+      const prices = await db.productPrice.findMany({ where: { product: { slug: recorded.slug } } });
+      expect(prices.map((x) => x.mrpPaise), recorded.slug).toEqual(expect.arrayContaining(recorded.prices.map((x) => x.mrpPaise)));
+    }
   });
 });
 
