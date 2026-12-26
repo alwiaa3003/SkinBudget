@@ -76,6 +76,17 @@ async function ProductDetails({ params }: { params: PageProps<"/explore/[slug]">
         <p className="mt-2 text-muted-foreground">
           {CATEGORY_INFO[product.category].label} · {formatSize(product.sizeValue, product.sizeUnit)}
         </p>
+        {product.sourceUrl && (
+          <a
+            href={product.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-sage-strong underline-offset-4 hover:underline"
+          >
+            View on {product.brand.name}&apos;s website <ExternalLinkIcon className="size-3.5" aria-hidden="true" />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+        )}
 
         <div className="mt-7 rounded-3xl border border-line bg-surface p-6">
           <PriceTag price={price} sizeValue={product.sizeValue} sizeUnit={product.sizeUnit} size="lg" />
@@ -86,16 +97,7 @@ async function ProductDetails({ params }: { params: PageProps<"/explore/[slug]">
               {product.sourceUrl && product.verifiedAt && (
                 <>
                   {" "}
-                  The details below were checked on the brand&apos;s page on {formatDate(product.verifiedAt)}.{" "}
-                  <a
-                    href={product.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    className="inline-flex items-center gap-1 font-medium text-sage-strong underline-offset-4 hover:underline"
-                  >
-                    View product page <ExternalLinkIcon className="size-3.5" aria-hidden="true" />
-                    <span className="sr-only">(opens in a new tab)</span>
-                  </a>
+                  The details below were checked on the brand&apos;s page on {formatDate(product.verifiedAt)}.
                 </>
               )}
             </p>

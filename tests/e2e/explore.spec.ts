@@ -83,26 +83,38 @@ test.describe("catalogue", () => {
     for (const text of await cards.allInnerTexts()) expect(text).toMatch(/Cleanser/);
   });
 
-  test("shows the neutral illustration, never a broken image, and says when a price is missing", async ({ page }) => {
+  test("shows a credited photo or the neutral illustration, never a broken image, and says when a price is missing", async ({ page }) => {
     await page.goto("/explore?brand=cerave&category=cleanser");
     const cards = page.getByRole("article");
     await expect(cards).toHaveCount(5);
-    await expect(cards.getByRole("img", { name: "Product photo not available" })).toHaveCount(5);
-    await expect(page.locator("article img")).toHaveCount(0);
+    await expect(cards.getByRole("img", { name: "Product photo not available" })).toHaveCount(2);
+    const cardPhotos = page.locator("article img");
+    await expect(cardPhotos).toHaveCount(3);
+    for (const img of await cardPhotos.all()) {
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+    }
 
     await page.goto("/explore/neutrogena-hydro-boost-water-gel-50g");
     await expect(page.getByRole("heading", { level: 1, name: "Hydro Boost Hyaluronic Acid Water Gel" })).toBeVisible();
-    await expect(page.getByRole("img", { name: "Product photo not available" })).toBeVisible();
-    await expect(page.getByText(/^Photo:/)).toHaveCount(0);
+    const photo = page.getByRole("img", { name: "Neutrogena Hydro Boost Hyaluronic Acid Water Gel, 50 g box" });
+    await expect(photo).toBeVisible();
+    await expect.poll(() => photo.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+    await expect(page.getByText(/^Photo:/)).toContainText("Open Beauty Facts contributors, CC BY-SA 3.0");
+    await expect(page.getByRole("link", { name: "Open Beauty Facts contributors" })).toHaveAttribute("href", "https://world.openbeautyfacts.org/product/9300607563238");
+    await expect(page.getByRole("img", { name: "Product photo not available" })).toHaveCount(0);
     await expect(page.getByText("Price unavailable").first()).toBeVisible();
     await expect(page.getByText(/doesn.t have a verified price for this product yet, so it isn.t included in plans/)).toBeVisible();
     await expect(page.getByText("Full ingredient list", { exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: /View source/ })).toHaveCount(0);
-    await expect(page.getByRole("link", { name: /View product page/ })).toHaveAttribute("href", "https://www.neutrogena.in/face/moisturizers/hydro-boost-hyaluronic-acid-water-gel");
+    await expect(page.getByRole("link", { name: /View on Neutrogena's website/ })).toHaveAttribute("href", "https://www.neutrogena.in/face/moisturizers/hydro-boost-hyaluronic-acid-water-gel");
 
     await page.goto("/explore/simple-refreshing-facial-wash-150ml");
+    await expect(page.getByRole("img", { name: "Product photo not available" })).toBeVisible();
+    await expect(page.getByText(/^Photo:/)).toHaveCount(0);
     await expect(page.getByRole("link", { name: /View source/ })).toHaveAttribute("href", /^https:\/\/www\.simpleskincare\.in\//);
     await expect(page.getByText(/Price checked on the brand.s website on/)).toBeVisible();
+    await expect(page.getByRole("link", { name: /View on Simple's website/ })).toHaveAttribute("href", /^https:\/\/www\.simpleskincare\.in\//);
   });
 
   test("shows an empty state when nothing matches, and can clear filters", async ({ page }) => {

@@ -3999,7 +3999,22 @@
     "verifiedAt": "2026-12-24",
     "sourceTitle": "Neutrogena Hydro Boost Hyaluronic Acid Water Gel",
     "brandListsNoPrice": true,
-    "prices": []
+    "prices": [],
+    "image": {
+      "file": "/images/products/neutrogena-hydro-boost-water-gel-50g.webp",
+      "width": 691,
+      "height": 960,
+      "alt": "Neutrogena Hydro Boost Hyaluronic Acid Water Gel, 50 g box",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/9300607563238",
+      "originalUrl": "https://images.openbeautyfacts.org/images/products/930/060/756/3238/front_en.5.full.jpg",
+      "barcode": "9300607563238",
+      "provider": "Open Beauty Facts",
+      "credit": "Open Beauty Facts contributors",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped to the product and resized",
+      "retrievedAt": "2026-12-26"
+    }
   },
   {
     "slug": "neutrogena-hydro-boost-nourishing-cream-50g",
@@ -4118,7 +4133,22 @@
     "verifiedAt": "2026-12-24",
     "sourceTitle": "Neutrogena Oil-Free Acne Wash 175ml",
     "brandListsNoPrice": true,
-    "prices": []
+    "prices": [],
+    "image": {
+      "file": "/images/products/neutrogena-oil-free-acne-wash-175ml.webp",
+      "width": 391,
+      "height": 960,
+      "alt": "Neutrogena Oil-Free Acne Wash, 175 ml pump bottle",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/9300607379792",
+      "originalUrl": "https://images.openbeautyfacts.org/images/products/930/060/737/9792/front_en.5.full.jpg",
+      "barcode": "9300607379792",
+      "provider": "Open Beauty Facts",
+      "credit": "Open Beauty Facts contributors",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped to the product and resized",
+      "retrievedAt": "2026-12-26"
+    }
   },
   {
     "slug": "neutrogena-hydro-boost-cleanser-water-gel-145ml",
@@ -4366,7 +4396,22 @@
     "verifiedAt": "2026-12-24",
     "sourceTitle": "Neutrogena Ultra Sheer Dry Touch Sunscreen SPF 50+",
     "brandListsNoPrice": true,
-    "prices": []
+    "prices": [],
+    "image": {
+      "file": "/images/products/neutrogena-ultra-sheer-dry-touch-sunscreen-spf50-30g.webp",
+      "width": 129,
+      "height": 292,
+      "alt": "Neutrogena Ultra Sheer Dry-Touch Sunblock SPF 50+, 30 g tube",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/8901012185292",
+      "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/218/5292/front_en.11.full.jpg",
+      "barcode": "8901012185292",
+      "provider": "Open Beauty Facts",
+      "credit": "Open Beauty Facts contributors",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped to the product and resized",
+      "retrievedAt": "2026-12-26"
+    }
   },
   {
     "slug": "cerave-foaming-oil-free-cleanser-236ml",
@@ -4408,7 +4453,22 @@
     "verifiedAt": "2026-12-24",
     "sourceTitle": "CeraVe Foaming Oil-Free Cleanser",
     "brandListsNoPrice": true,
-    "prices": []
+    "prices": [],
+    "image": {
+      "file": "/images/products/cerave-foaming-oil-free-cleanser-236ml.webp",
+      "width": 430,
+      "height": 960,
+      "alt": "CeraVe Foaming Cleanser, 236 ml pump bottle",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3337875597197",
+      "originalUrl": "https://images.openbeautyfacts.org/images/products/333/787/559/7197/front_en.5.full.jpg",
+      "barcode": "3337875597197",
+      "provider": "Open Beauty Facts",
+      "credit": "Open Beauty Facts contributors",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped to the product and resized",
+      "retrievedAt": "2026-12-26"
+    }
   },
   {
     "slug": "cerave-sa-smoothing-cleanser-236ml",
@@ -4453,7 +4513,22 @@
     "verifiedAt": "2026-12-24",
     "sourceTitle": "CeraVe SA Smoothing Cleanser",
     "brandListsNoPrice": true,
-    "prices": []
+    "prices": [],
+    "image": {
+      "file": "/images/products/cerave-sa-smoothing-cleanser-236ml.webp",
+      "width": 320,
+      "height": 653,
+      "alt": "CeraVe SA Smoothing Cleanser, 236 ml bottle",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3337875684118",
+      "originalUrl": "https://images.openbeautyfacts.org/images/products/333/787/568/4118/front_fr.21.full.jpg",
+      "barcode": "3337875684118",
+      "provider": "Open Beauty Facts",
+      "credit": "Open Beauty Facts contributors",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped to the product and resized",
+      "retrievedAt": "2026-12-26"
+    }
   },
   {
     "slug": "cerave-hydrating-cleanser-88ml",
@@ -4529,7 +4604,22 @@
     "verifiedAt": "2026-12-24",
     "sourceTitle": "CeraVe Blemish Control Cleanser",
     "brandListsNoPrice": true,
-    "prices": []
+    "prices": [],
+    "image": {
+      "file": "/images/products/cerave-blemish-control-cleanser-236ml.webp",
+      "width": 180,
+      "height": 380,
+      "alt": "CeraVe Blemish Control Cleanser, 236 ml pump bottle",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3337875784054",
+      "originalUrl": "https://images.openbeautyfacts.org/images/products/333/787/578/4054/front_en.21.full.jpg",
+      "barcode": "3337875784054",
+      "provider": "Open Beauty Facts",
+      "credit": "Open Beauty Facts contributors",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Cropped to the product and resized",
+      "retrievedAt": "2026-12-26"
+    }
   },
   {
     "slug": "cerave-brightening-vitamin-c-cleanser-88ml",
