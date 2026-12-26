@@ -19,7 +19,7 @@ export function HeroVisual() {
 
       <div className="relative -mt-24 mr-10 ml-4 rounded-3xl border border-line bg-surface p-5 shadow-lift sm:absolute sm:-bottom-10 sm:-left-10 sm:m-0 sm:w-80">
         <div className="flex items-baseline justify-between">
-          <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">Illustrative example</p>
+          <p className="text-sm font-medium text-muted-foreground">Illustrative example</p>
           <p className="text-xs text-muted-foreground">₹1,000 / month</p>
         </div>
         <ul className="mt-3 divide-y divide-line">

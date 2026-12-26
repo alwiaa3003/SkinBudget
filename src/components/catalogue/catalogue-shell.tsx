@@ -275,7 +275,7 @@ export function CatalogueShell({
               </SheetTrigger>
               <SheetContent side="bottom" className="max-h-[85vh] gap-0 rounded-t-3xl bg-canvas p-0">
                 <SheetHeader className="border-b border-line px-5 py-4">
-                  <SheetTitle className="font-display text-xl font-normal">Filters</SheetTitle>
+                  <SheetTitle className="font-display text-xl">Filters</SheetTitle>
                   <SheetDescription>Results update as you choose.</SheetDescription>
                 </SheetHeader>
                 <div className="overflow-y-auto px-5 py-5">

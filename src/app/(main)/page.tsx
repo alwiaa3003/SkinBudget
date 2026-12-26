@@ -121,7 +121,7 @@ export default function LandingPage() {
           <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             {steps.map((step, index) => (
               <li key={step.title} className="border-t border-line pt-6">
-                <span className="font-display text-3xl text-terracotta">0{index + 1}</span>
+                <span className="font-display text-3xl text-sage-strong">0{index + 1}</span>
                 <h3 className="mt-4 text-lg font-medium text-ink">{step.title}</h3>
                 <p className="mt-2 text-[0.95rem] leading-relaxed text-muted-foreground">{step.body}</p>
               </li>

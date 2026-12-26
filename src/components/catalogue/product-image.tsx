@@ -21,7 +21,7 @@ export function ProductImage({
 }) {
   if (!image) return <ProductVisual category={category} size={size} className={className} />;
   return (
-    <div className={cn("relative overflow-hidden bg-canvas", className)}>
+    <div className={cn("relative overflow-hidden bg-muted", className)}>
       <Image
         src={image.url}
         alt={image.alt}

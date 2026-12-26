@@ -413,7 +413,7 @@ export function ReviewStep({ draft, goTo, isGuest }: StepProps & { goTo: (step: 
             <button
               type="button"
               onClick={() => goTo(row.step)}
-              className="shrink-0 rounded-full px-2 text-sm font-medium text-sage-strong underline-offset-4 hover:underline focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none"
+              className="shrink-0 rounded-md px-2 text-sm font-medium text-sage-strong underline-offset-4 hover:underline focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none"
             >
               Edit<span className="sr-only"> {row.label.toLowerCase()}</span>
             </button>

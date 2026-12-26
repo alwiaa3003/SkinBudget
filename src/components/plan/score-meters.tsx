@@ -33,7 +33,7 @@ export function ScoreMeters({ score, className }: { score: ScoreBreakdown; class
                   {Math.round(c.weight * 100)}%
                 </td>
                 <td className="w-full py-1.5">
-                  <div className="h-1.5 rounded-full bg-sage-soft" aria-hidden="true">
+                  <div className="h-1.5 rounded-full bg-viz-track" aria-hidden="true">
                     <div className="h-full rounded-full bg-sage-strong" style={{ width: `${value}%` }} />
                   </div>
                 </td>

@@ -14,7 +14,7 @@ function Column({ title, icon, steps }: { title: string; icon: React.ReactNode; 
   return (
     <section className="rounded-3xl border border-line bg-surface p-5 sm:p-6" aria-label={`${title} routine`}>
       <h3 className="flex items-center gap-2 font-display text-xl text-ink">
-        <span className="flex size-8 items-center justify-center rounded-full bg-canvas text-ink-muted [&_svg]:size-4" aria-hidden="true">
+        <span className="flex size-8 items-center justify-center rounded-full bg-muted text-ink-muted [&_svg]:size-4" aria-hidden="true">
           {icon}
         </span>
         {title}

@@ -4,13 +4,13 @@ import { cn } from "cn";
 import { Slot } from "radix-ui";
 
 const badgeVariants = cva(
-  "inline-flex w-fit shrink-0 items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap [&>svg]:pointer-events-none [&>svg]:size-3",
+  "inline-flex w-fit shrink-0 items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium whitespace-nowrap [&>svg]:pointer-events-none [&>svg]:size-3",
   {
     variants: {
       variant: {
         neutral: "border-line bg-surface text-ink-muted",
-        sage: "border-transparent bg-sage-soft text-sage-deep",
-        terracotta: "border-transparent bg-terracotta-soft text-terracotta-strong",
+        sage: "border-sage-line bg-sage-soft text-sage-deep",
+        terracotta: "border-terracotta-line bg-terracotta-soft text-terracotta-strong",
         outline: "border-line-strong bg-transparent text-ink",
         danger: "border-transparent bg-danger-soft text-danger",
       },

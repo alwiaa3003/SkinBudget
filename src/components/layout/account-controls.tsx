@@ -90,7 +90,7 @@ export function AccountControls({ viewer }: { viewer: Viewer | null }) {
                 <button
                   type="button"
                   aria-label="Guest menu"
-                  className="inline-flex h-8 items-center gap-1 rounded-full bg-muted px-3 text-xs font-medium text-ink-muted transition-colors hover:bg-line hover:text-ink focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none"
+                  className="inline-flex h-8 items-center gap-1 rounded-lg bg-muted px-3 text-xs font-medium text-ink-muted transition-colors hover:bg-line hover:text-ink focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none"
                 >
                   Guest <ChevronDownIcon className="size-3.5" aria-hidden="true" />
                 </button>
@@ -115,7 +115,7 @@ export function AccountControls({ viewer }: { viewer: Viewer | null }) {
             <DropdownMenuTrigger asChild>
               <button
                 type="button"
-                className="flex size-10 items-center justify-center rounded-full bg-sage-soft text-sm font-semibold text-sage-deep transition-colors hover:bg-[#e3e8dd] focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none"
+                className="flex size-10 items-center justify-center rounded-full bg-sage-soft text-sm font-semibold text-sage-deep transition-colors hover:bg-[#dcfce7] focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none"
                 aria-label="Account menu"
               >
                 {initials(viewer.name) || <UserRoundIcon className="size-4" />}

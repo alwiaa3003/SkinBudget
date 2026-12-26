@@ -48,7 +48,7 @@ export default function PrivacyPage() {
           <a
             key={href}
             href={href}
-            className="rounded-full border border-line bg-surface px-4 py-2 text-ink transition-colors hover:border-line-strong hover:bg-muted"
+            className="rounded-xl border border-line bg-surface px-4 py-2 text-ink transition-colors hover:border-line-strong hover:bg-muted"
           >
             {label}
           </a>

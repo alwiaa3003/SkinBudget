@@ -86,7 +86,7 @@ function CatalogueTab({ options, ownedIds, initialCategory, today, onDone }: {
   if (selected) {
     return (
       <div className="space-y-5">
-        <div className="rounded-2xl bg-canvas p-4">
+        <div className="rounded-2xl bg-muted p-4">
           <p className="text-xs text-muted-foreground">{selected.brandName} · {CATEGORY_INFO[selected.category].label}</p>
           <p className="mt-0.5 text-sm font-medium text-ink">{selected.name}</p>
           <button type="button" className="mt-2 text-sm font-medium text-sage-strong underline-offset-4 hover:underline" onClick={() => setSelected(null)}>
@@ -127,7 +127,7 @@ function CatalogueTab({ options, ownedIds, initialCategory, today, onDone }: {
                 type="button"
                 disabled={owned}
                 onClick={() => setSelected(o)}
-                className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-canvas disabled:cursor-default disabled:opacity-60 disabled:hover:bg-transparent"
+                className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-muted disabled:cursor-default disabled:opacity-60 disabled:hover:bg-transparent"
               >
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs text-muted-foreground">{o.brandName} · {CATEGORY_INFO[o.category].label}</span>
@@ -309,7 +309,7 @@ export function AddProductDialog({
       </DialogTrigger>
       <DialogContent className={dialogClass}>
         <DialogHeader>
-          <DialogTitle className="font-display text-2xl font-normal text-ink">Add a product you own</DialogTitle>
+          <DialogTitle className="font-display text-2xl text-ink">Add a product you own</DialogTitle>
           <DialogDescription>We&apos;ll use it in your routine instead of suggesting you buy another.</DialogDescription>
         </DialogHeader>
         <div className="flex rounded-full bg-muted p-1" role="tablist" aria-label="Where to find it">
@@ -387,7 +387,7 @@ export function EditUsageDialog({
       </DialogTrigger>
       <DialogContent className={dialogClass}>
         <DialogHeader>
-          <DialogTitle className="font-display text-2xl font-normal text-ink">Update usage</DialogTitle>
+          <DialogTitle className="font-display text-2xl text-ink">Update usage</DialogTitle>
           <DialogDescription>{item.name}</DialogDescription>
         </DialogHeader>
         <UsageFields draft={usage} onChange={setUsage} errors={errors} estimateDays={item.estimateDays} today={today} />
@@ -426,7 +426,7 @@ export function RemoveItemButton({ id, name }: { id: string; name: string }) {
       </AlertDialogTrigger>
       <AlertDialogContent className="max-w-[calc(100%-2.5rem)] gap-5 rounded-3xl p-6 data-[size=default]:max-w-[calc(100%-2.5rem)] data-[size=default]:sm:max-w-md">
         <AlertDialogHeader>
-          <AlertDialogTitle className="font-display text-2xl font-normal">Remove this product?</AlertDialogTitle>
+          <AlertDialogTitle className="font-display text-2xl">Remove this product?</AlertDialogTitle>
           <AlertDialogDescription>
             {name} will be removed from your products, and your plan will be updated. If you added it yourself, its details are deleted too.
           </AlertDialogDescription>

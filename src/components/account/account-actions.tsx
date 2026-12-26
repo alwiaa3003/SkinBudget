@@ -117,7 +117,7 @@ export function DeleteAccountDialog({ isGuest, hasPassword }: { isGuest: boolean
       </AlertDialogTrigger>
       <AlertDialogContent className="max-w-[calc(100%-2.5rem)] gap-5 rounded-3xl p-6 data-[size=default]:max-w-[calc(100%-2.5rem)] data-[size=default]:sm:max-w-md">
         <AlertDialogHeader className="place-items-start text-left">
-          <AlertDialogTitle className="font-display text-2xl font-normal text-ink">
+          <AlertDialogTitle className="font-display text-2xl text-ink">
             {isGuest ? "Delete your guest data?" : "Delete your account?"}
           </AlertDialogTitle>
           <AlertDialogDescription className="text-sm leading-relaxed text-muted-foreground">
@@ -160,7 +160,7 @@ export function DeleteAccountDialog({ isGuest, hasPassword }: { isGuest: boolean
           </p>
         )}
 
-        <AlertDialogFooter className="-mx-6 -mb-6 rounded-b-3xl border-line bg-canvas px-6 py-4">
+        <AlertDialogFooter className="-mx-6 -mb-6 rounded-b-3xl border-line bg-muted px-6 py-4">
           <AlertDialogCancel variant="ghost" disabled={pending}>
             Keep my data
           </AlertDialogCancel>

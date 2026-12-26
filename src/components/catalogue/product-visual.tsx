@@ -2,16 +2,16 @@ import { cn } from "cn";
 import type { CategoryValue } from "@/lib/vocabulary";
 
 const tint: Record<CategoryValue, string> = {
-  CLEANSER: "bg-sage-wash",
-  MOISTURISER: "bg-terracotta-soft/70",
-  SUNSCREEN: "bg-[#f3efe6]",
-  TREATMENT: "bg-sage-soft",
+  CLEANSER: "bg-muted",
+  MOISTURISER: "bg-muted",
+  SUNSCREEN: "bg-muted",
+  TREATMENT: "bg-muted",
 };
 
 function Silhouette({ category }: { category: CategoryValue }) {
   const body = "var(--sb-surface)";
   const line = "var(--sb-line-strong)";
-  const accent = category === "MOISTURISER" || category === "SUNSCREEN" ? "var(--sb-terracotta)" : "var(--sb-sage)";
+  const accent = "var(--sb-ink-muted)";
 
   switch (category) {
     case "CLEANSER":

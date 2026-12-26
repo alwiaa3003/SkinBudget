@@ -60,7 +60,7 @@ export function ExplanationBody({ explanation, candidate }: { explanation: Expla
           </div>
         )}
         {candidate.cost && (
-          <dl className="grid grid-cols-3 gap-3 rounded-2xl bg-canvas p-4 text-sm">
+          <dl className="grid grid-cols-3 gap-3 rounded-2xl bg-muted p-4 text-sm">
             <div>
               <dt className="text-xs text-muted-foreground">Upfront</dt>
               <dd className="mt-0.5 font-medium text-ink tabular-nums">{formatINR(candidate.cost.upfrontPaise)}</dd>
@@ -135,7 +135,7 @@ function AlternativesList({ item, report }: { item: PurchaseItem; report: Catego
 function Disclosure({ summary, children }: { summary: string; children: React.ReactNode }) {
   return (
     <details className="group border-t border-line">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-3.5 text-sm font-medium text-ink hover:bg-canvas sm:px-6 [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-3.5 text-sm font-medium text-ink hover:bg-muted sm:px-6 [&::-webkit-details-marker]:hidden">
         {summary}
         <ChevronDownIcon className="size-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
       </summary>
@@ -189,7 +189,7 @@ export function PurchaseCard({
         <div className="shrink-0 text-right">
           <p className="text-lg font-medium text-ink">{formatINR(candidate.cost!.upfrontPaise)}</p>
           <p className="mt-0.5 text-xs text-muted-foreground">≈ {formatINREstimate(candidate.cost!.monthlyPaise)} / month</p>
-          <p className="mt-2 inline-flex rounded-full bg-sage-soft px-2 py-0.5 text-xs font-medium text-sage-deep">
+          <p className="mt-2 inline-flex rounded-md border border-sage-line bg-sage-soft px-2 py-0.5 text-xs font-medium text-sage-deep">
             Fit {fitScore(candidate.score.total)}
           </p>
           {item.shortfallPaise !== null && item.shortfallPaise > 0 && (

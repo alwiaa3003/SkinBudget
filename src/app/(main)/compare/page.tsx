@@ -203,7 +203,7 @@ async function CompareContent({ searchParams }: { searchParams: Promise<Record<s
                     const canSwap = Boolean(shown) && shown!.candidate.product.id !== product.id;
                     return (
                       <div key={i} className="space-y-2">
-                        <span className="inline-flex rounded-full bg-sage-soft px-2 py-0.5 text-xs font-medium text-sage-deep">Fit {fitScore(fit.scored.breakdown.total)}</span>
+                        <span className="inline-flex rounded-md border border-sage-line bg-sage-soft px-2 py-0.5 text-xs font-medium text-sage-deep">Fit {fitScore(fit.scored.breakdown.total)}</span>
                         {met.length > 0 && <p className="text-xs text-muted-foreground">Meets: {met.join(", ")}</p>}
                         {missed.length > 0 && <p className="text-xs text-muted-foreground">Doesn&apos;t meet: {missed.join(", ")}</p>}
                         {shown?.candidate.product.id === product.id && <p className="text-xs font-medium text-sage-deep">In your plan</p>}

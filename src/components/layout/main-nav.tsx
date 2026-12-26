@@ -21,8 +21,8 @@ export function MainNavLinks({ pathname }: { pathname: string | null }) {
             href={item.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-150",
-              active ? "bg-sage-soft text-sage-deep" : "text-ink-muted hover:bg-muted hover:text-ink",
+              "rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-150",
+              active ? "bg-muted text-ink" : "text-ink-muted hover:bg-muted hover:text-ink",
             )}
           >
             {item.label}

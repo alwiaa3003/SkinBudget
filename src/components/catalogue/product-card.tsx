@@ -29,8 +29,8 @@ export function ProductCard({ product }: { product: ProductSummary }) {
         className="w-28 shrink-0 self-stretch sm:aspect-[4/3] sm:w-auto sm:p-6"
       />
       <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
-        <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{product.brand.name}</p>
-        <h3 className="mt-1.5 line-clamp-2 text-[0.95rem] leading-snug font-medium text-ink">
+        <p className="text-sm font-medium text-muted-foreground">{product.brand.name}</p>
+        <h3 className="mt-1 line-clamp-2 text-[0.95rem] leading-snug font-semibold text-ink">
           <Link
             href={`/explore/${product.slug}`}
             className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
@@ -63,7 +63,7 @@ export function ProductCard({ product }: { product: ProductSummary }) {
           <PriceTag price={product.price} sizeValue={product.sizeValue} sizeUnit={product.sizeUnit} />
           <span
             aria-hidden="true"
-            className="flex size-9 shrink-0 items-center justify-center rounded-full border border-line text-ink-muted transition-colors group-hover:border-sage-strong group-hover:bg-sage-strong group-hover:text-white"
+            className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-line text-ink-muted transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-white"
           >
             <ArrowUpRightIcon className="size-4" />
           </span>

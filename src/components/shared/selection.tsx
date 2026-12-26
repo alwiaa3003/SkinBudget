@@ -26,11 +26,11 @@ export function SelectionChip({
       title={hint || undefined}
       onClick={onToggle}
       className={cn(
-        "inline-flex min-h-10 items-center gap-1.5 rounded-full border px-4 text-sm font-medium transition-colors duration-150",
+        "inline-flex min-h-10 items-center gap-1.5 rounded-xl border px-4 text-sm font-medium transition-colors duration-150",
         "focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none",
         selected
-          ? "border-sage-strong bg-sage-soft text-sage-deep"
-          : "border-line-strong bg-surface text-ink hover:border-ink/40",
+          ? "border-ink bg-ink text-white"
+          : "border-line bg-surface text-ink hover:border-line-strong hover:bg-muted",
         disabled && !selected && "cursor-not-allowed opacity-45 hover:border-line-strong",
       )}
     >
@@ -91,7 +91,7 @@ export function SelectionCard({
         "group relative flex w-full items-start gap-3 rounded-2xl border bg-surface p-4 text-left transition-[border-color,box-shadow,background-color] duration-150",
         "border-line hover:border-line-strong",
         "focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none",
-        "data-[state=checked]:border-sage-strong data-[state=checked]:bg-sage-wash data-[state=checked]:shadow-[inset_0_0_0_1px_var(--sb-sage-strong)]",
+        "data-[state=checked]:border-sage-strong data-[state=checked]:bg-sage-soft data-[state=checked]:shadow-[inset_0_0_0_1px_var(--sb-sage-strong)]",
       )}
     >
       {icon && (

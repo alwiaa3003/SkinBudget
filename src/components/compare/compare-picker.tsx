@@ -59,7 +59,7 @@ export function ComparePicker({ options, ids }: { options: CompareOption[]; ids:
         <ul className="mt-3 divide-y divide-line rounded-2xl border border-line" aria-label={query ? "Matching products" : "Suggestions"}>
           {matches.map((o) => (
             <li key={o.id}>
-              <button type="button" onClick={() => add(o.id)} className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-canvas">
+              <button type="button" onClick={() => add(o.id)} className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-muted">
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs text-muted-foreground">
                     {o.brandName} · {CATEGORY_INFO[o.category].label} · {formatSize(o.sizeValue, o.sizeUnit)}
