@@ -47,7 +47,6 @@ export function SignOutButton() {
 export function DownloadDataButton() {
   return (
     <Button asChild variant="outline">
-      {/* A plain link: the route responds with Content-Disposition: attachment. */}
       <a href="/api/account/export" download>
         <DownloadIcon /> Download my data
       </a>
@@ -165,7 +164,6 @@ export function DeleteAccountDialog({ isGuest, hasPassword }: { isGuest: boolean
           <AlertDialogCancel variant="ghost" disabled={pending}>
             Keep my data
           </AlertDialogCancel>
-          {/* A plain button (not AlertDialogAction) so the dialog stays open if deletion fails. */}
           <Button variant="destructive" onClick={() => void confirm()} disabled={pending}>
             {pending && <Loader2Icon className="animate-spin" />}
             Delete permanently

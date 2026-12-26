@@ -3,7 +3,6 @@ import { bruteForceOptimise, compareValues, optimise, type OptimiseGroup } from 
 
 const opt = (key: string, rupees: number, value: number[], actives = 0) => ({ key, costPaise: rupees * 100, actives, value });
 
-/** Deterministic PRNG so the property test is reproducible. */
 function mulberry32(seed: number) {
   return () => {
     seed |= 0;
@@ -23,9 +22,7 @@ describe("optimise (multiple-choice knapsack)", () => {
     const result = optimise({ groups, capacityPaise: 40_000, maxActives: 5 });
     expect(result.costPaise).toBeLessThanOrEqual(40_000);
     expect(result.choice.filter((c) => c !== null)).toHaveLength(2);
-    // Covering both groups (value[0] = 2) beats one great pick.
     expect(result.value[0]).toBe(2);
-    // ₹100 + ₹300 (score 8) beats ₹100 + ₹200 (score 5) and fits exactly.
     expect(result.value[1]).toBe(8);
   });
 
@@ -35,7 +32,6 @@ describe("optimise (multiple-choice knapsack)", () => {
       { key: "b", options: [opt("b-only", 400, [1, 6])] },
     ];
     const result = optimise({ groups, capacityPaise: 70_000, maxActives: 5 });
-    // Greedy by score would take a-best (₹600) and then couldn't afford b.
     expect(result.choice).toEqual([1, 0]);
     expect(result.costPaise).toBe(70_000);
   });

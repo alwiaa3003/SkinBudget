@@ -92,7 +92,6 @@ describe("generating and saving plans", () => {
     expect(await db.routine.count({ where: { userId: user.id } })).toBe(2);
     if (first.status === "no-profile" || third.status === "no-profile") return;
     expect(third.plan.result.budget.budgetPaise).toBe(300_000);
-    // Old plans are history: never rewritten.
     const old = await db.routine.findUniqueOrThrow({ where: { id: first.plan.id } });
     expect(old.budgetPaise).toBe(100_000);
   });
@@ -105,7 +104,6 @@ describe("generating and saving plans", () => {
     const alternative = cleanser.alternatives[0]!.candidate.product.id;
 
     await generateAndSavePlan(db, user.id, { catalogue, now: NOW, adjust: (r) => ({ ...r, pins: { ...r.pins, CLEANSER: alternative } }) });
-    // A later regeneration (for example after a budget edit) keeps the swap.
     await db.budget.update({ where: { userId: user.id }, data: { monthlyBudgetPaise: 310_000 } });
     const later = await generateAndSavePlan(db, user.id, { catalogue, now: NOW });
     if (later.status === "no-profile") throw new Error("expected a plan");
@@ -161,7 +159,6 @@ describe("inventory", () => {
 
     expect(await removeInventoryItem(db, owner.id, added.id)).toBe(true);
     expect(await db.userProduct.count({ where: { userId: owner.id } })).toBe(0);
-    // Removing an owned catalogue product never touches the catalogue.
     expect(await db.product.findUnique({ where: { id: product.id } })).not.toBeNull();
   });
 
@@ -222,9 +219,7 @@ describe("app rate limits", () => {
     const blocked = await consumeRateLimit(db, key, rule, t0 + 10_000);
     expect(blocked.allowed).toBe(false);
     expect(blocked.retryAfter).toBe(50);
-    // A different key has its own counter.
     expect((await consumeRateLimit(db, `${key}:other`, rule, t0 + 10_000)).allowed).toBe(true);
-    // After the window, the counter starts again.
     expect((await consumeRateLimit(db, key, rule, t0 + 61_000)).allowed).toBe(true);
   });
 

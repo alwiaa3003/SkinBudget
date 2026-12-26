@@ -1,12 +1,3 @@
-/**
- * Morning and evening grouping. This is ordering only, not usage instructions: the notes
- * always defer to each product's own directions.
- *
- * - Cleanser and moisturiser: morning and evening.
- * - Sunscreen: morning, last step.
- * - Treatment: evening, unless it's a vitamin C product without a retinoid, which goes in
- *   the morning (brands commonly position vitamin C for daytime).
- */
 import type { CategoryValue } from "@/lib/vocabulary";
 import type { RoutineSchedule, RoutineStep } from "@/lib/engine/types";
 

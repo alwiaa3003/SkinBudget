@@ -4,12 +4,6 @@ import type { CategoryValue } from "@/lib/vocabulary";
 import type { ProductImageView } from "@/server/catalogue-queries";
 import { ProductVisual } from "./product-visual";
 
-/**
- * A product's photo where one may be shown (see data/catalogue/README.md), otherwise the
- * neutral category illustration. The photo fills the container's fixed box with
- * object-contain, so its aspect ratio is kept and nothing shifts while it loads. Callers size
- * the box (aspect ratio, width) through className, exactly as they do for ProductVisual.
- */
 export function ProductImage({
   image,
   category,
@@ -22,7 +16,6 @@ export function ProductImage({
   category: CategoryValue;
   className?: string;
   size?: "sm" | "md" | "lg";
-  /** The rendered width at each breakpoint, so the browser downloads a suitable file. */
   sizes: string;
   preload?: boolean;
 }) {
@@ -41,7 +34,6 @@ export function ProductImage({
   );
 }
 
-/** The credit a photo's licence asks for: who took it, where it came from and its licence. */
 export function ProductImageCredit({ image, className }: { image: ProductImageView; className?: string }) {
   if (!image.credit) return null;
   return (

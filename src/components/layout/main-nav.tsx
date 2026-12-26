@@ -10,7 +10,6 @@ export function MainNav() {
   return <MainNavLinks pathname={pathname} />;
 }
 
-/** Rendered without an active state while the pathname is unknown (static fallback). */
 export function MainNavLinks({ pathname }: { pathname: string | null }) {
   return (
     <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">

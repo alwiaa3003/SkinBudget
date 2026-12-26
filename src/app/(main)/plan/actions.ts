@@ -28,12 +28,10 @@ async function run(name: string, adjust?: (current: PlanRequest) => PlanRequest)
   }
 }
 
-/** Builds (or rebuilds) the plan from the current profile, budget and products. */
 export async function regeneratePlanAction(): Promise<ActionResult<{ changed: boolean }>> {
   return run("regeneratePlanAction");
 }
 
-/** Swaps in a different product for one step and recalculates the rest. */
 export async function swapProductAction(input: unknown): Promise<ActionResult<{ changed: boolean }>> {
   const parsed = z.object({ category, productId }).safeParse(input);
   if (!parsed.success) return { ok: false, message: "That swap isn't valid." };
@@ -41,7 +39,6 @@ export async function swapProductAction(input: unknown): Promise<ActionResult<{ 
   return run("swapProductAction", (req) => ({ ...req, pins: { ...req.pins, [c]: id } }));
 }
 
-/** Goes back to our own pick for one step, or for every step. */
 export async function clearSwapAction(input: unknown): Promise<ActionResult<{ changed: boolean }>> {
   const parsed = z.object({ category: category.nullable() }).safeParse(input);
   if (!parsed.success) return { ok: false, message: "That request isn't valid." };
@@ -54,7 +51,6 @@ export async function clearSwapAction(input: unknown): Promise<ActionResult<{ ch
   });
 }
 
-/** Marks a step as "not now" (nothing is bought for it), or brings it back. */
 export async function setStepSkippedAction(input: unknown): Promise<ActionResult<{ changed: boolean }>> {
   const parsed = z.object({ category, skipped: z.boolean() }).safeParse(input);
   if (!parsed.success) return { ok: false, message: "That request isn't valid." };
@@ -65,7 +61,6 @@ export async function setStepSkippedAction(input: unknown): Promise<ActionResult
   }));
 }
 
-/** Saves a new budget and rebuilds the plan around it. */
 export async function updateBudgetAction(input: unknown): Promise<ActionResult<{ changed: boolean }>> {
   const parsed = budgetSchema.safeParse(input);
   if (!parsed.success) {

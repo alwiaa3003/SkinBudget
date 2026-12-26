@@ -8,7 +8,6 @@ import { readCatalogueFiles } from "@/server/catalogue-seed";
 const files = readCatalogueFiles();
 const result = validateCatalogue(files);
 
-/** Width and height from a WebP file header (lossy, lossless or extended). */
 function webpSize(buf: Buffer): { width: number; height: number } {
   if (buf.toString("ascii", 0, 4) !== "RIFF" || buf.toString("ascii", 8, 12) !== "WEBP") throw new Error("not a WebP file");
   const chunk = buf.toString("ascii", 12, 16);
@@ -38,8 +37,6 @@ describe("curated catalogue data (data/catalogue)", () => {
     for (const product of products.filter((p) => p.verificationStatus === "VERIFIED")) {
       expect(product.sourceUrl, product.slug).toMatch(/^https:\/\//);
       expect(product.verifiedAt, product.slug).toBeTruthy();
-      // A product whose brand publishes no price is marked as such and carries none; the engine
-      // never plans it. Every other verified product has a checked, sourced price.
       if (product.brandListsNoPrice) expect(product.prices, product.slug).toEqual([]);
       else expect(product.prices.some((price) => price.verifiedAt && price.sourceUrl), product.slug).toBe(true);
     }
@@ -98,7 +95,6 @@ describe("product photos", () => {
     for (const file of existsSync(dir) ? readdirSync(dir) : []) expect(recorded.has(file), file).toBe(true);
   });
 
-
   it("describes each photo by brand, product and pack size", () => {
     for (const p of pictured) {
       expect(p.image!.alt.startsWith(`${brands.get(p.brand)} `), p.slug).toBe(true);
@@ -150,7 +146,6 @@ describe("validateCatalogue catches bad data", () => {
     expect(messages(withProduct({ brandListsNoPrice: true }))).toContain("brandListsNoPrice is set but prices are recorded");
   });
 
-  // A made-up photo record (no file needed: these checks are about the record itself).
   const photo = (slug: string, overrides: Record<string, unknown> = {}) => ({
     file: `/images/products/${slug}.webp`,
     width: 600,

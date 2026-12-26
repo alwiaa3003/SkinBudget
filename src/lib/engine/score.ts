@@ -1,15 +1,3 @@
-/**
- * Scoring: a weighted sum of five components, each between 0 and 1.
- *
- *   score = Σ weight_k × component_k      (weights from EngineConfig, summing to 1)
- *
- * The score measures how well a product matches what the user told us. It is not a
- * clinical rating and says nothing about whether a product "works".
- *
- * Neutral values (0.5) are used where there's nothing to go on — e.g. the brand doesn't
- * say which skin types a product suits, or the user has no preferred ingredients — so
- * missing information neither rewards nor punishes a product.
- */
 import type { EngineConfig } from "@/lib/engine/config";
 import { familyEvidence, familyStatus } from "@/lib/engine/families";
 import { avoidedFamilies, skinRelation } from "@/lib/engine/filter";
@@ -30,7 +18,6 @@ import { getPriceFreshness } from "@/lib/pricing";
 export interface ScoreContext {
   profile: EngineProfile;
   budgetPaise: number;
-  /** Median paise per ml/g across priced products in the same category. */
   medianUnitPaise: number | null;
   config: EngineConfig;
   now: Date;
@@ -85,7 +72,6 @@ export function ingredientComponent(
     notes.push({ kind: "ingredient-no-preference" });
   } else {
     const matched = profile.preferredIngredients.filter((f) => present.has(f));
-    // Matching two preferred families is a full match: no product needs to contain all of them.
     preferenceValue = Math.min(1, matched.length / Math.min(profile.preferredIngredients.length, 2));
     notes.push(matched.length > 0 ? { kind: "ingredient-preferred", families: matched } : { kind: "ingredient-no-preferred-match" });
   }
@@ -114,7 +100,6 @@ export function affordabilityComponent(
   let unitValue = 0.5;
   const unit = unitPricePaise(price, product.sizeValue);
   if (ctx.medianUnitPaise && ctx.medianUnitPaise > 0) {
-    // At the median → 0.5; half the median or less → 1; 1.5× the median or more → 0.
     unitValue = clamp01(1.5 - unit / ctx.medianUnitPaise);
     notes.push({ kind: "unit-price", unitPaise: unit, medianUnitPaise: ctx.medianUnitPaise, unit: product.sizeUnit });
   }

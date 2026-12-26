@@ -1,9 +1,3 @@
-/**
- * Plan service: loads a user's answers, inventory and the catalogue, runs the engine and
- * saves the result. Every saved plan keeps a full snapshot (`Routine.result`) so it always
- * shows exactly what was recommended and why, plus relational rows (items and scored
- * recommendations) for querying and integrity.
- */
 import { createHash } from "node:crypto";
 import type { Prisma, RoutineItemStatus } from "@/generated/prisma/client";
 import type { Db } from "@/lib/db";
@@ -34,7 +28,6 @@ function statusFor(item: PurchaseItem): RoutineItemStatus {
   return item.fitsBudget ? "BUY_NOW" : "DEFERRED";
 }
 
-/** Whether a stored snapshot was produced by a compatible engine version. */
 function isCompatible(result: unknown): result is PlanResult {
   if (!result || typeof result !== "object") return false;
   const version = (result as { engineVersion?: unknown }).engineVersion;
@@ -51,7 +44,6 @@ export async function getLatestPlan(db: Db, userId: string): Promise<SavedPlan |
   return { id: routine.id, createdAt: routine.createdAt, result: routine.result };
 }
 
-/** The request (swaps and skipped steps) of the latest plan, carried into the next one. */
 async function latestRequest(db: Db, userId: string): Promise<PlanRequest> {
   const latest = await getLatestPlan(db, userId);
   return normaliseRequest(latest?.result.request);
@@ -59,9 +51,7 @@ async function latestRequest(db: Db, userId: string): Promise<PlanRequest> {
 
 export interface GenerateOptions {
   catalogue: EngineProduct[];
-  /** Replace the carried-forward request entirely. */
   request?: PlanRequest;
-  /** Or adjust it: change one pin or skip, keeping the rest. */
   adjust?: (current: PlanRequest) => PlanRequest;
   now?: Date;
 }
@@ -159,7 +149,6 @@ export async function generateAndSavePlan(db: Db, userId: string, options: Gener
   return { status: "saved", plan: { id: routine.id, createdAt: routine.createdAt, result } };
 }
 
-/** Plans saved for this user, newest first (summary only). */
 export async function listPlans(db: Db, userId: string, take = 10) {
   return db.routine.findMany({
     where: { userId },
@@ -169,12 +158,6 @@ export async function listPlans(db: Db, userId: string, take = 10) {
   });
 }
 
-/**
- * After a guest's data is merged into an account, rebuild the plan from what the account
- * now holds (its kept profile, merged products). When nothing changed — the usual case
- * on sign-up — the fingerprint matches and the guest's plan simply stays the latest.
- * Never throws: a plan can always be rebuilt later, but sign-in must not fail over it.
- */
 export async function refreshPlanAfterMerge(db: Db, accountId: string): Promise<GenerateOutcome | null> {
   try {
     return await generateAndSavePlan(db, accountId, { catalogue: await queryEngineCatalogue(db) });

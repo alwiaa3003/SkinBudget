@@ -1,7 +1,3 @@
-/**
- * Builders for recommendation-engine tests. Synthetic products are clearly fake (names
- * like "Test Cleanser A") and exist only to exercise the algorithm.
- */
 import type { CatalogueData } from "@/lib/catalogue/schema";
 import type {
   EngineBudget,
@@ -20,10 +16,8 @@ let counter = 0;
 
 export interface ProductSpec extends Partial<Omit<EngineProduct, "price">> {
   category: CategoryValue;
-  /** Price in rupees; null for no price at all. */
   rupees?: number | null;
   verifiedAt?: string | null;
-  /** Shorthand for key ingredients carrying these families. */
   families?: string[];
 }
 
@@ -90,7 +84,6 @@ export function input(overrides: Partial<EngineInput> & Pick<EngineInput, "catal
   };
 }
 
-/** A small catalogue with a few clearly-priced options per category. */
 export function basicCatalogue(): EngineProduct[] {
   return [
     product({ id: "cl-cheap", category: "CLEANSER", rupees: 250 }),
@@ -104,7 +97,6 @@ export function basicCatalogue(): EngineProduct[] {
   ];
 }
 
-/** Maps the curated catalogue JSON into engine products (as the server does from the DB). */
 export function engineProductsFromCatalogue(data: CatalogueData): EngineProduct[] {
   const ingredients = new Map(data.ingredients.map((i) => [i.slug, i]));
   const brands = new Map(data.brands.map((b) => [b.slug, b]));

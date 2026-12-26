@@ -1,12 +1,3 @@
-/**
- * Inventory assessment: is an owned product still usable, running low, or used up?
- *
- * - Used up: the user says 0% is left.
- * - Running low: 25% or less left, or an estimated 14 days or fewer left. An estimate
- *   based only on the purchase date can't prove a product is finished (people use things
- *   at different rates), so the most it can say is "running low — check how much is left".
- * - Usable: anything else, including when we have nothing to go on.
- */
 import type { EngineConfig } from "@/lib/engine/config";
 import { estimatePackDays } from "@/lib/engine/costs";
 import type { EngineInventoryItem, InventoryAssessment } from "@/lib/engine/types";

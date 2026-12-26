@@ -42,7 +42,6 @@ export const sampleOnboarding: OnboardingInput = {
   productPreferences: ["lightweight-texture"],
 };
 
-/** A few real catalogue products to attach to users. */
 export async function someProducts(db: Db, count = 3) {
   return db.product.findMany({ where: { createdById: null }, orderBy: { slug: "asc" }, take: count });
 }

@@ -1,13 +1,3 @@
-/**
- * Prioritisation: orders the purchase list so the most important things come first.
- *
- * 1. Buy first  — essential steps you don't have (selected within budget).
- * 2. Can wait   — replacements for products running low, then essential steps that don't
- *                 fit this month (soonest-needed first, then cheapest).
- * 3. Optional   — treatments: within budget first, then the ones to buy when budget allows.
- *
- * Within each band, the configured category order breaks ties, so results are stable.
- */
 import type { CategoryValue } from "@/lib/vocabulary";
 import type { PriorityLabel, PurchaseItem, PurchaseTier } from "@/lib/engine/types";
 
@@ -46,7 +36,6 @@ export function prioritise(
     return order(a.category) - order(b.category);
   });
 
-  // Buying in this order, which items take the running total past the base budget?
   let running = 0;
   return sorted.map((item, i) => {
     let usesFlex = false;

@@ -43,19 +43,15 @@ describe("engine invariants on the real catalogue", () => {
       const plan = generatePlan(input({ catalogue, profile: p, budget: { monthlyBudgetPaise: rupees * 100, mode, flexPercent } }));
       const label = `run ${run}: ${JSON.stringify({ p, rupees, mode, flexPercent })}`;
 
-      // Budget: strict never exceeded; flexible never past its ceiling.
       const limit = mode === "STRICT" ? rupees * 100 : Math.floor((rupees * (100 + flexPercent)) / 100) * 100;
       expect(plan.budget.upfrontPaise, label).toBeLessThanOrEqual(limit);
       const fitting = plan.purchases.filter((x) => x.fitsBudget);
       expect(fitting.reduce((s, x) => s + x.candidate.cost!.upfrontPaise, 0), label).toBe(plan.budget.upfrontPaise);
-      // Optional purchases always fit inside the base budget.
       if (fitting.some((x) => x.tier === "optional")) expect(plan.budget.upfrontPaise, label).toBeLessThanOrEqual(rupees * 100);
 
-      // One item per step.
       const categories = plan.purchases.map((x) => x.category);
       expect(new Set(categories).size, label).toBe(categories.length);
 
-      // Nothing recommended contains a family the user avoids.
       const recommended = [
         ...plan.purchases.map((x) => x.candidate.product.id),
         ...plan.categories.flatMap((c) => c.alternatives.map((a) => a.candidate.product.id)),
@@ -64,9 +60,7 @@ describe("engine invariants on the real catalogue", () => {
         for (const family of avoided) expect(familyStatus(byId.get(id)!, family), `${label} ${id} ${family}`).not.toBe("present");
       }
 
-      // Explanations exist for everything shown.
       for (const x of plan.purchases) expect(x.explanation.summary.length, label).toBeGreaterThan(0);
-      // Priorities are 1..n.
       expect(plan.purchases.map((x) => x.priority), label).toEqual(plan.purchases.map((_, i) => i + 1));
     }
   });
@@ -93,7 +87,6 @@ describe("the multi-brand catalogue", () => {
         shown.add(product.brandName);
       }
     }
-    // Some brands publish no prices, so their products can be browsed but never planned.
     const pricedBrands = new Set(catalogue.filter((p) => p.price?.verifiedAt).map((p) => p.brandName));
     expect(pricedBrands.size).toBeLessThan(new Set(catalogue.map((p) => p.brandName)).size);
     expect([...shown].sort()).toEqual([...pricedBrands].sort());
@@ -109,7 +102,6 @@ describe("the multi-brand catalogue", () => {
 
   it("excludes products whose published full list contains an avoided ingredient", () => {
     expect(catalogue.some((p) => p.ingredientListStatus === "FULL" && familyStatus(p, "fragrance") === "present")).toBe(true);
-    // The retinol serum lists sodium ascorbate, a vitamin C form.
     expect(familyStatus(byId.get("foxtale-retinol-0-15-night-serum-30ml")!, "vitamin-c")).toBe("present");
     for (const avoided of ["fragrance", "vitamin-c", "chemical-uv-filter"] as const) {
       for (const skinType of SKIN_TYPES) {
@@ -122,14 +114,11 @@ describe("the multi-brand catalogue", () => {
 
   it("reads the newer brands' full lists for avoided ingredients", () => {
     const status = (id: string, family: string) => familyStatus(byId.get(id)!, family);
-    // Homosalate, octocrylene, avobenzone and friends.
     expect(status("neutrogena-ultra-sheer-dry-touch-sunscreen-spf50-30g", "chemical-uv-filter")).toBe("present");
-    // 3-O-ethyl ascorbic acid is a vitamin C derivative.
     expect(status("cetaphil-bright-healthy-radiance-perfecting-serum-30ml", "vitamin-c")).toBe("present");
     expect(status("cetaphil-oily-skin-cleanser-118ml", "fragrance")).toBe("present");
     expect(status("cetaphil-gentle-skin-cleanser-118ml", "fragrance")).toBe("absent");
     expect(status("cerave-sa-smoothing-cleanser-236ml", "bha")).toBe("present");
-    // A key-only list says nothing about what else is in the bottle.
     expect(status("cerave-blemish-control-gel-40ml", "essential-oils")).toBe("unknown");
   });
 

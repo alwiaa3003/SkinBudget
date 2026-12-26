@@ -13,7 +13,6 @@ export interface ProductPriceView {
   sourceUrl: string | null;
 }
 
-/** A product photo with the credit and licence that must be shown with it. */
 export interface ProductImageView {
   url: string;
   width: number;
@@ -43,7 +42,6 @@ export interface ProductSummary {
   spf: number | null;
   paRating: string | null;
   verificationStatus: "VERIFIED" | "UNVERIFIED" | "USER_SUBMITTED";
-  /** Null when no photo can be shown; the UI then uses a neutral illustration. */
   image: ProductImageView | null;
 }
 
@@ -85,7 +83,6 @@ export function toImageView(p: {
   imageLicense: string | null;
   imageLicenseUrl: string | null;
 }): ProductImageView | null {
-  // Only local files are shown, and only with known dimensions (so the page reserves their space).
   if (!p.imageUrl || !p.imageUrl.startsWith("/images/products/") || !p.imageWidth || !p.imageHeight) return null;
   return {
     url: p.imageUrl,
@@ -100,7 +97,6 @@ export function toImageView(p: {
 }
 
 function toSummary(p: ProductWithSummary, now: Date): ProductSummary {
-  // Ingredients listed with a stated concentration first (they're the headline actives).
   const keyIngredients = p.ingredients
     .map((pi) => ({ name: pi.ingredient.name, concentration: pi.concentration }))
     .sort((a, b) => Number(b.concentration !== null) - Number(a.concentration !== null));
@@ -127,7 +123,6 @@ function toSummary(p: ProductWithSummary, now: Date): ProductSummary {
   };
 }
 
-/** Public catalogue rows: never user-submitted products. */
 const publicCatalogue = {
   createdById: null,
   verificationStatus: { in: ["VERIFIED", "UNVERIFIED"] },
@@ -157,11 +152,6 @@ function unitPrice(p: ProductSummary): number {
   return p.price ? p.price.pricePaise / p.sizeValue : Number.POSITIVE_INFINITY;
 }
 
-/**
- * Filters run in the database; price filtering and sorting run in memory because the
- * current price is derived from price history (latest verified observation), which isn't
- * a plain column. The catalogue is small (hundreds of rows), so this is cheap.
- */
 export async function queryCatalogue(db: Db, filters: CatalogueFilters, now: Date = new Date()): Promise<ProductSummary[]> {
   const rows = await db.product.findMany({
     where: buildCatalogueWhere(filters),
@@ -238,7 +228,6 @@ export async function queryProductBySlug(db: Db, slug: string, now: Date = new D
   };
 }
 
-/** Other sizes of the same product line (same brand, category and name). */
 export async function querySizeVariants(db: Db, product: Pick<ProductSummary, "id" | "name" | "category" | "brand">, now: Date = new Date()) {
   const rows = await db.product.findMany({
     where: { ...publicCatalogue, name: product.name, category: product.category, brand: { slug: product.brand.slug }, NOT: { id: product.id } },
@@ -252,9 +241,7 @@ export interface CatalogueStats {
   total: number;
   byCategory: Record<CategoryValue, number>;
   brands: number;
-  /** Products whose facts cite a source URL. */
   withSource: number;
-  /** Products with at least one price checked against a source; only these can be planned. */
   withVerifiedPrice: number;
   lastVerifiedAt: Date | null;
 }
@@ -285,7 +272,6 @@ export interface CatalogueBrand {
   productCount: number;
 }
 
-/** Brands with at least one public catalogue product, for the brand filter. */
 export async function queryCatalogueBrands(db: Db): Promise<CatalogueBrand[]> {
   const rows = await db.brand.findMany({
     where: { products: { some: publicCatalogue } },
@@ -295,7 +281,6 @@ export async function queryCatalogueBrands(db: Db): Promise<CatalogueBrand[]> {
   return rows.map((b) => ({ slug: b.slug, name: b.name, productCount: b._count.products }));
 }
 
-/** Photos of public products, by slug (for pages built from engine data, such as Compare and Plan). */
 export async function queryCatalogueImages(db: Db): Promise<Record<string, ProductImageView>> {
   const rows = await db.product.findMany({
     where: { ...publicCatalogue, imageUrl: { not: null } },
@@ -331,7 +316,6 @@ export interface PickerOptionRow {
   pricePaise: number | null;
 }
 
-/** A light list of every public product, for pickers (add to my products, compare). */
 export async function queryPickerOptions(db: Db): Promise<PickerOptionRow[]> {
   const rows = await db.product.findMany({
     where: publicCatalogue,

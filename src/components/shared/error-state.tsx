@@ -4,7 +4,6 @@ import Link from "next/link";
 import { RotateCcwIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-/** Fallback UI for route error boundaries. Shows a reference id, never the raw error message. */
 export function ErrorState({ error, retry }: { error: unknown; retry: () => void }) {
   const digest = error instanceof Error && "digest" in error && typeof error.digest === "string" ? error.digest : null;
 

@@ -10,7 +10,6 @@ import { Button } from "@/components/ui/button";
 
 type BudgetDraft = OnboardingDraft["budget"];
 
-/** Edits the monthly budget and rebuilds the plan. Reuses the onboarding budget step. */
 export function BudgetEditor({ initial }: { initial: BudgetDraft }) {
   const [budget, setBudget] = useState<BudgetDraft>(initial);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -50,7 +49,6 @@ export function BudgetEditor({ initial }: { initial: BudgetDraft }) {
   );
 }
 
-/** "Use this budget" for a milestone row. */
 export function UseBudgetButton({ rupees, mode, flexPercent }: { rupees: number; mode: "STRICT" | "FLEXIBLE"; flexPercent: number }) {
   const [pending, startTransition] = useTransition();
   return (

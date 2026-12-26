@@ -1,10 +1,6 @@
 import { flexibleCeiling } from "@/lib/budget-scale";
 import { formatINR } from "@/lib/format";
 
-/**
- * Visualises a monthly budget. For flexible budgets the allowed overspend is drawn as a
- * hatched extension, so it's always visibly separate from the budget itself.
- */
 export function BudgetIndicator({
   monthlyBudgetPaise,
   mode,

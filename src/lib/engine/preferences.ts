@@ -1,14 +1,8 @@
-/**
- * Product preferences ("fragrance-free", "matte finish", …) evaluated against catalogue
- * facts. Claim-based preferences are only "met" when the brand states the claim; texture
- * and finish preferences are "unknown" when the catalogue doesn't record the attribute.
- */
 import { familyStatus } from "@/lib/engine/families";
 import type { EngineProduct, PreferenceCheck, PreferenceVerdict } from "@/lib/engine/types";
 import { CATEGORIES, PRODUCT_PREFERENCE_KEYS, type CategoryValue, type ProductPreference } from "@/lib/vocabulary";
 
 interface PreferenceRule {
-  /** Categories the preference is about. */
   categories: readonly CategoryValue[];
   evaluate(product: EngineProduct): PreferenceVerdict;
 }
@@ -50,7 +44,6 @@ function isPreference(value: string): value is ProductPreference {
   return (PRODUCT_PREFERENCE_KEYS as string[]).includes(value);
 }
 
-/** Preferences that apply to this product's category, with a verdict for each. */
 export function checkPreferences(product: EngineProduct, preferences: readonly string[]): PreferenceCheck[] {
   const checks: PreferenceCheck[] = [];
   for (const preference of preferences) {

@@ -40,7 +40,7 @@ describe("costs", () => {
 });
 
 describe("inventory assessment", () => {
-  const cleanser = product({ category: "CLEANSER", sizeValue: 150 }); // ~100 days
+  const cleanser = product({ category: "CLEANSER", sizeValue: 150 });
 
   it("treats 0% left as used up", () => {
     expect(assessInventoryItem(owned(cleanser, { percentRemaining: 0 }), NOW, config).state).toBe("used-up");

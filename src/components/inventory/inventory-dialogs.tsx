@@ -47,8 +47,6 @@ const estimate = (category: CategoryValue, sizeValue: number) =>
 
 const dialogClass = "max-h-[calc(100dvh-2rem)] gap-5 overflow-y-auto rounded-3xl p-6 sm:max-w-xl sm:p-7";
 
-// ─── Add ─────────────────────────────────────────────────────
-
 function CatalogueTab({ options, ownedIds, initialCategory, today, onDone }: {
   options: PickerOption[];
   ownedIds: string[];
@@ -342,8 +340,6 @@ export function AddProductDialog({
   );
 }
 
-// ─── Edit and remove ─────────────────────────────────────────
-
 export function EditUsageDialog({
   item,
   today,
@@ -446,7 +442,6 @@ export function RemoveItemButton({ id, name }: { id: string; name: string }) {
   );
 }
 
-/** One-tap "I own this" for product pages. */
 export function OwnThisButton({ productId, productName, owned }: { productId: string; productName: string; owned: boolean }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();

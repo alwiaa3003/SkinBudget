@@ -1,7 +1,3 @@
-/**
- * Compile-time guard: fails `npm run typecheck` if the shared vocabulary and the Prisma
- * enums ever drift apart. Contains no runtime code.
- */
 import type { Concern, ProductCategory, SkinType } from "@/generated/prisma/enums";
 import type { CategoryValue, ConcernValue, SkinTypeValue } from "@/lib/vocabulary";
 

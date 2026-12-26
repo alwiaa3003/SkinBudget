@@ -1,20 +1,6 @@
-/**
- * Ingredient-family detection. A product's families come from two places:
- * 1. the families tagged on its recorded ingredients (key ingredients, or all of them), and
- * 2. for products with a complete published ingredient list, simple INCI-name patterns.
- *
- * Absence is only ever "confirmed" when the full list is known, or when the brand states
- * the product is fragrance-free (for the fragrance family). Otherwise it stays unknown:
- * an incomplete list is never treated as proof that something isn't there.
- */
 import type { EngineProduct } from "@/lib/engine/types";
 import type { IngredientFamily } from "@/lib/vocabulary";
 
-/**
- * Conservative INCI patterns. They deliberately skip ambiguous names: "alcohol" alone
- * (fatty alcohols such as cetyl alcohol aren't drying), citric acid (usually a pH
- * adjuster), and ethylhexyl salicylate (a UV filter, not a BHA).
- */
 export const INCI_PATTERNS: Partial<Record<IngredientFamily, RegExp>> = {
   fragrance: /\b(parfum|fragrance|aroma)\b/i,
   "essential-oils":
@@ -43,9 +29,7 @@ export const INCI_PATTERNS: Partial<Record<IngredientFamily, RegExp>> = {
 };
 
 export interface FamilyEvidence {
-  /** Families confirmed present, with the ingredient that shows it. */
   present: Map<string, string>;
-  /** True when the product's complete ingredient list is known. */
   complete: boolean;
 }
 
@@ -84,7 +68,6 @@ export function familyStatus(product: EngineProduct, family: string): FamilyStat
   return "unknown";
 }
 
-/** Strong actives in a leave-on product. Rinse-off cleansers never count. */
 export function leaveOnStrongActives(product: EngineProduct, strongFamilies: readonly string[]): string[] {
   if (product.category === "CLEANSER") return [];
   const { present } = familyEvidence(product);

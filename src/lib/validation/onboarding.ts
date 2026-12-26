@@ -62,7 +62,6 @@ export const onboardingSchema = z
 
 export type OnboardingInput = z.infer<typeof onboardingSchema>;
 
-/** Turns zod issues into { "budget.monthlyBudgetRupees": "message" } for form display. */
 export function fieldErrors(error: z.ZodError): Record<string, string> {
   const out: Record<string, string> = {};
   for (const issue of error.issues) {

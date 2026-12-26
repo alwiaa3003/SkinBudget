@@ -59,8 +59,6 @@ function SubHeading({ id, children, hint }: { id?: string; children: ReactNode; 
   );
 }
 
-// ─── Step 1: budget ──────────────────────────────────────────
-
 export function BudgetStep({ draft, update, errors }: StepProps) {
   const amountId = useId();
   const errorId = useId();
@@ -191,8 +189,6 @@ export function BudgetStep({ draft, update, errors }: StepProps) {
   );
 }
 
-// ─── Step 2: skin type ───────────────────────────────────────
-
 export function SkinTypeStep({ draft, update, errors }: StepProps) {
   return (
     <div>
@@ -213,8 +209,6 @@ export function SkinTypeStep({ draft, update, errors }: StepProps) {
     </div>
   );
 }
-
-// ─── Step 3: concerns ────────────────────────────────────────
 
 export function ConcernsStep({ draft, update, errors }: StepProps) {
   const atLimit = draft.concerns.length >= MAX_CONCERNS;
@@ -246,8 +240,6 @@ export function ConcernsStep({ draft, update, errors }: StepProps) {
     </div>
   );
 }
-
-// ─── Step 4: sensitivities and exclusions ────────────────────
 
 function FamilyChips({
   label,
@@ -319,8 +311,6 @@ export function SensitivitiesStep({ draft, update }: StepProps) {
   );
 }
 
-// ─── Step 5: preferences ─────────────────────────────────────
-
 export function PreferencesStep({ draft, update, errors }: StepProps) {
   const avoided = [...draft.sensitivities, ...draft.excludedIngredients];
   return (
@@ -373,8 +363,6 @@ export function PreferencesStep({ draft, update, errors }: StepProps) {
     </div>
   );
 }
-
-// ─── Step 6: review ──────────────────────────────────────────
 
 function familyLabels(values: string[]) {
   return values.map((v) => INGREDIENT_FAMILIES[v as IngredientFamily]?.label ?? v).join(", ");

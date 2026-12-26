@@ -8,7 +8,6 @@ import { mergeGuestData } from "@/server/guest-merge";
 import { refreshPlanAfterMerge } from "@/server/plan";
 import { isRateLimitEnabled } from "@/server/rate-limit";
 
-/** Google sign-in is offered only when both credentials are configured. */
 export const isGoogleEnabled = Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
 
 export const auth = betterAuth({
@@ -32,12 +31,9 @@ export const auth = betterAuth({
     deleteUser: { enabled: true },
   },
   session: {
-    // Refresh the session expiry at most once a day while the user is active.
     expiresIn: 60 * 60 * 24 * 30,
     updateAge: 60 * 60 * 24,
   },
-  // Stored in the database so limits hold across serverless instances. On in production
-  // (or when RATE_LIMIT_ENABLED=true); counted per client IP.
   rateLimit: {
     enabled: isRateLimitEnabled(),
     storage: "database",
@@ -63,7 +59,6 @@ export const auth = betterAuth({
         await refreshPlanAfterMerge(db, newUser.user.id);
       },
     }),
-    // Must be last: lets server actions set auth cookies.
     nextCookies(),
   ],
 });

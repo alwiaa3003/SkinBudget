@@ -34,7 +34,6 @@ describe("generatePlan — required scenarios", () => {
     expect(plan.budget.upfrontPaise).toBeLessThanOrEqual(50_000);
     expect(plan.budget.overspendPaise).toBe(0);
     expect(bought(plan).reduce((s, p) => s + p.candidate.cost!.upfrontPaise, 0)).toBe(plan.budget.upfrontPaise);
-    // ₹250 cleanser + ₹230 moisturiser is the only way to cover two steps.
     expect(boughtCategories(plan)).toEqual(["CLEANSER", "MOISTURISER"]);
     expect(plan.budget.remainingPaise).toBe(50_000 - 48_000);
   });
@@ -47,7 +46,7 @@ describe("generatePlan — required scenarios", () => {
     expect(sunscreen.explanation.reasons.join(" ")).toContain("most affordable suitable sunscreen costs ₹450");
     expect(sunscreen.shortfallPaise).toBeGreaterThan(0);
     expect(plan.budget.limitation).toContain("covers 2 of the 3 essential steps");
-    expect(plan.budget.limitation).toContain("₹930"); // 250 + 230 + 450
+    expect(plan.budget.limitation).toContain("₹930");
   });
 
   it("4. excluded ingredient: never recommended, not even as an alternative", () => {
@@ -92,7 +91,6 @@ describe("generatePlan — required scenarios", () => {
     expect(item.explanation.cautions.join(" ")).toMatch(/last checked on 1 Jun 2026, so it may have changed/);
     expect(flagged.warnings).toContainEqual({ kind: "outdated-prices", count: 1 });
 
-    // With an equal fresh alternative, the fresh price wins.
     expect(purchaseFor(generatePlan(input({ catalogue })), "CLEANSER")!.candidate.product.id).toBe("cl-new");
 
     const excluded = generatePlan(input({ catalogue: [catalogue[0]!] }), { outdatedPricePolicy: "exclude" });
@@ -141,7 +139,7 @@ describe("generatePlan — required scenarios", () => {
   });
 
   it("10. monthly cost differs from upfront cost", () => {
-    const catalogue = [product({ id: "cl", category: "CLEANSER", rupees: 450, sizeValue: 150 })]; // ~100 days
+    const catalogue = [product({ id: "cl", category: "CLEANSER", rupees: 450, sizeValue: 150 })];
     const plan = generatePlan(input({ catalogue }));
     const cost = purchaseFor(plan, "CLEANSER")!.candidate.cost!;
     expect(cost.upfrontPaise).toBe(45_000);
@@ -153,7 +151,6 @@ describe("generatePlan — required scenarios", () => {
 
   it("11. flexible budget: may stretch to cover an essential, discloses it, never past the limit", () => {
     const catalogue = basicCatalogue();
-    // ₹900 can't buy all three essentials (₹930), but +10% (₹990) can.
     const plan = generatePlan(input({ catalogue, budget: flexible(900, 10), profile: profile({ concerns: ["PIGMENTATION"] }) }));
     expect(boughtCategories(plan)).toEqual(["CLEANSER", "MOISTURISER", "SUNSCREEN"]);
     expect(plan.optimiser.usedFlex).toBe(true);
@@ -162,8 +159,6 @@ describe("generatePlan — required scenarios", () => {
     expect(plan.budget.overspendPaise).toBe(plan.budget.upfrontPaise - 90_000);
     expect(plan.warnings).toContainEqual({ kind: "flex-used", overspendPaise: plan.budget.overspendPaise });
     expect(plan.budget.limitation).toContain("flexible allowance");
-    // Optional extras never use the allowance, and the reason given says so truthfully:
-    // measured against the ₹900 budget (already exceeded), not the ₹990 limit.
     expect(bought(plan).some((p) => p.tier === "optional")).toBe(false);
     const extra = plan.purchases.find((p) => p.tier === "optional")!;
     expect(extra.fitsBudget).toBe(false);
@@ -171,7 +166,6 @@ describe("generatePlan — required scenarios", () => {
     expect(extra.explanation.reasons.join(" ")).not.toMatch(/strong actives/);
     expect(plan.purchases.some((p) => p.usesFlex)).toBe(true);
 
-    // When the base budget already covers everything essential, the allowance isn't touched.
     const roomy = generatePlan(input({ catalogue, budget: flexible(1_000, 20) }));
     expect(roomy.optimiser.usedFlex).toBe(false);
     expect(roomy.budget.upfrontPaise).toBeLessThanOrEqual(100_000);
@@ -179,7 +173,7 @@ describe("generatePlan — required scenarios", () => {
 
   it("12. duplicates prevented: one product per step, nothing bought twice or re-bought", () => {
     const catalogue = basicCatalogue();
-    const mine = owned(catalogue[0]!); // owns cl-cheap
+    const mine = owned(catalogue[0]!);
     const plan = generatePlan(input({ catalogue, inventory: [mine], budget: strict(5_000), profile: profile({ concerns: ["PIGMENTATION"] }) }));
     const categories = plan.purchases.map((p) => p.category);
     expect(new Set(categories).size).toBe(categories.length);
@@ -220,9 +214,7 @@ describe("generatePlan — routine behaviour", () => {
     const replacement = purchaseFor(plan, "CLEANSER")!;
     expect(replacement).toMatchObject({ tier: "replacement", label: "can-wait", replaces: { inventoryId: low.id } });
     expect(replacement.explanation.reasons.join(" ")).toContain("is running low");
-    // The routine still uses what you own today.
     expect(plan.schedule.AM[0]).toMatchObject({ source: "owned", inventoryId: low.id });
-    // Essentials you don't have come before replacements.
     expect(plan.purchases[0]!.tier).toBe("essential");
   });
 
@@ -248,7 +240,7 @@ describe("generatePlan — routine behaviour", () => {
     const ownedTreatment = owned(product({ category: "TREATMENT", families: ["retinoid"] }));
     const plan = generatePlan(input({ catalogue, inventory: [ownedTreatment], profile: profile({ concerns: ["ACNE"] }), budget: strict(2_000) }));
     const actives = bought(plan).filter((p) => p.candidate.strongActives.length > 0);
-    expect(actives).toHaveLength(1); // owned retinoid + one more = limit of 2
+    expect(actives).toHaveLength(1);
     const sensitive = generatePlan(input({ catalogue, inventory: [ownedTreatment], profile: profile({ skinType: "SENSITIVE", concerns: ["ACNE"] }), budget: strict(2_000) }));
     expect(bought(sensitive).filter((p) => p.candidate.strongActives.length > 0)).toHaveLength(0);
   });
@@ -259,9 +251,7 @@ describe("generatePlan — routine behaviour", () => {
     expect(purchaseFor(pinned, "SUNSCREEN")).toMatchObject({ pinned: true, fitsBudget: true });
     expect(purchaseFor(pinned, "SUNSCREEN")!.candidate.product.id).toBe("su-mid");
     expect(pinned.budget.upfrontPaise).toBeLessThanOrEqual(120_000);
-    // The pricier sunscreen forces the cheaper cleanser and moisturiser.
     expect(purchaseFor(pinned, "CLEANSER")!.candidate.product.id).toBe("cl-cheap");
-    // Alternatives still list the other sunscreens.
     expect(pinned.categories.find((c) => c.category === "SUNSCREEN")!.alternatives.map((a) => a.candidate.product.id)).toContain("su-cheap");
   });
 
@@ -298,7 +288,6 @@ describe("generatePlan — routine behaviour", () => {
       product({ id: "dear-ff", category: "CLEANSER", rupees: 900, claims: ["fragrance-free"] }),
     ];
     const plan = generatePlan(input({ catalogue, budget: strict(500), profile: profile({ productPreferences: ["fragrance-free"] }) }));
-    // The only fragrance-free option doesn't fit, so it waits — the cheaper one isn't swapped in.
     expect(bought(plan)).toEqual([]);
     expect(purchaseFor(plan, "CLEANSER")!.candidate.product.id).toBe("dear-ff");
   });

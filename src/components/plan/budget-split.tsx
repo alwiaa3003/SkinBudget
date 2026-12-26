@@ -2,12 +2,6 @@ import { cn } from "cn";
 import { formatINR } from "@/lib/format";
 import type { BudgetSummary, PurchaseItem } from "@/lib/engine/types";
 
-/**
- * How this month's budget splits between essentials, optional extras and what's left:
- * a thin segmented bar with the figures listed beside it (the list doubles as the
- * table view, so nothing depends on colour or hover). When a flexible allowance is used,
- * the bar's scale extends to the spend and a dashed marker shows where the budget ends.
- */
 export function BudgetSplit({
   budget,
   purchases,

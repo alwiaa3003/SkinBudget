@@ -112,7 +112,6 @@ async function InventoryContent({ searchParams }: { searchParams: Promise<Record
   ]);
   const today = todayInIndia();
   const ownedIds = entries.map((e) => e.productId);
-  // Only one instance may open from the URL: two open modal dialogs hide each other from assistive tech.
   const dialog = (label?: string, variant?: "default" | "outline" | "secondary", openFromUrl = false) => (
     <AddProductDialog
       options={options}

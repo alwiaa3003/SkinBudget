@@ -1,10 +1,6 @@
 import { cn } from "cn";
 import type { CategoryValue } from "@/lib/vocabulary";
 
-/**
- * Neutral, consistent placeholder artwork for products. SkinBudget doesn't show product
- * photography it can't verify, so every product gets a simple category silhouette instead.
- */
 const tint: Record<CategoryValue, string> = {
   CLEANSER: "bg-sage-wash",
   MOISTURISER: "bg-terracotta-soft/70",

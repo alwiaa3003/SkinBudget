@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { CATEGORIES } from "@/lib/vocabulary";
 
-/** "YYYY-MM-DD", not in the future (India time) and not absurdly old. */
 const purchaseDate = z.iso
   .date({ error: "Enter a valid date" })
   .refine((value) => value >= "2000-01-01", { message: "That date looks too far back" })

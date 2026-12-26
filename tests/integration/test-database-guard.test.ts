@@ -9,7 +9,6 @@ describe("test database guard", () => {
   });
 
   it("detects two different URLs that reach the same database", async () => {
-    // Same server, different database name in the URL: some servers ignore the name.
     const alias = new URL(testUrl);
     alias.pathname = "/some_other_name";
     await expect(assertIsolatedFromAppDatabase(testUrl, alias.toString())).rejects.toThrow(/reach the same database/);

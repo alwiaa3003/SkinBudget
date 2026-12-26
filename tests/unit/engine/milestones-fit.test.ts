@@ -11,7 +11,6 @@ import { basicCatalogue, engineProductsFromCatalogue, input, NOW, owned, product
 
 const realCatalogue = engineProductsFromCatalogue(validateCatalogue(readCatalogueFiles()).data!);
 
-/** The exact answer, by running the engine at every candidate. */
 function scan(base: EngineInput, candidates: readonly number[], test: (plan: ReturnType<typeof generatePlan>) => boolean) {
   for (const rupees of candidates) {
     const plan = generatePlan({ ...base, budget: { ...base.budget, monthlyBudgetPaise: rupees * 100 } });
@@ -39,7 +38,6 @@ describe("budget milestones", () => {
     expect(everything.budgetPaise).toBeGreaterThan(essentials.budgetPaise);
     expect(coversEssentials(essentials.plan)).toBe(true);
     expect(coversEverything(everything.plan)).toBe(true);
-    // Cheapest essentials here: 250 + 230 + 450 = ₹930, so the first ₹50 step that fits is ₹950.
     expect(essentials.budgetPaise).toBe(95_000);
   });
 
@@ -61,7 +59,6 @@ describe("budget milestones", () => {
       const exactEverything = scan(base, BUDGET_SCALE, coversEverything);
       if (essentials) expect(essentials.budgetPaise).toBe(exactEssentials);
       if (everything) expect(everything.budgetPaise).toBe(exactEverything);
-      // A single milestone means one budget covers everything.
       if (essentials && !everything) expect(exactEverything).toBe(exactEssentials);
       if (!essentials && everything) expect(everything.budgetPaise).toBe(exactEssentials);
     }

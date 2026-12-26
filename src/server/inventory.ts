@@ -1,7 +1,3 @@
-/**
- * Inventory ("my products"). Every query is scoped to the owner's user id, so one user can
- * never read or change another's items, whatever ids are sent.
- */
 import { randomUUID } from "node:crypto";
 import type { Db } from "@/lib/db";
 import { DEFAULT_ENGINE_CONFIG } from "@/lib/engine/config";
@@ -13,7 +9,6 @@ import type { CustomProductInput, UsageFields } from "@/lib/validation/inventory
 import type { CategoryValue } from "@/lib/vocabulary";
 import { engineProductInclude, toEngineProduct } from "@/server/engine-data";
 
-/** Internal brand that user-added products hang off, so they never create public brands. */
 export const USER_ADDED_BRAND = { slug: "user-added", name: "Added by you" } as const;
 
 export interface InventoryEntry {
@@ -89,7 +84,6 @@ function usageData(input: Partial<UsageFields>) {
 
 export type AddResult = { status: "added"; id: string } | { status: "already-owned"; id: string } | { status: "not-found" };
 
-/** Adds a public catalogue product. Adding something you already own keeps the existing entry. */
 export async function addCatalogueProduct(
   db: Db,
   userId: string,
@@ -109,7 +103,6 @@ export async function addCatalogueProduct(
   return { status: "added", id: created.id };
 }
 
-/** Adds a product that isn't in the catalogue. It stays private to this user. */
 export async function addCustomProduct(db: Db, userId: string, input: CustomProductInput): Promise<{ id: string }> {
   return db.$transaction(async (tx) => {
     const brand = await tx.brand.upsert({
@@ -149,7 +142,6 @@ export async function updateInventoryItem(db: Db, userId: string, id: string, in
   return result.count === 1;
 }
 
-/** Removes an item. A product the user added themselves is deleted with it. */
 export async function removeInventoryItem(db: Db, userId: string, id: string): Promise<boolean> {
   return db.$transaction(async (tx) => {
     const item = await tx.userProduct.findFirst({
@@ -165,7 +157,6 @@ export async function removeInventoryItem(db: Db, userId: string, id: string): P
   });
 }
 
-/** Ids of public products the user owns, for "In your products" badges. */
 export async function ownedProductIds(db: Db, userId: string): Promise<Set<string>> {
   const rows = await db.userProduct.findMany({ where: { userId }, select: { productId: true } });
   return new Set(rows.map((r) => r.productId));

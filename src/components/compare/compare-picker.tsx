@@ -19,7 +19,6 @@ export interface CompareOption {
   pricePaise: number | null;
 }
 
-/** Search the catalogue and add a product to the comparison (kept in the URL). */
 export function ComparePicker({ options, ids }: { options: CompareOption[]; ids: string[] }) {
   const router = useRouter();
   const inputId = useId();
@@ -30,7 +29,6 @@ export function ComparePicker({ options, ids }: { options: CompareOption[]; ids:
   const matches = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) {
-      // Suggest same-category products first when nothing is typed.
       return category ? options.filter((o) => o.category === category && !ids.includes(o.id)).slice(0, 6) : [];
     }
     return options.filter((o) => !ids.includes(o.id) && `${o.brandName} ${o.name}`.toLowerCase().includes(q)).slice(0, 8);

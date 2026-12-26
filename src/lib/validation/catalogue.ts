@@ -23,7 +23,6 @@ export const CATALOGUE_SORT_LABELS: Record<CatalogueSort, string> = {
 export interface CatalogueFilters {
   q: string;
   category: CategoryValue | null;
-  /** Brand slug, e.g. "cerave". */
   brand: string | null;
   skinType: ProductSkinType | null;
   concern: ConcernValue | null;
@@ -45,7 +44,6 @@ export const DEFAULT_CATALOGUE_FILTERS: CatalogueFilters = {
 
 type RawParams = Record<string, string | string[] | undefined>;
 
-/** URL slugs use lower-case kebab-case ("dark-spots"); enums use UPPER_SNAKE ("DARK_SPOTS"). */
 const toSlug = (value: string) => value.toLowerCase().replaceAll("_", "-");
 
 function single(params: RawParams, key: string): string | undefined {
@@ -62,10 +60,6 @@ const maxPriceSchema = z.coerce.number().int().min(50).max(100_000);
 const querySchema = z.string().trim().max(80);
 const brandSchema = z.string().trim().toLowerCase().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(60);
 
-/**
- * Parses URL search params into filters. Invalid values are ignored rather than erroring,
- * because URLs are user-editable and a bad value should just fall back to "no filter".
- */
 export function parseCatalogueSearchParams(params: RawParams): CatalogueFilters {
   const q = querySchema.safeParse(single(params, "q") ?? "");
   const max = maxPriceSchema.safeParse(single(params, "max"));
@@ -86,7 +80,6 @@ export function parseCatalogueSearchParams(params: RawParams): CatalogueFilters 
   };
 }
 
-/** Builds the URL query string for a set of filters (inverse of parseCatalogueSearchParams). */
 export function catalogueFiltersToQuery(filters: Partial<CatalogueFilters>): string {
   const params = new URLSearchParams();
   if (filters.q) params.set("q", filters.q);

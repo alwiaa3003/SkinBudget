@@ -31,8 +31,6 @@ test.describe("on a phone", () => {
     await sheet.getByRole("button", { name: /^Show \d+ products?$/ }).click();
     const cards = page.getByRole("article");
     await expect(cards).toHaveCount(11);
-    // On a phone the picture is a fixed-width strip as tall as its card, photo or not, so a
-    // photo loading later can never move the text.
     const boxes = await cards.evaluateAll((els) =>
       els.map((el) => {
         const picture = el.firstElementChild!.getBoundingClientRect();
@@ -64,7 +62,6 @@ test.describe("on a phone", () => {
       expect(overflow, path).toBeLessThanOrEqual(0);
     }
 
-    // The mobile menu reaches the planning pages.
     await page.goto("/plan");
     await page.getByRole("button", { name: "Open menu" }).click();
     await page.getByRole("dialog").getByRole("link", { name: "Budget", exact: true }).click();

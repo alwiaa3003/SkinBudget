@@ -1,13 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const heading = (page: Page, name: string | RegExp) => page.getByRole("heading", { level: 1, name });
-/** Next keeps recently visited routes mounted but hidden, so match only what's on screen. */
 const visible = <T extends ReturnType<Page["locator"]>>(locator: T) => locator.filter({ visible: true });
 const toast = (page: Page, text: string | RegExp) => page.locator("[data-sonner-toast]").filter({ hasText: text });
 
 async function onboardOilyGuest(page: Page) {
   await page.goto("/onboarding");
-  // ₹800: below the cheapest full set of essentials for this profile, but enough once a cleanser is owned.
   await page.getByLabel("Or type an amount").fill("800");
   await page.getByRole("radio", { name: /^Strict/ }).click();
   await page.getByRole("button", { name: "Continue" }).click();
@@ -21,7 +19,6 @@ async function onboardOilyGuest(page: Page) {
   await expect(heading(page, "Your routine and shopping list")).toBeVisible();
 }
 
-/** The accessible name carries the category as screen-reader text, e.g. "I already have one : cleanser". */
 const ownLink = (page: Page, category: string) => page.getByRole("link", { name: new RegExp(`^I already have one\\s*:\\s*${category}$`) });
 const card = (page: Page, category: string) => visible(page.locator("article")).filter({ has: ownLink(page, category) });
 
@@ -30,13 +27,11 @@ test("a guest builds a plan, adds what they own, swaps, skips, changes the budge
   await onboardOilyGuest(page);
   await expect(toast(page, "Here's your plan")).toBeVisible();
 
-  // ₹800 doesn't cover all three essentials from this catalogue, and the plan says so.
   const covered = visible(page.getByText(/^\d of 3$/));
   await expect(covered).toHaveText("2 of 3");
   await expect(visible(page.getByText(/Covering all of them would need at least/))).toBeVisible();
   await expect(visible(page.getByText("Not medical advice", { exact: false })).first()).toBeVisible();
 
-  // ── "I already have one" → add an owned cleanser from the catalogue ──────
   await visible(ownLink(page, "cleanser")).click();
   await expect(page).toHaveURL(/\/inventory\?add=CLEANSER$/);
   const dialog = page.getByRole("dialog", { name: "Add a product you own" });
@@ -52,14 +47,12 @@ test("a guest builds a plan, adds what they own, swaps, skips, changes the budge
   await expect(visible(page.getByRole("heading", { name: "Cleansers" }))).toBeVisible();
   await expect(visible(page.getByText(ownedName, { exact: true }))).toBeVisible();
 
-  // The plan now uses it instead of buying a cleanser.
   await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "My plan" }).click();
   await expect(heading(page, "Your routine and shopping list")).toBeVisible();
   await expect(covered).toHaveText("3 of 3");
   await expect(card(page, "cleanser")).toHaveCount(0);
   await expect(visible(page.getByText(ownedName, { exact: true })).first()).toBeVisible();
 
-  // ── Swap a suggestion for an alternative, then go back ───────────────────
   const moisturiser = card(page, "moisturiser");
   const original = (await moisturiser.locator("h3").innerText()).trim();
   await moisturiser.locator("summary").filter({ hasText: /alternative/ }).click();
@@ -71,7 +64,6 @@ test("a guest builds a plan, adds what they own, swaps, skips, changes the budge
   await expect(moisturiser.locator("h3")).toHaveText(original);
   await expect(moisturiser.getByText("Your choice")).toHaveCount(0);
 
-  // ── Skip the optional treatment, then bring it back ──────────────────────
   await card(page, "treatment").getByRole("button", { name: /^Not now\s*:\s*skip the treatment$/ }).click();
   await expect(toast(page, "We won't suggest buying a treatment for now.")).toBeVisible();
   await expect(card(page, "treatment")).toHaveCount(0);
@@ -80,7 +72,6 @@ test("a guest builds a plan, adds what they own, swaps, skips, changes the budge
   await leftOut.getByRole("button", { name: "Suggest a treatment again" }).click();
   await expect(card(page, "treatment")).toHaveCount(1);
 
-  // ── Change the budget in the planner ─────────────────────────────────────
   await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Budget" }).click();
   await expect(heading(page, "What your budget covers")).toBeVisible();
   await expect(visible(page.getByRole("table")).first()).toBeVisible();
@@ -89,7 +80,6 @@ test("a guest builds a plan, adds what they own, swaps, skips, changes the budge
   await expect(toast(page, "Budget saved. Your plan has been recalculated.")).toBeVisible();
   await expect(visible(page.getByText(/of ₹2,000 planned/))).toBeVisible();
 
-  // ── Compare alternatives side by side ────────────────────────────────────
   await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "My plan" }).click();
   await expect(visible(page.getByText(/within ₹2,000 a month/))).toBeVisible();
   const sunscreen = card(page, "sunscreen");
@@ -103,12 +93,10 @@ test("a guest builds a plan, adds what they own, swaps, skips, changes the budge
   await expect(table.getByRole("rowheader", { name: "Fit with your profile" })).toBeVisible();
   await expect(table.getByText("In your plan")).toBeVisible();
 
-  // Remove a column.
   const before = await table.getByRole("columnheader").count();
   await table.getByRole("link", { name: /^Remove/ }).last().click();
   await expect(table.getByRole("columnheader")).toHaveCount(before - 1);
 
-  // ── A product page shows the personal panel ──────────────────────────────
   await table.getByRole("columnheader").first().getByRole("link").first().click();
   await expect(visible(page.getByRole("heading", { name: "How it fits your profile" }))).toBeVisible();
   await expect(visible(page.getByRole("link", { name: "Compare", exact: true }))).toBeVisible();

@@ -3,7 +3,6 @@ import { XIcon } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 
-/** A focused layout for the guided flow: no main navigation, just a way out. */
 export default function OnboardingLayout({ children }: LayoutProps<"/onboarding">) {
   return (
     <>

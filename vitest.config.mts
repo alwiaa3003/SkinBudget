@@ -28,10 +28,7 @@ export default defineConfig({
           include: ["tests/integration/**/*.test.ts"],
           environment: "node",
           globalSetup: ["tests/integration/global-setup.ts"],
-          // Point the app's shared client (src/lib/db.ts) at the test database too.
-          // global-setup refuses to run unless this is a dedicated test database.
           env: { DATABASE_URL: process.env.TEST_DATABASE_URL ?? "" },
-          // Files share one database, so run them one at a time.
           fileParallelism: false,
           testTimeout: 30_000,
           hookTimeout: 120_000,

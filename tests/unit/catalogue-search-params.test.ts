@@ -40,7 +40,7 @@ describe("parseCatalogueSearchParams", () => {
       parseCatalogueSearchParams({
         category: "shampoo",
         brand: "../derma co",
-        skin: "unsure", // valid for profiles, but not a product filter
+        skin: "unsure",
         concern: "wrinkles",
         max: "cheap",
         claims: "miracle,fragrance-free",

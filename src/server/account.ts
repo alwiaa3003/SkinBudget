@@ -4,7 +4,6 @@ export const EXPORT_FORMAT_VERSION = 1;
 
 export interface AccountOverview {
   createdAt: Date;
-  /** Sign-in methods linked to the account, e.g. "credential" (email + password) or "google". */
   providers: string[];
   hasPassword: boolean;
   counts: { profile: boolean; budget: boolean; inventory: number; submittedProducts: number; routines: number };
@@ -37,11 +36,6 @@ export async function getAccountOverview(db: Db, userId: string): Promise<Accoun
   };
 }
 
-/**
- * Everything SkinBudget stores about one person, in a portable JSON shape.
- * Deliberately excludes secrets and internals: password hashes, OAuth tokens,
- * session tokens, IP addresses and user agents are never exported.
- */
 export async function exportUserData(db: Db, userId: string, now = new Date()) {
   const user = await db.user.findUnique({
     where: { id: userId },

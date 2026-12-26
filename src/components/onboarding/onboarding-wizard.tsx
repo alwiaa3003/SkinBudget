@@ -49,7 +49,6 @@ const STEP_COPY = [
 
 const LAST_STEP = ONBOARDING_STEPS.length - 1;
 
-/** Fields that belong to each step, so a server-side error can send the user back to it. */
 const STEP_FOR_ERROR: [RegExp, number][] = [
   [/^budget/, 0],
   [/^skinType/, 1],
@@ -70,7 +69,6 @@ export function OnboardingWizard({
   initial,
   isGuest,
 }: {
-  /** Existing answers when editing a saved profile. */
   initial: OnboardingInput | null;
   isGuest: boolean;
 }) {
@@ -85,12 +83,10 @@ export function OnboardingWizard({
   const headingRef = useRef<HTMLHeadingElement>(null);
   const hasNavigated = useRef(false);
 
-  // Keep a draft of new profiles in this tab, so a refresh doesn't lose answers.
   useEffect(() => {
     if (!isEditing) storeDraft(draft, step);
   }, [draft, step, isEditing]);
 
-  // Move focus to the new step's heading so keyboard and screen-reader users land in context.
   useEffect(() => {
     if (!hasNavigated.current) return;
     headingRef.current?.focus();

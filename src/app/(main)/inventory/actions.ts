@@ -13,7 +13,6 @@ import { type ActionResult, checkRateLimit, failure, regeneratePlan } from "@/se
 import { addCatalogueProduct, addCustomProduct, removeInventoryItem, updateInventoryItem } from "@/server/inventory";
 import { getOrCreateViewerId, getViewer } from "@/server/session";
 
-/** After any inventory change, keep the saved plan in step (only if there's a profile). */
 async function afterChange(userId: string) {
   await regeneratePlan(userId);
   refresh();

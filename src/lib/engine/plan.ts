@@ -1,7 +1,3 @@
-/**
- * The recommendation pipeline: inventory → needs → filtering → scoring → optimisation →
- * prioritisation → explanations. `generatePlan` is a pure function of its input.
- */
 import { flexibleCeiling } from "@/lib/budget-scale";
 import { resolveConfig, type EngineConfig } from "@/lib/engine/config";
 import { costSnapshot } from "@/lib/engine/costs";
@@ -98,7 +94,6 @@ interface Group {
   category: CategoryValue;
   tier: PurchaseTier;
   options: ScoredProduct[];
-  /** For replacements: the owned item being replaced. */
   replaces: OwnedEval | null;
 }
 
@@ -113,7 +108,6 @@ export function generatePlan(input: EngineInput, overrides: Partial<EngineConfig
       : budgetPaise;
   const warnings: PlanWarning[] = [];
 
-  // Median unit price per category, from every priced public product.
   const medianUnit = {} as Record<CategoryValue, number | null>;
   for (const category of CATEGORIES) {
     medianUnit[category] = categoryMedianUnitPaise(category, input.catalogue);
@@ -138,7 +132,6 @@ export function generatePlan(input: EngineInput, overrides: Partial<EngineConfig
     };
   };
 
-  // ── 1. Inventory ──────────────────────────────────────────
   const ownedByCategory = new Map<CategoryValue, OwnedEval[]>();
   for (const item of input.inventory) {
     const evaluation: OwnedEval = {
@@ -188,13 +181,11 @@ export function generatePlan(input: EngineInput, overrides: Partial<EngineConfig
   }
   if (ownedConflicts > 0) warnings.push({ kind: "owned-conflict", count: ownedConflicts });
 
-  // Strong actives already in the routine from owned products.
   const fixedActives = [...routineOwned.values()].filter((o) => o.scored.strongActives.length > 0).length;
   const activeLimit = profile.skinType === "SENSITIVE" ? config.maxLeaveOnActivesSensitive : config.maxLeaveOnActives;
   const remainingActives = Math.max(0, activeLimit - fixedActives);
   if (fixedActives > activeLimit) warnings.push({ kind: "actives-limit", limit: activeLimit, fromOwned: fixedActives });
 
-  // ── 2. Needs ──────────────────────────────────────────────
   const outcomes = new Map<CategoryValue, CategoryOutcome>();
   const groupTier = new Map<CategoryValue, PurchaseTier>();
   for (const category of config.categoryOrder) {
@@ -217,7 +208,6 @@ export function generatePlan(input: EngineInput, overrides: Partial<EngineConfig
     groupTier.set(category, core ? "essential" : "optional");
   }
 
-  // ── 3. Filtering and scoring ─────────────────────────────
   const groups: Group[] = [];
   const categoryStats = new Map<CategoryValue, { considered: number; excluded: number; reasons: Map<ExclusionReason["kind"], number>; notes: string[] }>();
   let outdatedCount = 0;
@@ -238,7 +228,6 @@ export function generatePlan(input: EngineInput, overrides: Partial<EngineConfig
         continue;
       }
       const replaces = tier === "replacement" ? routineOwned.get(category) : undefined;
-      // A replacement for something you own keeps your own estimate of how long a pack lasts.
       const packDays = replaces && replaces.item.product.id === product.id ? replaces.item.estimatedUsageDays : null;
       eligible.push(score(product, packDays));
     }
@@ -266,7 +255,6 @@ export function generatePlan(input: EngineInput, overrides: Partial<EngineConfig
       else warnings.push({ kind: "pin-ignored", category, productId: pin });
     }
 
-    // Optional items with zero value can't improve a plan; leave them out of the search.
     if (tier === "optional") options = options.filter((o) => Math.round(o.score.total * config.optionalValueFactor * SCORE_SCALE) > 0);
 
     categoryStats.set(category, {
@@ -290,7 +278,6 @@ export function generatePlan(input: EngineInput, overrides: Partial<EngineConfig
     groups.push({ category, tier, options, replaces: tier === "replacement" ? routineOwned.get(category)! : null });
   }
 
-  // ── 4. Optimisation ──────────────────────────────────────
   const toOptimiseGroup = (group: Group): OptimiseGroup => {
     const ownedActive = group.replaces && group.replaces.scored.strongActives.length > 0 ? 1 : 0;
     return {
@@ -300,8 +287,6 @@ export function generatePlan(input: EngineInput, overrides: Partial<EngineConfig
         return {
           key: o.product.id,
           costPaise: o.cost!.upfrontPaise,
-          // A replacement takes the place of the owned product, so it only adds an active
-          // if the owned one didn't already have one.
           actives: Math.max(0, (o.strongActives.length > 0 ? 1 : 0) - ownedActive),
           value: [group.tier === "essential" ? 1 : 0, group.tier === "replacement" ? 1 : 0, scoreValue],
         };
@@ -320,8 +305,6 @@ export function generatePlan(input: EngineInput, overrides: Partial<EngineConfig
   let usedFlex = false;
 
   if (ceilingPaise > budgetPaise) {
-    // The flexible allowance may only be used to cover more essential steps or
-    // replacements — never for a slightly better score or for optional extras.
     const needed = groups.map((g, i) => ({ g, i })).filter(({ g }) => g.tier !== "optional");
     const flex = optimise({
       groups: needed.map(({ g }) => toOptimiseGroup(g)),
@@ -351,7 +334,6 @@ export function generatePlan(input: EngineInput, overrides: Partial<EngineConfig
     return n + Math.max(0, (c.strongActives.length > 0 ? 1 : 0) - ownedActive);
   }, 0);
 
-  // ── 5. Purchases, deferrals and explanations ──────────────
   const unranked: UnrankedPurchase[] = [];
   for (const group of groups) {
     const pick = chosen.get(group.category);
@@ -373,7 +355,6 @@ export function generatePlan(input: EngineInput, overrides: Partial<EngineConfig
         if (pick.product.id === group.replaces.item.product.id) reasons.push("It's the same product you're using now.");
       }
       if (top.score.total > pick.score.total && !pinned) {
-        // Say why the closest match lost: it's always the budget or the active limit.
         const swapTotal = upfrontPaise - pick.cost!.upfrontPaise + top.cost!.upfrontPaise;
         const activeOf = (o: ScoredProduct) => (o.strongActives.length > 0 ? 1 : 0);
         if (swapTotal > effectiveCap) {
@@ -399,9 +380,7 @@ export function generatePlan(input: EngineInput, overrides: Partial<EngineConfig
       continue;
     }
 
-    // Not selected: recommend the best option for later and say exactly why it waits.
     const best = group.options[0]!;
-    // Optional extras never use the flexible allowance, so they're measured against the budget itself.
     const flexApplies = usedFlex && group.tier !== "optional";
     const cap = flexApplies ? ceilingPaise : budgetPaise;
     const left = Math.max(0, cap - upfrontPaise);
@@ -461,7 +440,6 @@ export function generatePlan(input: EngineInput, overrides: Partial<EngineConfig
     }
   }
 
-  // ── 6. Owned routine items ───────────────────────────────
   const owned: OwnedRoutineItem[] = config.categoryOrder.flatMap((category) => {
     const o = routineOwned.get(category);
     if (!o) return [];
@@ -487,12 +465,10 @@ export function generatePlan(input: EngineInput, overrides: Partial<EngineConfig
     ];
   });
 
-  // ── 7. Alternatives and category reports ─────────────────
   const categories: CategoryReport[] = config.categoryOrder.map((category) => {
     const stats = categoryStats.get(category);
     const group = groups.find((g) => g.category === category);
     const current = chosen.get(category);
-    // The product shown for this step: the pick, or the one we suggest buying later.
     const shown = current ?? purchases.find((p) => p.category === category)?.candidate;
     const alternatives: Alternative[] = [];
     if (group) {
@@ -537,7 +513,6 @@ export function generatePlan(input: EngineInput, overrides: Partial<EngineConfig
     };
   });
 
-  // When a pin narrows a group to one option, alternatives still list the other matches.
   function allOptionsFor(category: CategoryValue): ScoredProduct[] {
     const tier = groupTier.get(category);
     const eligible = input.catalogue
@@ -548,7 +523,6 @@ export function generatePlan(input: EngineInput, overrides: Partial<EngineConfig
       .sort((a, b) => b.score.total - a.score.total || a.cost!.upfrontPaise - b.cost!.upfrontPaise || a.product.slug.localeCompare(b.product.slug));
   }
 
-  // ── 8. Schedule ──────────────────────────────────────────
   const familiesOf = (id: string): string[] => {
     const product = input.catalogue.find((p) => p.id === id) ?? input.inventory.find((i) => i.product.id === id)?.product;
     return product ? [...familyEvidence(product).present.keys()] : [];
@@ -573,7 +547,6 @@ export function generatePlan(input: EngineInput, overrides: Partial<EngineConfig
   }
   const schedule = buildSchedule(scheduleInputs, chosenActives);
 
-  // ── 9. Budget summary ────────────────────────────────────
   const optionalPaise = purchases.filter((p) => p.fitsBudget && p.tier === "optional").reduce((s, p) => s + p.candidate.cost!.upfrontPaise, 0);
   let monthlyRoutinePaise = 0;
   let unpricedItems = 0;

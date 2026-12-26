@@ -3,7 +3,6 @@ import { db } from "@/lib/db";
 import { exportUserData } from "@/server/account";
 import { APP_RATE_RULES, consumeRateLimit, isRateLimitEnabled, RATE_LIMIT_MESSAGE } from "@/server/rate-limit";
 
-/** GET /api/account/export: downloads everything we store about the signed-in person (or guest). */
 export async function GET(request: Request) {
   const session = await auth.api.getSession({ headers: request.headers });
   if (!session) {
@@ -33,7 +32,6 @@ export async function GET(request: Request) {
       },
     });
   } catch (error) {
-    // Log the error type only: never the payload, which contains personal data.
     console.error("Data export failed:", error instanceof Error ? error.name : "unknown error");
     return Response.json({ error: "We couldn't prepare your download. Please try again." }, { status: 500, headers: { "Cache-Control": "no-store" } });
   }

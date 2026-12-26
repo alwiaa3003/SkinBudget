@@ -1,7 +1,6 @@
 import { budgetSchema, type OnboardingInput } from "@/lib/validation/onboarding";
 import { BUDGET_LIMITS, type ConcernValue, type SkinTypeValue } from "@/lib/vocabulary";
 
-/** Onboarding answers while they're being filled in (some may still be missing). */
 export interface OnboardingDraft {
   budget: { monthlyBudgetRupees: number | null; mode: "STRICT" | "FLEXIBLE"; flexPercent: number };
   skinType: SkinTypeValue | null;
@@ -35,7 +34,6 @@ export function draftFromInput(input: OnboardingInput): OnboardingDraft {
   return { ...input, budget: { ...input.budget } };
 }
 
-/** Per-step checks, so people can't continue past an incomplete step. */
 export function validateStep(step: number, draft: OnboardingDraft): Record<string, string> {
   if (step === 0) {
     const result = budgetSchema.safeParse({
@@ -74,7 +72,6 @@ export function storeDraft(draft: OnboardingDraft, step: number) {
   try {
     window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ draft, step }));
   } catch {
-    // Storage can be unavailable (private mode, quota). The wizard still works without it.
   }
 }
 
@@ -82,6 +79,5 @@ export function clearStoredDraft() {
   try {
     window.sessionStorage.removeItem(STORAGE_KEY);
   } catch {
-    // ignore
   }
 }

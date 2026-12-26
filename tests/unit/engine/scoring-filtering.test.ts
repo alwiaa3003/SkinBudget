@@ -45,13 +45,11 @@ describe("ingredient families", () => {
     });
     expect(familyStatus(full, "fragrance")).toBe("present");
     expect(familyStatus(full, "hyaluronic-acid")).toBe("present");
-    // Cetyl alcohol isn't a drying alcohol, and ethylhexyl salicylate isn't a BHA.
     expect(familyStatus(full, "drying-alcohol")).toBe("absent");
     expect(familyStatus(full, "bha")).toBe("absent");
   });
 
   it("recognises vitamin C salts in a full list, and doesn't read the antioxidant BHA as salicylic acid", () => {
-    // From a real published list: sodium ascorbate is a vitamin C form; "BHA" here is butylated hydroxyanisole.
     const full = product({
       category: "TREATMENT",
       ingredientListStatus: "FULL",

@@ -8,10 +8,6 @@ const rows = [
   { label: "Treatment", status: "Optional, when budget allows", amount: "—", tone: "optional" as const },
 ];
 
-/**
- * Illustrative hero artwork: neutral product silhouettes and an example plan card.
- * It's labelled as illustrative, names no products and uses round example prices.
- */
 export function HeroVisual() {
   return (
     <div className="relative mx-auto w-full max-w-md lg:max-w-none">
@@ -21,7 +17,6 @@ export function HeroVisual() {
         <ProductVisual category="MOISTURISER" className="rounded-[1.5rem]" />
       </div>
 
-      {/* The card sits over the bottom-left tile so the other two silhouettes stay visible. */}
       <div className="relative -mt-24 mr-10 ml-4 rounded-3xl border border-line bg-surface p-5 shadow-lift sm:absolute sm:-bottom-10 sm:-left-10 sm:m-0 sm:w-80">
         <div className="flex items-baseline justify-between">
           <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">Illustrative example</p>

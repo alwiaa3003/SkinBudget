@@ -1,10 +1,3 @@
-/**
- * Budget milestones: the smallest monthly budget (from a list of candidate amounts) at
- * which the plan covers every essential step, and every step including optional ones.
- *
- * Each probe re-runs the full engine, so the answer reflects the real plan (preferences,
- * actives limit and all) rather than a price sum. See findBudgetMilestones for the search.
- */
 import type { EngineConfig } from "@/lib/engine/config";
 import { generatePlan } from "@/lib/engine/plan";
 import type { EngineInput, PlanResult } from "@/lib/engine/types";
@@ -29,7 +22,6 @@ function runAt(input: EngineInput, rupees: number, overrides: Partial<EngineConf
   return generatePlan({ ...input, budget: { ...input.budget, monthlyBudgetPaise: rupees * 100 } }, overrides);
 }
 
-/** Smallest candidate passing a test that is monotone in the budget. O(log n) engine runs. */
 function binarySearch(
   input: EngineInput,
   candidatesRupees: readonly number[],
@@ -54,7 +46,6 @@ function binarySearch(
   return best;
 }
 
-/** Smallest candidate at or after `from` passing any test. Stops at the first hit. */
 function linearSearch(
   input: EngineInput,
   candidatesRupees: readonly number[],
@@ -69,15 +60,6 @@ function linearSearch(
   return null;
 }
 
-/**
- * "Every essential step" is monotone: essential coverage is the optimiser's first
- * objective and a larger budget only adds feasible choices, so binary search is exact.
- *
- * "Everything" is not: optional items enter through the score term, so at a higher
- * budget the optimiser may prefer better-fitting essentials over an extra. It is found
- * by scanning upward from the essentials milestone (below it, essentials aren't covered,
- * so neither is everything), stopping at the first budget that covers it all.
- */
 export function findBudgetMilestones(
   input: EngineInput,
   candidatesRupees: readonly number[],
@@ -94,7 +76,6 @@ export function findBudgetMilestones(
   if (everything && everything.budgetPaise !== essentials.budgetPaise) {
     milestones.push({ key: "everything", budgetPaise: everything.budgetPaise, plan: everything.plan });
   } else if (everything && essentials.plan.purchases.some((p) => p.tier !== "essential")) {
-    // One budget covers it all: report it once, as the fuller milestone.
     milestones[0] = { ...milestones[0]!, key: "everything" };
   }
   return milestones;

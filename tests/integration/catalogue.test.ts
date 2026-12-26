@@ -99,7 +99,6 @@ describe("catalogue seed", () => {
       expect((await queryCatalogueImages(db))[slug]).toEqual(expected);
       expect((await queryCatalogue(db, filters({ q: "Sali-Cinamide" }))).find((p) => p.slug === slug)?.image).toEqual(expected);
 
-      // A remote URL, or a photo without its size, is never served.
       await db.product.update({ where: { slug }, data: { imageUrl: "https://elsewhere.example/photo.webp" } });
       expect((await queryProductBySlug(db, slug))?.image).toBeNull();
       await db.product.update({ where: { slug }, data: { imageUrl: photo.imageUrl, imageWidth: null } });
@@ -175,7 +174,6 @@ describe("queryCatalogue", () => {
   });
 
   it("sorts by price and by price per ml or g", async () => {
-    // Products without a price sort last either way, so they never pose as the cheapest.
     const pricedLast = (list: { price: unknown }[]) => {
       const firstUnpriced = list.findIndex((p) => p.price === null);
       return firstUnpriced === -1 || list.slice(firstUnpriced).every((p) => p.price === null);

@@ -22,13 +22,11 @@ test.describe("catalogue", () => {
     await expect(cards).toHaveCount(sunscreens);
     for (const text of await cards.allInnerTexts()) expect(text).toMatch(/SPF/);
 
-    // Search narrows results further and is reflected in the URL.
     await page.getByRole("searchbox").fill("aqua");
     await expect(page).toHaveURL(/q=aqua/);
     await expect(count).toHaveText(/^\d+ products? for “aqua”$/);
     await expect(cards.first()).toContainText(/aqua/i);
 
-    // Open the first result.
     const firstName = (await cards.first().getByRole("link").textContent())!.trim();
     await cards.first().getByRole("link").click();
     await expect(page.getByRole("heading", { level: 1, name: firstName })).toBeVisible();
@@ -37,23 +35,19 @@ test.describe("catalogue", () => {
   });
 
   test("lists every brand and labels full and key-only ingredient lists honestly", async ({ page }) => {
-    // A newer brand is searchable.
     await page.goto("/explore?q=foxtale");
     await expect(page.locator("#results-heading")).toHaveText(/^\d+ products? for “foxtale”$/);
     await expect(page.getByRole("article").first()).toContainText("Foxtale");
 
-    // A product with a published full list shows it, cites its page, and carries no "unknown" warning.
     await page.goto("/explore/foxtale-niacinamide-12-clarifying-serum-30ml");
     await expect(page.getByRole("heading", { level: 1, name: "12% Niacinamide Clarifying Serum" })).toBeVisible();
     await expect(page.getByRole("link", { name: /View source/ })).toHaveAttribute("href", "https://foxtale.in/products/niacinamide-clarifying-serum");
     await expect(page.getByText("Full ingredient list", { exact: true })).toBeVisible();
     await expect(page.getByText(/full ingredient list wasn.t published/)).toHaveCount(0);
 
-    // A key-only product says the rest of its ingredients are unknown.
     await page.goto("/explore/dermaco-sali-cinamide-face-wash-80ml");
     await expect(page.getByText(/full ingredient list wasn.t published on the source we checked/)).toBeVisible();
 
-    // Comparing them labels each list.
     await page.goto("/compare");
     const picker = page.getByLabel("Add a product to compare");
     await picker.fill("Niacinamide Clarifying");
@@ -76,7 +70,6 @@ test.describe("catalogue", () => {
     const cards = page.getByRole("article");
     await expect(page.locator("#results-heading")).toHaveText("12 products");
     await expect(cards).toHaveCount(12);
-    // The brand shows as an uppercase eyebrow, and innerText reflects that.
     for (const text of await cards.allInnerTexts()) expect(text).toMatch(/cerave/i);
 
     await filters.getByRole("button", { name: "Cleansers" }).click();
@@ -84,7 +77,6 @@ test.describe("catalogue", () => {
     await expect(page).toHaveURL(/brand=cerave/);
     await expect(cards).toHaveCount(5);
 
-    // Choosing All clears the brand but keeps the category.
     await brands.getByRole("button", { name: "All" }).click();
     await expect(page).not.toHaveURL(/brand=/);
     await expect(page).toHaveURL(/category=cleanser/);
@@ -92,8 +84,6 @@ test.describe("catalogue", () => {
   });
 
   test("shows the neutral illustration, never a broken image, and says when a price is missing", async ({ page }) => {
-    // No catalogue product has a licensed photo yet (see data/catalogue/README.md), so every card
-    // and page shows the category illustration in the same box a photo would use.
     await page.goto("/explore?brand=cerave&category=cleanser");
     const cards = page.getByRole("article");
     await expect(cards).toHaveCount(5);
@@ -110,7 +100,6 @@ test.describe("catalogue", () => {
     await expect(page.getByRole("link", { name: /View source/ })).toHaveCount(0);
     await expect(page.getByRole("link", { name: /View product page/ })).toHaveAttribute("href", "https://www.neutrogena.in/face/moisturizers/hydro-boost-hyaluronic-acid-water-gel");
 
-    // A priced product from a newer brand still cites its price source.
     await page.goto("/explore/simple-refreshing-facial-wash-150ml");
     await expect(page.getByRole("link", { name: /View source/ })).toHaveAttribute("href", /^https:\/\/www\.simpleskincare\.in\//);
     await expect(page.getByText(/Price checked on the brand.s website on/)).toBeVisible();

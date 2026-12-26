@@ -8,7 +8,6 @@ import type { ProductSummary } from "@/server/catalogue-queries";
 import { PriceTag } from "./price-tag";
 import { ProductImage } from "./product-image";
 
-/** Up to three short facts worth scanning on a card: SPF, then brand-stated claims. */
 function highlights(product: ProductSummary): string[] {
   const out: string[] = [];
   if (product.spf) out.push(`SPF ${product.spf}${product.paRating ? ` ${product.paRating}` : ""}`);
@@ -70,7 +69,6 @@ export function ProductCard({ product }: { product: ProductSummary }) {
           </span>
         </div>
       </div>
-      {/* Visible focus ring for the stretched link. */}
       <span className="pointer-events-none absolute inset-0 rounded-3xl ring-sage-strong group-has-[a:focus-visible]:ring-2" />
     </article>
   );

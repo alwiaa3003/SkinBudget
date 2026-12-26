@@ -2,23 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/*
- * SkinBudget design tokens.
- *
- * Brand palette (from the design brief):
- *   background #FAF8F4 · surface #FFFFFF · ink #292720 · ink-secondary #77746D
- *   sage #82917A · terracotta #C78C70 · line #EAE6DE
- *
- * Accessibility adjustments (WCAG 2.2 AA, measured):
- *   - Secondary text uses #6E6B64 (5.0:1 on background). #77746D measures 4.4:1, just
- *     under the 4.5:1 minimum, so it's kept only for non-essential decoration.
- *   - Sage and terracotta are too light for text or for white-on-colour buttons
- *     (3.3:1 and 2.7:1), so each has a deeper "strong" shade for text and fills,
- *     and a "soft" tint for selected/hover backgrounds. They are the same hues, not new colours.
- */
-
 :root {
-  /* Brand palette */
   --sb-canvas: #faf8f4;
   --sb-surface: #ffffff;
   --sb-ink: #292720;
@@ -40,19 +24,10 @@
   --sb-danger: #a8402e;
   --sb-danger-soft: #f8e9e5;
 
-  /*
-   * Data-visualisation colours. The brand sage and terracotta are too muted (OKLCH chroma
-   * < 0.10) to separate reliably for colour-blind readers, so charts use deeper steps of
-   * the same two hues. Validated with the dataviz palette checker (light surface and
-   * canvas): lightness band, chroma floor, CVD separation (worst adjacent ΔE 13.5),
-   * normal-vision floor (27.6). Terracotta sits under 3:1 contrast, so every chart that
-   * uses it also prints its values as text.
-   */
   --sb-viz-essential: #237a43;
   --sb-viz-optional: #e08f5c;
   --sb-viz-track: #f3f0ea;
 
-  /* shadcn semantic tokens, mapped onto the palette */
   --background: var(--sb-canvas);
   --foreground: var(--sb-ink);
   --card: var(--sb-surface);
@@ -109,7 +84,6 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
 
-  /* Brand utilities: bg-sage, text-terracotta-strong, border-line … */
   --color-canvas: var(--sb-canvas);
   --color-surface: var(--sb-surface);
   --color-ink: var(--sb-ink);
@@ -183,11 +157,9 @@
 }
 
 @layer components {
-  /* Page-level layout container: consistent margins across every page. */
   .page-container {
     @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
-  /* Small uppercase label above headings. */
   .eyebrow {
     @apply text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase;
   }

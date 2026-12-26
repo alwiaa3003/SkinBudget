@@ -180,8 +180,6 @@ function FilterPanel({
 
 function SearchBox({ value, onSearch }: { value: string; onSearch: (q: string) => void }) {
   const [text, setText] = useState(value);
-  // The last query this box sent. Lets us tell our own URL updates apart from external
-  // ones (e.g. "Clear all"), so we never overwrite what the user is still typing.
   const [submitted, setSubmitted] = useState(value);
   const [seenValue, setSeenValue] = useState(value);
   if (value !== seenValue) {
@@ -197,7 +195,6 @@ function SearchBox({ value, onSearch }: { value: string; onSearch: (q: string) =
     onSearchRef.current = onSearch;
   });
 
-  // Debounce typing so we don't navigate on every keystroke.
   useEffect(() => {
     const query = text.trim();
     if (query === submitted) return;
@@ -244,7 +241,6 @@ export function CatalogueShell({
   children,
 }: {
   filters: CatalogueFilters;
-  /** Brands with products in the catalogue, for the brand filter. */
   brands: CatalogueBrand[];
   resultCount: number;
   children: ReactNode;

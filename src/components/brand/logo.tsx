@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { cn } from "cn";
 
-/** The SkinBudget mark: a simple droplet resting in a coin-like circle. */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" aria-hidden="true" className={cn("size-7", className)}>

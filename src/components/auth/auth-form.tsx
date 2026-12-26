@@ -23,7 +23,6 @@ function GoogleIcon() {
   );
 }
 
-/** Better Auth error codes → friendly copy. Anything unknown falls back to a generic message. */
 function friendlyError(code: string | undefined, mode: Mode): string {
   switch (code) {
     case "INVALID_EMAIL_OR_PASSWORD":
@@ -60,8 +59,6 @@ export function AuthForm({
   const [googlePending, setGooglePending] = useState(false);
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
-    // A plain submit handler rather than a form action: React resets a form after every
-    // action, which would wipe the email field when a password is wrong.
     event.preventDefault();
     const form = event.currentTarget;
     const formData = new FormData(form);
@@ -84,7 +81,6 @@ export function AuthForm({
         setError(friendlyError(authError.code, mode));
         return;
       }
-      // Clear the fields: Next keeps this page mounted in the background after navigating away.
       form.reset();
       toast.success(mode === "sign-in" ? "Welcome back" : "Account created. Your profile is saved.");
       router.push(redirectTo);

@@ -5,7 +5,6 @@ import { NotFoundContent } from "@/components/shared/not-found-content";
 
 export const metadata: Metadata = { title: "Page not found" };
 
-/** Unmatched URLs. This sits above the (main) layout, so it renders the header and footer itself. */
 export default function NotFound() {
   return (
     <div className="flex min-h-dvh flex-col">

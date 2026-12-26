@@ -1,16 +1,7 @@
-/**
- * App-level rate limiting for Server Actions and route handlers, stored in the same
- * `rate_limit` table Better Auth uses (keys here always start with "app:", so the two
- * never collide). A fixed window per key, decided in one atomic SQL statement so
- * concurrent requests can't all slip through on a stale read.
- *
- * Better Auth limits its own HTTP endpoints (sign-in, sign-up, delete…); see lib/auth.ts.
- */
 import { randomUUID } from "node:crypto";
 import type { Db } from "@/lib/db";
 
 export interface RateRule {
-  /** Window length in seconds. Keep at or below one hour (Better Auth prunes older rows). */
   window: number;
   max: number;
 }
@@ -28,11 +19,9 @@ export type RateRuleName = keyof typeof APP_RATE_RULES;
 
 export interface RateDecision {
   allowed: boolean;
-  /** Seconds until the window resets, when blocked. */
   retryAfter: number | null;
 }
 
-/** Whether limits are enforced: on in production unless explicitly turned off. */
 export function isRateLimitEnabled(env: Record<string, string | undefined> = process.env): boolean {
   if (env.RATE_LIMIT_ENABLED === "true") return true;
   if (env.RATE_LIMIT_ENABLED === "false") return false;
@@ -55,7 +44,6 @@ export async function consumeRateLimit(db: Db, key: string, rule: RateRule, now 
   return { allowed: false, retryAfter: Math.max(1, Math.ceil((resetAt - now) / 1000)) };
 }
 
-/** The client IP from proxy headers (Vercel sets x-real-ip and x-forwarded-for). */
 export function clientIp(headers: Headers): string {
   const real = headers.get("x-real-ip")?.trim();
   if (real) return real;

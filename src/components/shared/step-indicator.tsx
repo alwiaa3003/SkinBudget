@@ -1,6 +1,5 @@
 import { cn } from "cn";
 
-/** "Step 2 of 6 · Skin type" with a segmented progress bar. */
 export function StepIndicator({ steps, current }: { steps: readonly string[]; current: number }) {
   return (
     <div>

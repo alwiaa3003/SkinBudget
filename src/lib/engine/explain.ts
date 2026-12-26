@@ -1,9 +1,3 @@
-/**
- * Explanations: turns the structured notes produced by scoring, filtering and selection
- * into short sentences. Nothing here invents a reason — every sentence maps to a fact the
- * engine actually used. Wording avoids medical claims: products "target" concerns
- * "according to the brand"; they never "treat" anything.
- */
 import { formatINR } from "@/lib/format";
 import type {
   CategoryValue,
@@ -43,7 +37,6 @@ function unitText(paise: number, unit: "ML" | "G"): string {
   return `₹${(paise / 100).toFixed(2)} per ${unit === "ML" ? "ml" : "g"}`;
 }
 
-/** Families that can be confirmed absent only by a full list are described plainly. */
 function familiesText(families: readonly string[]): string {
   return listFormat(families.map((f) => familyLabel(f).toLowerCase()));
 }
@@ -52,7 +45,6 @@ function capitalise(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-/** Sentences for the notes behind a score. */
 export function describeNotes(notes: readonly ScoreNote[], category: CategoryValue): { reasons: string[]; cautions: string[] } {
   const reasons: string[] = [];
   const cautions: string[] = [];
@@ -116,7 +108,6 @@ export function describeNotes(notes: readonly ScoreNote[], category: CategoryVal
   return { reasons, cautions };
 }
 
-/** A short headline built from the strongest real reasons. */
 export function summarise(scored: ScoredProduct, fallback: string): string {
   const parts: string[] = [];
   for (const note of scored.score.components.skin.notes) {

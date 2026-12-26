@@ -5,7 +5,6 @@ import { type CatalogueData, validateCatalogue } from "@/lib/catalogue/schema";
 
 const CATALOGUE_DIR = path.join(process.cwd(), "data", "catalogue");
 
-/** Calendar dates in the catalogue are Indian dates; store them as IST midnight. */
 export function catalogueDate(isoDate: string): Date {
   return new Date(`${isoDate}T00:00:00.000+05:30`);
 }
@@ -35,11 +34,6 @@ export interface SeedSummary {
   pricesAdded: number;
 }
 
-/**
- * Upserts the curated catalogue. Idempotent: re-running it updates product facts in place
- * and only appends a price observation when that exact observation isn't stored yet, so
- * price history is never overwritten.
- */
 export async function seedCatalogue(db: Db, data: CatalogueData): Promise<SeedSummary> {
   let pricesAdded = 0;
 
@@ -83,7 +77,6 @@ export async function seedCatalogue(db: Db, data: CatalogueData): Promise<SeedSu
       sourceUrl: p.sourceUrl,
       verificationStatus: p.verificationStatus,
       verifiedAt: p.verifiedAt ? catalogueDate(p.verifiedAt) : null,
-      // Photo and its credit; products without one keep NULLs (the app shows a neutral illustration).
       imageUrl: p.image?.file ?? null,
       imageWidth: p.image?.width ?? null,
       imageHeight: p.image?.height ?? null,

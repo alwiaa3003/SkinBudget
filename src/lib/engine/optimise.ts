@@ -1,34 +1,7 @@
-/**
- * Optimisation: a multiple-choice 0/1 knapsack solved exactly by dynamic programming.
- *
- * Each routine slot that needs a purchase is a group. From each group we pick at most one
- * product (or nothing). Picks cost money and may add a "strong active". We maximise a
- * value vector, compared lexicographically, subject to:
- *
- *   Σ cost ≤ capacity            (the budget)
- *   Σ actives ≤ maxActives       (avoid stacking strong actives)
- *   at most one option per group (no duplicate cleansers, etc.)
- *
- * Lexicographic value vectors let the caller express priorities that must never be
- * traded against each other (e.g. "cover an essential step" always beats "a slightly
- * better score"). Component-wise addition preserves lexicographic order, so the classic
- * knapsack recurrence remains exact.
- *
- * State: dp[c][a] = best value reachable with exactly cost c (in units) and a actives.
- * Time O(G · K · C · A), memory O(G · C · A) for backpointers, where G = groups,
- * K = options per group, C = capacity in units and A = active limit + 1.
- *
- * Costs are measured in the largest unit that divides every price (normally ₹1), which is
- * exact. If that would make the table too large, costs are rounded up to whole rupees and
- * capacity rounded down — still never exceeding the budget, but possibly missing a combo
- * that fits only by a few paise (reported as exact: false).
- */
-
 export interface OptimiseOption {
   key: string;
   costPaise: number;
   actives: number;
-  /** Same length for every option; compared lexicographically, larger is better. */
   value: readonly number[];
 }
 
@@ -41,12 +14,10 @@ export interface OptimiseInput {
   groups: readonly OptimiseGroup[];
   capacityPaise: number;
   maxActives: number;
-  /** Safety bound on the cost dimension. */
   maxCapacityUnits?: number;
 }
 
 export interface OptimiseResult {
-  /** Index of the chosen option in each group, or null for none. */
   choice: (number | null)[];
   costPaise: number;
   value: number[];
@@ -60,7 +31,6 @@ function gcd(a: number, b: number): number {
   return Math.abs(a);
 }
 
-/** Lexicographic comparison. Returns > 0 when a is better. */
 export function compareValues(a: ArrayLike<number>, b: ArrayLike<number>): number {
   for (let i = 0; i < a.length; i++) {
     const d = (a[i] ?? 0) - (b[i] ?? 0);
@@ -87,7 +57,6 @@ export function optimise(input: OptimiseInput): OptimiseResult {
     }
   }
 
-  // Pick the cost unit.
   let unit = 0;
   for (const g of groups) for (const o of g.options) if (o.costPaise > 0) unit = gcd(unit, o.costPaise);
   if (unit === 0) unit = 100;
@@ -106,7 +75,6 @@ export function optimise(input: OptimiseInput): OptimiseResult {
   let prevReach = new Uint8Array(width);
   prevReach[idx(0, 0)] = 1;
 
-  // back[g][state] = chosen option index + 1 (0 = none), for reconstruction.
   const back: Int16Array[] = [];
 
   for (const group of groups) {
@@ -127,7 +95,7 @@ export function optimise(input: OptimiseInput): OptimiseResult {
         const current = values[to * V + v]!;
         if (candidate > current) break;
         if (candidate < current) return;
-        if (v === V - 1) return; // tie: keep the first one found (deterministic)
+        if (v === V - 1) return;
       }
       for (let v = 0; v < V; v++) values[to * V + v] = prevValues[from * V + v]! + (add ? add[v]! : 0);
       choice[to] = pick;
@@ -137,7 +105,6 @@ export function optimise(input: OptimiseInput): OptimiseResult {
       for (let a = 0; a <= A; a++) {
         const from = idx(c, a);
         if (!prevReach[from]) continue;
-        // Option "none".
         relax(from, from, null, 0);
         group.options.forEach((option, k) => {
           const nc = c + costs[k]!;
@@ -153,7 +120,6 @@ export function optimise(input: OptimiseInput): OptimiseResult {
     prevReach = reach;
   }
 
-  // Best final state: highest value, then lowest cost, then fewest actives.
   let best = -1;
   for (let c = 0; c <= C; c++) {
     for (let a = 0; a <= A; a++) {
@@ -168,7 +134,6 @@ export function optimise(input: OptimiseInput): OptimiseResult {
     }
   }
 
-  // Reconstruct.
   const result: (number | null)[] = new Array(groups.length).fill(null);
   let c = Math.floor(best / (A + 1));
   let a = best % (A + 1);
@@ -194,10 +159,6 @@ export function optimise(input: OptimiseInput): OptimiseResult {
   return { choice: result, costPaise, value, states: width * Math.max(1, groups.length), unitPaise: unit, exact };
 }
 
-/**
- * Reference implementation: tries every combination. Exponential, so only for tests and
- * tiny inputs. Same tie-breaking contract: best value, then lowest cost.
- */
 export function bruteForceOptimise(input: OptimiseInput): { costPaise: number; value: number[] } {
   const V = valueLength(input.groups);
   let best: { costPaise: number; value: number[] } = { costPaise: 0, value: new Array(V).fill(0) };

@@ -1,19 +1,8 @@
-/**
- * Cost arithmetic. Everything stays in integer paise; rounding happens once, at the end
- * of each calculation.
- *
- * - Upfront cost: what you pay at checkout.
- * - Monthly cost: the price spread over how long one pack lasts (₹400 lasting two months
- *   is ₹200 a month).
- * - Unit price: paise per ml or g, for comparing sizes.
- */
 import type { EngineConfig } from "@/lib/engine/config";
 import type { CostSnapshot, EngineProduct } from "@/lib/engine/types";
 
-/** Days in an average month, used to turn pack life into a monthly figure. */
 export const DAYS_PER_MONTH = 30;
 
-/** How many days one pack is expected to last. The user's own estimate always wins. */
 export function estimatePackDays(
   product: Pick<EngineProduct, "category" | "sizeValue">,
   config: Pick<EngineConfig, "dailyUsage">,
@@ -29,7 +18,6 @@ export function monthlyCostPaise(pricePaise: number, packDays: number): number {
   return Math.round((pricePaise * DAYS_PER_MONTH) / packDays);
 }
 
-/** Paise per ml or g, rounded to two decimals of a paisa for stable comparisons. */
 export function unitPricePaise(pricePaise: number, sizeValue: number): number {
   if (!(sizeValue > 0)) throw new RangeError("sizeValue must be positive");
   return Math.round((pricePaise / sizeValue) * 100) / 100;

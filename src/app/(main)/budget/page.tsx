@@ -121,7 +121,6 @@ const MILESTONE_TITLE: Record<Milestone["key"], string> = {
   everything: "Everything in your plan",
 };
 
-/** Says what the milestone's plan actually buys, from its purchases. */
 function milestoneDescription(m: Milestone): string {
   if (m.key === "all-essentials") return "Cleanser, moisturiser and sunscreen, using what you own first.";
   const parts = ["the essentials"];

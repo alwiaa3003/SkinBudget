@@ -15,11 +15,6 @@ import { getLatestPlan } from "@/server/plan";
 import { getProfileAndBudget } from "@/server/profile";
 import { getViewer } from "@/server/session";
 
-/**
- * The per-visitor part of a product page: "I own this", compare, swap into the
- * plan, and how the product scores against the visitor's own profile. Reads the
- * session, so the page renders it in its own Suspense boundary.
- */
 export async function ProductPersonalPanel({ productId, productName }: { productId: string; productName: string }) {
   const viewer = await getViewer();
   const [owned, { profile, budget }, plan, catalogue] = viewer

@@ -1,8 +1,3 @@
-/**
- * How one product fits one profile, outside a full plan: the same filtering and
- * scoring the planner uses, so the numbers on product and compare pages match
- * the ones on the plan.
- */
 import type { CategoryValue } from "@/lib/vocabulary";
 import { resolveConfig, type EngineConfig } from "@/lib/engine/config";
 import { median, unitPricePaise } from "@/lib/engine/costs";
@@ -12,11 +7,9 @@ import type { EngineProduct, EngineProfile, ExclusionReason } from "@/lib/engine
 
 export interface ProductFit {
   scored: ScoredResult;
-  /** Hard reasons the planner would never suggest buying it. Empty when eligible. */
   excluded: ExclusionReason[];
 }
 
-/** Median price per ml/g in a category, over priced public products. The affordability score's reference. */
 export function categoryMedianUnitPaise(category: CategoryValue, catalogue: EngineProduct[]): number | null {
   return median(
     catalogue

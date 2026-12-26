@@ -8,18 +8,6 @@ export interface MergeSummary {
   routinesMoved: number;
 }
 
-/**
- * Moves a guest's data onto a real account when the guest signs up or signs in.
- *
- * Rules (kept deliberately simple and predictable):
- * - Skin profile and budget: the most recently updated version wins. A brand-new account
- *   has none, so the guest's always moves across.
- * - Inventory: merged. If both own the same product, the account's existing entry is kept.
- * - Routines and user-submitted products: moved across.
- *
- * Runs in one transaction so a failure never leaves data half-moved. The guest user itself
- * is deleted afterwards by Better Auth's anonymous plugin (cascading anything left behind).
- */
 export async function mergeGuestData(db: Db, guestId: string, accountId: string): Promise<MergeSummary> {
   if (guestId === accountId) {
     return { profileMoved: false, budgetMoved: false, inventoryMoved: 0, inventorySkipped: 0, routinesMoved: 0 };

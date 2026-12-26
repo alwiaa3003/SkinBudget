@@ -3,10 +3,6 @@ import { COMPONENT_INFO, fitScore } from "./plan-format";
 
 const ORDER: ScoreComponentKey[] = ["skin", "concern", "ingredient", "affordability", "preference"];
 
-/**
- * The five parts of a fit score as a meter list: name, bar and figure per row. Each bar
- * shows the component's own 0–100 value; the weight says how much it counts.
- */
 export function ScoreMeters({ score, className }: { score: ScoreBreakdown; className?: string }) {
   return (
     <div className={className}>

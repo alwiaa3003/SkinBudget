@@ -21,9 +21,6 @@ async function OnboardingLoader() {
       savedAt = String(Math.max(profile.updatedAt.getTime(), budget.updatedAt.getTime()));
     }
   }
-  // Next keeps visited routes mounted in the background so their state survives back/forward
-  // navigation. Keying the wizard on who is signed in and when the profile was last saved
-  // means a returning visitor never sees stale answers, or someone else's.
   const key = `${viewer?.id ?? "anonymous"}:${savedAt}`;
   return <OnboardingClient key={key} initial={initial} isGuest={!viewer || viewer.isGuest} />;
 }

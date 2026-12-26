@@ -19,7 +19,6 @@ export interface BudgetView {
   updatedAt: Date;
 }
 
-/** Saves onboarding answers (profile + budget) atomically. Input must already be validated. */
 export async function saveOnboarding(db: Db, userId: string, input: OnboardingInput): Promise<void> {
   const profile = {
     skinType: input.skinType,
@@ -65,7 +64,6 @@ export async function getProfileAndBudget(
   return { profile, budget };
 }
 
-/** Converts stored data back into the onboarding form's shape, for editing. */
 export function toOnboardingInput(profile: ProfileView, budget: BudgetView): OnboardingInput {
   return {
     budget: {

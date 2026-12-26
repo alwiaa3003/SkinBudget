@@ -23,7 +23,6 @@ export const AMOUNT_OPTIONS: { value: number | null; label: string }[] = [
   { value: null, label: "Not sure" },
 ];
 
-/** Converts the form draft into the action's input shape. */
 export function usageInput(draft: UsageDraft) {
   return {
     percentRemaining: draft.percentRemaining,
@@ -42,7 +41,6 @@ export function UsageFields({
   draft: UsageDraft;
   onChange: (draft: UsageDraft) => void;
   errors: Record<string, string>;
-  /** Our pack-life estimate, shown as a hint. */
   estimateDays: number | null;
   today: string;
 }) {

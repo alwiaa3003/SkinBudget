@@ -47,7 +47,6 @@ describe("formatSize and formatUnitPrice", () => {
 
 describe("formatDate", () => {
   it("formats dates in Indian time", () => {
-    // 20:00 UTC on 23 Dec is already 24 Dec in India.
     expect(formatDate(new Date("2026-12-23T20:00:00Z"))).toBe("24 Dec 2026");
   });
 });

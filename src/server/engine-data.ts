@@ -1,7 +1,3 @@
-/**
- * Loads database rows into the engine's plain input shapes. Kept separate from the engine
- * so the engine stays pure and testable without a database.
- */
 import type { Prisma } from "@/generated/prisma/client";
 import type { Db } from "@/lib/db";
 import type { EngineInventoryItem, EngineProduct } from "@/lib/engine/types";
@@ -54,7 +50,6 @@ export function toEngineProduct(row: ProductRow): EngineProduct {
   };
 }
 
-/** Every product that may be recommended for purchase: the public catalogue. */
 export async function queryEngineCatalogue(db: Db): Promise<EngineProduct[]> {
   const rows = await db.product.findMany({
     where: { createdById: null, verificationStatus: { in: ["VERIFIED", "UNVERIFIED"] } },

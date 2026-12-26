@@ -1,13 +1,3 @@
-/**
- * Validation for the curated catalogue files in data/catalogue. The seed script refuses to
- * load data that fails these checks, and a unit test runs them on every test run.
- *
- * The rules encode the project's data-honesty policy:
- * - a VERIFIED product or price must cite a source URL and a verification date;
- * - an ingredient list is only "FULL" if the full list is actually recorded;
- * - claims, textures, finishes and families must come from the shared vocabulary;
- * - nothing may be dated in the future.
- */
 import { z } from "zod";
 import {
   CATEGORIES,
@@ -53,29 +43,18 @@ const priceSchema = z
     path: ["sourceUrl"],
   });
 
-/**
- * A product photo stored under public/images/products. Only photos whose reuse is permitted are
- * recorded, with where they came from and the credit and licence to show next to them.
- */
 export const productImageSchema = z.object({
   file: z.string().regex(/^\/images\/products\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/, "must be /images/products/<slug>.webp"),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
   alt: z.string().min(1),
-  /** The page the photo was taken from (credited with a link). */
   sourceUrl: httpsUrl,
-  /** The original file, before cropping and resizing. */
   originalUrl: httpsUrl,
-  /** The barcode that ties the photo to the exact product, when matched by barcode. */
   barcode: z.string().regex(/^\d{8,14}$/).optional(),
   provider: z.string().min(1),
   credit: z.string().min(1),
   license: z.string().min(1),
   licenseUrl: httpsUrl,
-  /**
-   * What was changed from the original (licences such as CC BY-SA ask for this). The photo credit
-   * in the UI says "Cropped and resized", so that is the only value accepted.
-   */
   changes: z.literal("Cropped to the product and resized"),
   retrievedAt: isoDate,
 });
@@ -110,12 +89,7 @@ export const productSchema = z
     sourceUrl: httpsUrl.nullable(),
     verificationStatus: z.enum(["VERIFIED", "UNVERIFIED"]),
     verifiedAt: isoDate.nullable(),
-    /** The exact product title on the source page, kept for audit. Not shown in the UI. */
     sourceTitle: z.string().min(1).optional(),
-    /**
-     * The brand's own website lists no price for this product (it sends buyers to retailers).
-     * Only then may a VERIFIED product have no verified price; it is never planned without one.
-     */
     brandListsNoPrice: z.literal(true).optional(),
     prices: z.array(priceSchema),
     image: productImageSchema.optional(),
@@ -167,10 +141,6 @@ export interface CatalogueIssue {
   message: string;
 }
 
-/**
- * Validates the whole catalogue, including cross-file references. Returns a list of
- * human-readable issues (empty when the data is valid).
- */
 export function validateCatalogue(raw: {
   brands: unknown;
   ingredients: unknown;
@@ -204,7 +174,6 @@ export function validateCatalogue(raw: {
   for (const d of dupes(ingredients.data.map((i) => i.slug))) issues.push({ where: "ingredients.json", message: `duplicate slug ${d}` });
   for (const d of dupes(ingredients.data.map((i) => i.name))) issues.push({ where: "ingredients.json", message: `duplicate name ${d}` });
   for (const d of dupes(products.data.map((p) => p.slug))) issues.push({ where: "products.json", message: `duplicate slug ${d}` });
-  // The same product at the same size must not be listed twice under different slugs.
   const productKey = (p: CatalogueProduct) => `${p.brand} / ${p.name.trim().toLowerCase()} / ${p.sizeValue}${p.sizeUnit}`;
   for (const d of dupes(products.data.map(productKey))) issues.push({ where: "products.json", message: `duplicate product ${d}` });
 

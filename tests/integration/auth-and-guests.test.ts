@@ -11,7 +11,6 @@ afterAll(() => db.$disconnect());
 
 const ORIGIN = process.env.BETTER_AUTH_URL ?? "http://localhost:3000";
 
-/** Calls a Better Auth endpoint through its real request handler, like the browser does. */
 async function callAuth(path: string, options: { body?: unknown; cookie?: string; method?: "GET" | "POST" } = {}) {
   const method = options.method ?? "POST";
   const response = await auth.handler(
@@ -98,12 +97,11 @@ describe("signing up keeps what a guest saved", () => {
     const [owned, shared] = await someProducts(db, 2);
     await db.userProduct.create({ data: { userId: accountId, productId: owned!.id } });
 
-    // Later, on another device, as a guest:
     const { guestId, cookie } = await startGuest();
     await saveOnboarding(db, guestId, { ...sampleOnboarding, skinType: "OILY" });
     await db.userProduct.createMany({
       data: [
-        { userId: guestId, productId: owned!.id }, // already owned by the account: kept once
+        { userId: guestId, productId: owned!.id },
         { userId: guestId, productId: shared!.id },
       ],
     });
@@ -113,7 +111,7 @@ describe("signing up keeps what a guest saved", () => {
     expect((signIn.json!.user as { id: string }).id).toBe(accountId);
 
     const { profile } = await getProfileAndBudget(db, accountId);
-    expect(profile?.skinType).toBe("OILY"); // the guest's answers were more recent
+    expect(profile?.skinType).toBe("OILY");
     const inventory = await db.userProduct.findMany({ where: { userId: accountId } });
     expect(inventory.map((i) => i.productId).sort()).toEqual([owned!.id, shared!.id].sort());
     expect(await db.user.findUnique({ where: { id: guestId } })).toBeNull();
@@ -146,7 +144,6 @@ describe("signing up keeps what a guest saved", () => {
     const guestPlan = await generateAndSavePlan(db, guestId, { catalogue: await queryEngineCatalogue(db) });
     if (guestPlan.status === "no-profile") throw new Error("expected a plan");
 
-    // The account's answers are newer than the guest's.
     const created = await callAuth("/sign-up/email", { body: { email, password, name: "Kiran" } });
     const accountId = (created.json!.user as { id: string }).id;
     await saveOnboarding(db, accountId, { ...sampleOnboarding, skinType: "DRY" });
@@ -158,7 +155,6 @@ describe("signing up keeps what a guest saved", () => {
     expect(latest?.id).not.toBe(guestPlan.plan.id);
     expect(await db.routine.count({ where: { userId: accountId } })).toBe(2);
     expect(latest?.result.purchases.length).toBeGreaterThan(0);
-    // The newest plan reflects the kept profile, not the guest's.
     const summaries = latest!.result.purchases.map((p) => p.explanation.summary).join(" ");
     expect(summaries).not.toMatch(/oily skin/i);
   });

@@ -2,19 +2,16 @@ import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
 
 const heading = (page: Page, name: string | RegExp) => page.getByRole("heading", { level: 1, name });
-/** Next keeps recently visited routes mounted but hidden, so match only what's on screen. */
 const visibleText = (page: Page, text: string | RegExp, exact = true) =>
   page.getByText(text, { exact }).filter({ visible: true });
 const continueButton = (page: Page) => page.getByRole("button", { name: "Continue" });
 
 test("a guest gets a plan, keeps it by signing up, edits it, then exports and deletes their data", async ({ page }) => {
   test.setTimeout(120_000);
-  // ── Onboarding as a guest ────────────────────────────────────────────────
   await page.goto("/");
   await page.getByRole("link", { name: "Start with your budget" }).click();
   await expect(heading(page, "What's your monthly skincare budget?")).toBeVisible();
 
-  // Validation: an amount below the minimum is refused with a clear message.
   const amount = page.getByLabel("Or type an amount");
   await amount.fill("50");
   await continueButton(page).click();
@@ -48,13 +45,11 @@ test("a guest gets a plan, keeps it by signing up, edits it, then exports and de
   await expect(visibleText(page, "₹2,000", false).first()).toBeVisible();
   await page.getByRole("button", { name: "Save my profile" }).click();
 
-  // ── The plan, built straight away for a guest ───────────────────────────
   await expect(page).toHaveURL(/\/plan$/);
   await expect(heading(page, "Your routine and shopping list")).toBeVisible();
   await expect(visibleText(page, "Keep this plan")).toBeVisible();
   const firstPick = await page.locator("article h3").filter({ visible: true }).first().innerText();
 
-  // ── Sign up: the guest's profile and plan move into the new account ──────
   await page.getByRole("link", { name: "Create account" }).filter({ visible: true }).click();
   await expect(heading(page, "Save your plan")).toBeVisible();
   const email = `e2e-${Date.now()}@example.test`;
@@ -78,9 +73,7 @@ test("a guest gets a plan, keeps it by signing up, edits it, then exports and de
   await expect(visibleText(page, "Oily")).toBeVisible();
   await expect(visibleText(page, "Breakouts")).toBeVisible();
 
-  // ── Editing loads the saved answers and updates them ─────────────────────
   await page.getByRole("link", { name: "Edit profile" }).click();
-  // Starts again from the first step with the saved answers (not the earlier, stale wizard).
   await expect(heading(page, "What's your monthly skincare budget?")).toBeVisible();
   await expect(page.getByLabel("Or type an amount")).toHaveValue("2000");
   await page.getByRole("button", { name: "₹500" }).click();
@@ -89,7 +82,6 @@ test("a guest gets a plan, keeps it by signing up, edits it, then exports and de
   await expect(page).toHaveURL(/\/plan$/);
   await expect(visibleText(page, /within ₹500 a month/, false)).toBeVisible();
 
-  // ── Account & data: export ───────────────────────────────────────────────
   await page.getByRole("button", { name: "Account menu" }).click();
   await page.getByRole("menuitem", { name: "Account & data" }).click();
   await expect(heading(page, "Your account")).toBeVisible();
@@ -103,12 +95,10 @@ test("a guest gets a plan, keeps it by signing up, edits it, then exports and de
   expect(exported.account.email).toBe(email);
   expect(exported.skinProfile.skinType).toBe("OILY");
   expect(exported.budget.monthlyBudgetPaise).toBe(50_000);
-  // Both plans: the guest's (moved on sign-up) and the one rebuilt after the edit.
   expect(exported.routines.length).toBeGreaterThanOrEqual(2);
   expect(exported.routines.map((r: { budgetPaise: number }) => r.budgetPaise)).toContain(50_000);
   expect(JSON.stringify(exported)).not.toMatch(/"password"|"token"/);
 
-  // ── Delete account ───────────────────────────────────────────────────────
   await page.getByRole("button", { name: "Delete account" }).click();
   const dialog = page.getByRole("alertdialog");
   await expect(dialog.getByRole("heading", { name: "Delete your account?" })).toBeVisible();
@@ -123,13 +113,11 @@ test("a guest gets a plan, keeps it by signing up, edits it, then exports and de
   await page.goto("/profile");
   await expect(page.getByRole("heading", { name: "No profile yet" })).toBeVisible();
 
-  // The deleted account can't sign in any more.
   await page.goto("/sign-in");
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill(password);
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page.getByRole("main").getByRole("alert")).toHaveText("That email and password don't match. Please try again.");
-  // A failed attempt keeps what was typed, so it's quick to correct.
   await expect(page.getByLabel("Email")).toHaveValue(email);
 });
 

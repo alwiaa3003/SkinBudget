@@ -20,7 +20,6 @@ describe("usage fields", () => {
   });
 
   it("uses India's date for 'today'", () => {
-    // 20:00 UTC on 31 Dec is already 1 Jan in India.
     expect(todayInIndia(new Date("2026-12-31T20:00:00Z"))).toBe("2027-01-01");
   });
 });

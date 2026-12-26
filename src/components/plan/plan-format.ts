@@ -1,6 +1,5 @@
 import type { InventoryState, PriorityLabel, ScoreComponentKey } from "@/lib/engine/types";
 
-/** Fit score on a 0–100 scale. A match with the user's answers, not a clinical rating. */
 export const fitScore = (total: number) => Math.round(total * 100);
 
 export const PRIORITY_INFO: Record<PriorityLabel, { label: string; description: string }> = {

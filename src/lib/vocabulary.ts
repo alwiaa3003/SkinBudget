@@ -1,12 +1,3 @@
-/**
- * Shared vocabulary for SkinBudget: the one place that defines skin types, concerns,
- * categories, ingredient families, claims and preferences — with user-facing copy.
- *
- * This file is safe to import from client components (no server or Prisma imports).
- * `src/server/vocabulary-check.ts` asserts at compile time that these lists match the
- * Prisma enums, so the database and the UI can't drift apart.
- */
-
 export const SKIN_TYPES = ["OILY", "DRY", "COMBINATION", "NORMAL", "SENSITIVE", "UNSURE"] as const;
 export type SkinTypeValue = (typeof SKIN_TYPES)[number];
 
@@ -19,7 +10,6 @@ export const SKIN_TYPE_INFO: Record<SkinTypeValue, { label: string; description:
   UNSURE: { label: "Not sure", description: "That's fine. We'll favour gentle, widely suitable options." },
 };
 
-/** Skin types a product can be described as suiting ("not sure" only applies to people). */
 export const PRODUCT_SKIN_TYPES = ["OILY", "DRY", "COMBINATION", "NORMAL", "SENSITIVE"] as const;
 export type ProductSkinType = (typeof PRODUCT_SKIN_TYPES)[number];
 
@@ -48,7 +38,6 @@ export const CONCERN_INFO: Record<ConcernValue, { label: string }> = {
   REDNESS: { label: "Redness" },
 };
 
-/** Users pick up to this many concerns so the engine can prioritise meaningfully. */
 export const MAX_CONCERNS = 3;
 
 export const CATEGORIES = ["CLEANSER", "MOISTURISER", "SUNSCREEN", "TREATMENT"] as const;
@@ -84,11 +73,6 @@ export const CATEGORY_INFO: Record<
   },
 };
 
-/**
- * Ingredient families are how users talk about ingredients ("I avoid fragrance") and how
- * the catalogue tags them. A product contains a family if any of its known ingredients
- * belongs to it.
- */
 export const INGREDIENT_FAMILIES = {
   fragrance: { label: "Fragrance", hint: "Added fragrance or parfum" },
   "essential-oils": { label: "Essential oils", hint: "Plant-derived aromatic oils" },
@@ -116,7 +100,6 @@ export const INGREDIENT_FAMILIES = {
 export type IngredientFamily = keyof typeof INGREDIENT_FAMILIES;
 export const INGREDIENT_FAMILY_KEYS = Object.keys(INGREDIENT_FAMILIES) as IngredientFamily[];
 
-/** Families offered under "ingredients you react to / would rather avoid". */
 export const AVOIDABLE_FAMILIES: IngredientFamily[] = [
   "fragrance",
   "essential-oils",
@@ -132,7 +115,6 @@ export const AVOIDABLE_FAMILIES: IngredientFamily[] = [
   "propylene-glycol",
 ];
 
-/** Families offered under "ingredients you'd like". */
 export const PREFERABLE_FAMILIES: IngredientFamily[] = [
   "niacinamide",
   "hyaluronic-acid",
@@ -149,7 +131,6 @@ export const PREFERABLE_FAMILIES: IngredientFamily[] = [
   "mineral-uv-filter",
 ];
 
-/** Claims made by the brand. Displayed as "Brand states: …", never as our own verdict. */
 export const CLAIMS = {
   "fragrance-free": "Fragrance-free",
   "soap-free": "Soap-free",
@@ -186,7 +167,6 @@ export const PRODUCT_PREFERENCES = {
 export type ProductPreference = keyof typeof PRODUCT_PREFERENCES;
 export const PRODUCT_PREFERENCE_KEYS = Object.keys(PRODUCT_PREFERENCES) as ProductPreference[];
 
-/** Monthly budget bounds, in whole rupees. */
 export const BUDGET_LIMITS = {
   min: 200,
   max: 10_000,
@@ -195,5 +175,4 @@ export const BUDGET_LIMITS = {
   presets: [500, 1_000, 2_000],
 } as const;
 
-/** Allowed overspend options for flexible budgets, in percent. */
 export const FLEX_PERCENT_OPTIONS = [5, 10, 15, 20] as const;

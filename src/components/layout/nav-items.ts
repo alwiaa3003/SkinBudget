@@ -3,7 +3,6 @@ export interface NavItem {
   label: string;
 }
 
-/** Main navigation. Only pages that exist are listed. */
 export const NAV_ITEMS: NavItem[] = [
   { href: "/plan", label: "My plan" },
   { href: "/inventory", label: "My products" },
@@ -11,7 +10,6 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/explore", label: "Explore products" },
 ];
 
-/** Shown in the account menu and the mobile sheet, not the top bar. */
 export const SECONDARY_NAV_ITEMS: NavItem[] = [
   { href: "/profile", label: "My profile" },
   { href: "/compare", label: "Compare products" },

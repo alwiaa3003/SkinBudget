@@ -5,7 +5,6 @@ import { CheckIcon } from "lucide-react";
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui";
 import { cn } from "cn";
 
-/** A toggleable chip for multi-select lists (aria-pressed toggle button). */
 export function SelectionChip({
   selected,
   onToggle,
@@ -49,7 +48,6 @@ export function ChipGroup({ label, children, className }: { label: string; child
   );
 }
 
-/** Single-choice cards built on Radix RadioGroup (arrow-key navigation, proper radio semantics). */
 export function SelectionCardGroup({
   value,
   onValueChange,

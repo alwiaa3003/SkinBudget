@@ -49,7 +49,6 @@ function NotStated() {
 
 const detailGrid = "mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16";
 
-/** Reads the URL param inside Suspense so every product link shares one prefetched shell. */
 async function ProductDetails({ params }: { params: PageProps<"/explore/[slug]">["params"] }) {
   const { slug } = await params;
   const product = await getProduct(slug);

@@ -5,7 +5,6 @@ const baseURL = `http://localhost:${port}`;
 
 export default defineConfig({
   testDir: "tests/e2e",
-  // Tests share one database and one server; run them in order for predictable results.
   fullyParallel: false,
   workers: 1,
   retries: process.env.CI ? 1 : 0,
