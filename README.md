@@ -4,6 +4,8 @@ A budget-first skincare planner for India. Tell SkinBudget your monthly budget, 
 what's already on your shelf. It builds a complete routine and a prioritised shopping list from
 real products sold in India, with prices in rupees and every price traceable to its source.
 
+**Live site:** https://skin-budget-thov.vercel.app
+
 SkinBudget is not medical advice. It doesn't diagnose or treat skin conditions, and its fit
 scores are not clinical ratings.
 
