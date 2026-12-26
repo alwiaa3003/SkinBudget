@@ -1,14 +1,10 @@
 import { randomBytes } from "node:crypto";
 import { createPrismaClient } from "../../src/lib/db";
 
-/**
- * Integration and end-to-end tests wipe user data, so they must never touch the
- * development or production database.
- */
 export function getTestDatabaseUrl(env: Record<string, string | undefined> = process.env): string {
   const url = env.TEST_DATABASE_URL;
   if (!url) {
-    throw new Error("TEST_DATABASE_URL is not set. Add it to .env (see .env.example) to run integration and e2e tests.");
+    throw new Error("TEST_DATABASE_URL is not set. Add it to .env to run integration and e2e tests.");
   }
   if (env.DATABASE_URL && normalise(url) === normalise(env.DATABASE_URL)) {
     throw new Error("TEST_DATABASE_URL is the same as DATABASE_URL. Use a separate test database.");
@@ -21,12 +17,6 @@ function normalise(url: string) {
   return `${u.hostname}:${u.port || "5432"}${u.pathname}`;
 }
 
-/**
- * Proves the two URLs reach different databases before anything is wiped. Comparing URLs
- * isn't enough: some servers (such as the local `prisma dev` server) serve one database
- * whatever name the URL uses. So this creates a uniquely named marker table through the
- * test URL and checks that it can't be seen through DATABASE_URL.
- */
 export async function assertIsolatedFromAppDatabase(testUrl: string, appUrl: string | undefined) {
   if (!appUrl) return;
   const marker = `_test_isolation_${randomBytes(6).toString("hex")}`;
@@ -39,7 +29,6 @@ export async function assertIsolatedFromAppDatabase(testUrl: string, appUrl: str
       const rows = await appDb.$queryRaw<{ found: string | null }[]>`SELECT to_regclass(${`public."${marker}"`})::text AS found`;
       visible = rows[0]?.found != null;
     } catch {
-      // The app database isn't reachable, so the tests can't harm it.
     }
     if (visible) {
       throw new Error(

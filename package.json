@@ -19,7 +19,6 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
-    "db:cleanup-guests": "tsx scripts/cleanup-guests.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {
